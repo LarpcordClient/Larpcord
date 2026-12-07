@@ -6,7 +6,7 @@
 
 import { gitHash } from "@shared/vencordUserAgent";
 import { app, BaseWindow, BrowserWindow, dialog, Menu, MenuItemConstructorOptions, shell } from "electron";
-import illegalcordIcon from "file://../../browser/Illegalcord.png?base64";
+import larpcordIcon from "file://../../browser/larpcord.png?base64";
 import aboutHtml from "file://about.html?minify";
 
 import updater from "./updater";
@@ -56,7 +56,7 @@ function openAboutWindow() {
     });
 
     const aboutParams = aboutHtml
-        .replace("{{LOGO}}", illegalcordIcon)
+        .replace("{{LOGO}}", larpcordIcon)
         .replaceAll("{{VERSION}}", VERSION)
         .replaceAll("{{GIT_HASH}}", gitHash); // change to gitHashShort if/when its added
     const base64Html = Buffer.from(aboutParams).toString("base64");
@@ -73,19 +73,19 @@ const notify = (window: BaseWindow | undefined, title: string, message: string) 
 
 let isUpdating = false;
 
-function createIllegalcordMenuItems(): MenuItemConstructorOptions[] {
+function createLarpcordMenuItems(): MenuItemConstructorOptions[] {
     return [
         { type: "separator" },
         {
-            id: "illegalcord",
-            label: "Illegalcord",
+            id: "larpcord",
+            label: "Larpcord",
             submenu: [
                 {
-                    label: "About Illegalcord",
+                    label: "About Larpcord",
                     click: () => openAboutWindow()
                 },
                 {
-                    label: "Update Illegalcord",
+                    label: "Update Larpcord",
                     visible: !IS_UPDATER_DISABLED,
                     async click(_item, window) {
                         if (isUpdating) return;
@@ -94,19 +94,19 @@ function createIllegalcordMenuItems(): MenuItemConstructorOptions[] {
                         try {
                             const updateAvailable = await updater.fetchUpdate();
                             if (!updateAvailable) {
-                                return notify(window, "No Update Available", "You are already using the latest version of Illegalcord.");
+                                return notify(window, "No Update Available", "You are already using the latest version of Larpcord.");
                             }
 
                             const result = await updater.applyUpdate();
                             if (!result) {
-                                return notify(window, "Update Failed", "Failed to apply the update for Illegalcord.");
+                                return notify(window, "Update Failed", "Failed to apply the update for Larpcord.");
                             }
 
-                            await notify(window, "Update Successful", "Now relaunching Illegalcord to apply the update.");
+                            await notify(window, "Update Successful", "Now relaunching Larpcord to apply the update.");
                             app.relaunch();
                             app.exit();
                         } catch (e) {
-                            notify(window, "Update Error", `An error occurred while updating Illegalcord.\n\n${String(e)}`);
+                            notify(window, "Update Error", `An error occurred while updating Larpcord.\n\n${String(e)}`);
                         } finally {
                             isUpdating = false;
                         }
@@ -130,10 +130,10 @@ export function patchTrayMenu(): void {
     const originalBuildFromTemplate = Menu.buildFromTemplate;
 
     Menu.buildFromTemplate = function (template: MenuItemConstructorOptions[]) {
-        if (isTrayMenu(template) && !template.some(item => item.id === "illegalcord")) {
+        if (isTrayMenu(template) && !template.some(item => item.id === "larpcord")) {
             const separatorIndex = template.findIndex(item => item.type === "separator");
             const insertIndex = separatorIndex !== -1 ? separatorIndex : template.length - 1;
-            template.splice(insertIndex, 0, ...createIllegalcordMenuItems());
+            template.splice(insertIndex, 0, ...createLarpcordMenuItems());
         }
 
         return originalBuildFromTemplate.call(this, template);

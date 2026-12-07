@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { isTrustedSender } from "@illegalcordplugins/DiscordHardened/nativeSecurity";
+import { isTrustedSender } from "@larpcordplugins/DiscordHardened/nativeSecurity";
 import type { IpcMainInvokeEvent, WebContents } from "electron";
 
 /**

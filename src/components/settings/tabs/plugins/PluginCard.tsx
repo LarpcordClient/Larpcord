@@ -5,7 +5,7 @@
  */
 
 import { NoticeColors, showNotice } from "@api/Notices";
-import { hasAnyVisibleSettings, isPluginEnabled, pluginRequiresRestart, startDependenciesRecursive, startPlugin, stopPlugin } from "@api/PluginManager";
+import { hasAnyVisibleSettings, isPluginEnabled, isPluginRequired, pluginRequiresRestart, startDependenciesRecursive, startPlugin, stopPlugin } from "@api/PluginManager";
 import { Settings } from "@api/Settings";
 import { CogWheel, InfoIcon } from "@components/Icons";
 import { AddonCard } from "@components/settings/AddonCard";
@@ -13,6 +13,7 @@ import { classNameFactory } from "@utils/css";
 import { Logger } from "@utils/Logger";
 import { Plugin } from "@utils/types";
 import { React, showToast } from "@webpack/common";
+import larpcordIcon from "file://../../../../../browser/larpcord.png?base64";
 
 import { PluginMeta } from "~plugins";
 
@@ -32,12 +33,15 @@ interface PluginCardProps extends React.HTMLProps<HTMLDivElement> {
 export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, onMouseLeave, isNew }: PluginCardProps) {
     const settings = Settings.plugins[plugin.name];
     const pluginMeta = PluginMeta[plugin.name];
+    const isLarpcordPlugin = pluginMeta.folderName.startsWith("src/larpcordplugins/") ?? false;
     const isEquicordPlugin = pluginMeta.folderName.startsWith("src/equicordplugins/") ?? false;
     const isVencordPlugin = pluginMeta.folderName.startsWith("src/plugins/") ?? false;
     const isUserPlugin = pluginMeta?.userPlugin ?? false;
     const isModifiedPlugin = plugin.isModified ?? false;
 
     const isEnabled = () => isPluginEnabled(plugin.name);
+    // Required plugins are core to the client and cannot be disabled or uninstalled.
+    const isRequired = isPluginRequired(plugin.name);
 
     function toggleEnabled() {
         const wasEnabled = isEnabled();
@@ -99,6 +103,12 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
             title: "Modified Vencord Plugin"
         },
         {
+            condition: isLarpcordPlugin,
+            src: `data:image/png;base64,${larpcordIcon}`,
+            alt: "Larpcord",
+            title: "Larpcord Plugin"
+        },
+        {
             condition: isEquicordPlugin,
             src: "https://equicord.org/assets/favicon.png",
             alt: "Equicord",
@@ -134,12 +144,12 @@ export function PluginCard({ plugin, disabled, onRestartNeeded, onMouseEnter, on
         <AddonCard
             name={plugin.name}
             sourceBadge={sourceBadge}
-            tooltip={tooltip}
+            tooltip={isRequired ? "This plugin is required by Larpcord and cannot be disabled." : tooltip}
             description={plugin.description}
             isNew={isNew}
             enabled={isEnabled()}
-            setEnabled={toggleEnabled}
-            disabled={disabled}
+            setEnabled={isRequired ? () => { } : toggleEnabled}
+            disabled={disabled || isRequired}
             onMouseEnter={onMouseEnter}
             onMouseLeave={onMouseLeave}
             infoButton={

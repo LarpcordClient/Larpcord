@@ -3,11 +3,19 @@
     align-items: center;
     justify-content: center;
     gap: 0.25em;
+    min-width: 0;
+    flex-shrink: 1000;
+    overflow: hidden;
 }
 
 .vc-member-list-decorators-wrapper:not(:empty) {
     /* Margin to match default Discord decorators */
     margin-left: 0.25em;
+}
+
+[class*="nameAndDecorators"] > [class*="name_"] {
+    flex-shrink: 1;
+    min-width: 0;
 }
 
 [class*="withDisplayNameStyles"] [class^="name"] {

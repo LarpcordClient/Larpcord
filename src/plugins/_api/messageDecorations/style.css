@@ -1,18 +1,23 @@
 .vc-message-decorations-wrapper {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.25em;
+    display: inline;
+    vertical-align: baseline;
+    line-height: inherit;
 }
 
 .vc-message-decorations-wrapper:not(:empty) {
     /* Margin to match default Discord decorators */
     margin-left: 0.25em;
+}
 
-    /* Align vertically */
-    position: relative;
-    vertical-align: top;
-    top: 0.1rem;
-    height: calc(1rem + 4px);
-    max-height: calc(1rem + 4px);
+/* Tags inside the wrapper flow inline on the text baseline, exactly like
+ * Discord's own bot tag. The old fixed top/height offsets here were what made
+ * plugin tags sit a few pixels off from the native tag beside them. */
+.vc-message-decorations-wrapper > * {
+    display: inline-flex;
+    vertical-align: baseline;
+    margin-right: 0.25em;
+}
+
+.vc-message-decorations-wrapper > *:last-child {
+    margin-right: 0;
 }

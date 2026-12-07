@@ -97,6 +97,22 @@ export const Devs = /* #__PURE__*/ Object.freeze({
         name: "clrxxo",
         id: 1413598677028569259n,
     },
+    ewlle: {
+        name: "ewlle",
+        id: 1097880625513496586n,
+    },
+    rootpoi: {
+        name: "rootpoi",
+        id: 1390609041897554050n,
+    },
+    kraethis: {
+        name: "kraethis",
+        id: 904384828143706164n,
+    },
+    vpg: {
+        name: "vpg",
+        id: 1374807824479162369n,
+    },
     botato: {
         name: "botato",
         id: 440990343899643943n

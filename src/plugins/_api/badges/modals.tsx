@@ -200,7 +200,7 @@ export function IllegalcordDonorModal(badge: DonorBadgeModalProps) {
                     >
                         <Flex justifyContent="center" alignItems="center" gap="0.5em">
                             <Heart />
-                            Illegalcord Supporter
+                            Larpcord Supporter
                         </Flex>
                     </Heading>
                 }
@@ -223,7 +223,7 @@ export function IllegalcordDonorModal(badge: DonorBadgeModalProps) {
                             </Paragraph>
                         )}
                         <Paragraph className={Margins.top20}>
-                            Thank you for supporting Illegalcord development! Your contribution helps keep this project alive and thriving.
+                            Thank you for supporting Larpcord development! Your contribution helps keep this project alive and thriving.
                         </Paragraph>
                     </div>
                 </div>

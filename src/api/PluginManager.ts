@@ -132,6 +132,24 @@ export function pluginRequiresRestart(p: Plugin) {
 
 export const startAllPlugins = traceFunction("startAllPlugins", function startAllPlugins(target: StartAt) {
     logger.info(`Starting plugins (stage ${target})`);
+
+    // Integrity guard: the Larpcord Core API plugin is required by the client.
+    // If it is missing (removed or renamed in source), refuse to run instead of
+    // silently starting a client that no longer honours the core API.
+    if (!Plugins.LarpcordCoreAPI) {
+        logger.error("LarpcordCoreAPI is missing. Refusing to start plugins.");
+        try {
+            const { showNotification } = require("@api/Notifications");
+            showNotification({
+                title: "Larpcord integrity check failed",
+                body: "The Larpcord Core API plugin is missing from this build. Restore it before using the client.",
+                color: "var(--red-500)",
+                permanent: true,
+            });
+        } catch { /* notifications not ready yet */ }
+        return;
+    }
+
     for (const name in Plugins) {
         if (isPluginEnabled(name) && (!IS_REPORTER || isReporterTestable(Plugins[name], ReporterTestable.Start))) {
             const p = Plugins[name];
@@ -297,6 +315,11 @@ export const startPlugin = traceFunction("startPlugin", function startPlugin(p: 
 }, p => `startPlugin ${p.name}`);
 
 export const stopPlugin = traceFunction("stopPlugin", function stopPlugin(p: Plugin) {
+    // Required plugins are part of the client core and can never be stopped.
+    if (p.required) {
+        logger.warn(`Refusing to stop required plugin ${p.name}`);
+        return false;
+    }
     const {
         name, commands, contextMenus, managedStyle, userProfileBadges,
         onBeforeMessageEdit, onBeforeMessageSend, onMessageClick,
@@ -378,6 +401,12 @@ export const stopPlugin = traceFunction("stopPlugin", function stopPlugin(p: Plu
 export const initPluginManager = onlyOnce(function init() {
     const pluginsValues = Object.values(Plugins);
     const settings = Settings.plugins;
+
+    // The Larpcord Core API plugin is mandatory. If its setting was flipped off
+    // in settings.json, force it back on so it always runs.
+    if (settings.LarpcordCoreAPI && settings.LarpcordCoreAPI.enabled !== true) {
+        settings.LarpcordCoreAPI.enabled = true;
+    }
 
     const pluginKeysToBind: Array<keyof PluginDef & `${"on" | "render"}${string}`> = [
         "onBeforeMessageEdit", "onBeforeMessageSend", "onMessageClick",

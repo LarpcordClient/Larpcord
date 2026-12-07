@@ -16,12 +16,28 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
+import { TextCompat } from "@components/BaseText";
+import { ButtonCompat } from "@components/Button";
+import { Heading } from "@components/Heading";
+import { Paragraph } from "@components/Paragraph";
 import { TooltipFallback } from "@components/TooltipFallback";
 import { LazyComponent } from "@utils/lazyReact";
 import * as t from "@vencord/discord-types";
 import { filters, find, findCssClassesLazy, mapMangledCssClasses, mapMangledModuleLazy, proxyLazyWebpack, waitFor } from "@webpack";
 
 import { waitForComponent } from "./internal";
+
+/**
+ * Compatibility shims for plugins written against Endcord's `@webpack/common`.
+ * They map onto Larpcord's own components rather than Endcord's internals.
+ */
+export const Forms = {
+    FormTitle: Heading,
+    FormText: Paragraph,
+};
+
+export const Text = TextCompat;
+export const Button = ButtonCompat;
 
 export const Checkbox = waitForComponent<t.Checkbox>("Checkbox", filters.componentByCode('"data-toggleable-component":"checkbox'));
 

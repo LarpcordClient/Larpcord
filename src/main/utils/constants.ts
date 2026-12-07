@@ -17,16 +17,47 @@
 */
 
 import { app } from "electron";
-import { copyFileSync, existsSync, readFileSync, writeFileSync } from "fs";
+import { copyFileSync, cpSync, existsSync, readFileSync, renameSync, writeFileSync } from "fs";
 import { join } from "path";
 
 const suffix = IS_DEV ? "dev" : "";
 
-export const DATA_DIR = process.env.EQUICORD_USER_DATA_DIR ?? (
-    process.env.DISCORD_USER_DATA_DIR
-        ? join(process.env.DISCORD_USER_DATA_DIR, "..", "EquicordData", suffix)
-        : join(app.getPath("userData"), "..", "Equicord", suffix)
-);
+function resolveDataDir(): string {
+    if (process.env.EQUICORD_USER_DATA_DIR) return process.env.EQUICORD_USER_DATA_DIR;
+
+    const parent = process.env.DISCORD_USER_DATA_DIR
+        ? join(process.env.DISCORD_USER_DATA_DIR, "..")
+        : join(app.getPath("userData"), "..");
+    const next = join(parent, "Larpcord", suffix);
+
+    // One-time migration from the previous data directory (Equicord / EquicordData)
+    // so existing settings, themes and plugins carry over after the rename. The
+    // legacy dir lives next to the Discord user-data dir, not inside Larpcord/.
+    if (!existsSync(next)) {
+        const legacyCandidates = [
+            join(parent, "Equicord", suffix),
+            join(app.getPath("userData"), "..", "Equicord", suffix),
+            join(app.getPath("userData"), "..", "EquicordData", suffix),
+        ];
+        for (const legacy of legacyCandidates) {
+            if (!existsSync(legacy)) continue;
+            try {
+                renameSync(legacy, next);
+                break;
+            } catch {
+                // Cross-device rename fails; copy instead so nothing is lost.
+                try {
+                    cpSync(legacy, next, { recursive: true });
+                    break;
+                } catch { /* try the next candidate */ }
+            }
+        }
+    }
+
+    return next;
+}
+
+export const DATA_DIR = resolveDataDir();
 
 export const SETTINGS_DIR = join(DATA_DIR, "settings");
 export const THEMES_DIR = join(DATA_DIR, "themes");
@@ -68,7 +99,7 @@ if (IS_DEV) {
                 app.relaunch();
                 app.exit(0);
             } catch (err) {
-                console.error("[Equicord] Failed to copy prod data:", err);
+                console.error("[Larpcord] Failed to copy prod data:", err);
             }
         }, 5000);
     }

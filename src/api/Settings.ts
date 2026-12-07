@@ -309,6 +309,26 @@ export function migrateSettingToPlugin(newName: string, oldName: string, setting
     }
 }
 
+/**
+ * For a plugin that was replaced by another. If the old one was enabled and the
+ * new one is not, enable the new one with the given settings (or the old
+ * plugin's settings when `keepSettings` is set). The old entry is removed.
+ */
+export function migrateRemovedPlugin(newName: string, oldName: string, options: { settings?: Record<string, unknown>; keepSettings?: boolean; } = {}) {
+    const { plugins } = SettingsStore.plain;
+    const oldPlugin = plugins[oldName];
+    if (!oldPlugin) return;
+
+    if (oldPlugin.enabled && !plugins[newName]?.enabled) {
+        logger.info(`${oldName} was removed, turning on ${newName}, which does the same job`);
+        const { enabled, ...oldSettings } = oldPlugin;
+        plugins[newName] = { ...(options.keepSettings ? oldSettings : plugins[newName]), ...options.settings, enabled: true };
+    }
+
+    delete plugins[oldName];
+    SettingsStore.markAsChanged();
+}
+
 export function migrateSettingsFromPlugin(newPlugin: string, oldPlugin: string, ...settings: string[]) {
     const { plugins } = SettingsStore.plain;
     const oldSettings = plugins[oldPlugin];

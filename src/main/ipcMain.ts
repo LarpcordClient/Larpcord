@@ -19,12 +19,12 @@
 import "./updater";
 import "./ipcPlugins";
 
-import { launchBrowser } from "@illegalcordplugins/DiscordHardened/browsers";
-import { isTrustedSender } from "@illegalcordplugins/DiscordHardened/nativeSecurity";
+import { launchBrowser } from "@larpcordplugins/DiscordHardened/browsers";
+import { isTrustedSender } from "@larpcordplugins/DiscordHardened/nativeSecurity";
 import { debounce } from "@shared/debounce";
 import { IpcEvents } from "@shared/IpcEvents";
 import { app, BrowserWindow, dialog, ipcMain, nativeTheme, shell, systemPreferences } from "electron";
-import { FSWatcher, mkdirSync, readFileSync, watch, writeFileSync } from "fs";
+import { FSWatcher, mkdirSync, readFileSync, watch } from "fs";
 import { open, readdir, readFile, unlink } from "fs/promises";
 import { release } from "os";
 import { join } from "path";
@@ -33,6 +33,7 @@ import { registerCspIpcHandlers } from "./csp/manager";
 import { isString, isTrustedEvent, trustWebContents } from "./security";
 import { RendererSettings } from "./settings";
 import { getThemeInfo, stripBOM, UserThemeHeader } from "./themes";
+import { writeFileAtomic } from "./utils/atomicWrite";
 import { ALLOWED_PROTOCOLS, QUICK_CSS_PATH, SETTINGS_DIR, THEMES_DIR } from "./utils/constants";
 import { ensureSafePath } from "./utils/ensureSafePath";
 import { makeLinksOpenExternally } from "./utils/externalLinks";
@@ -77,6 +78,10 @@ ipcMain.handle(IpcEvents.OPEN_QUICKCSS, event => {
 });
 
 ipcMain.handle(IpcEvents.OPEN_EXTERNAL, async (event, url: unknown) => {
+    // Handing a URL to the OS is the same trust level as the custom-browser
+    // path below, so it gets the same gate. Any frame that is not the trusted
+    // Discord main frame is refused, not just the browser-launch branch.
+    if (!isTrustedSender(event)) throw "This page cannot open external links.";
     if (typeof url !== "string" || url.length > 8192) throw "Malformed URL";
     try {
         var { protocol } = new URL(url);
@@ -106,7 +111,7 @@ ipcMain.handle(IpcEvents.GET_QUICK_CSS, event => {
 ipcMain.handle(IpcEvents.SET_QUICK_CSS, (event, css: unknown) => {
     if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
     if (!isString(css, 5_000_000)) throw new Error("Invalid QuickCSS payload.");
-    return writeFileSync(QUICK_CSS_PATH, css);
+    writeFileAtomic(QUICK_CSS_PATH, css);
 });
 
 ipcMain.handle(IpcEvents.GET_THEMES_LIST, event => {
@@ -203,7 +208,7 @@ ipcMain.handle(IpcEvents.OPEN_MONACO_EDITOR, event => {
     }
 
     monacoWin = new BrowserWindow({
-        title: "Equicord QuickCSS Editor",
+        title: "Larpcord QuickCSS Editor",
         autoHideMenuBar: true,
         darkTheme: true,
         backgroundColor: nativeTheme.shouldUseDarkColors ? "#1e1e1e" : "white",

@@ -16,16 +16,63 @@
  * along with this program.  If not, see <https://www.gnu.org/licenses/>.
 */
 
-import { restrictWebPreferences } from "@illegalcordplugins/DiscordHardened/nativeSecurity";
+import { restrictWebPreferences } from "@larpcordplugins/DiscordHardened/nativeSecurity";
 import { onceDefined } from "@shared/onceDefined";
-import electron, { app, BrowserWindowConstructorOptions, Menu } from "electron";
+import electron, { app, BrowserWindowConstructorOptions, Menu, nativeImage } from "electron";
+import larpcordPng from "file://../../browser/larpcord.png?base64";
 import { dirname, join } from "path";
 
+import { initMemoryTrim } from "./memoryTrim";
 import { RendererSettings } from "./settings";
 import { patchTrayMenu } from "./trayMenu";
 import { IS_VANILLA } from "./utils/constants";
 
-console.log("[Equicord] Starting up...");
+console.log("[Larpcord] Starting up...");
+
+/**
+ * Chromium process flags that keep memory bounded without turning any feature off.
+ *
+ * Every value here is deliberately conservative:
+ *  - the V8 ceiling is a cap on growth, not a smaller working set, and is set well
+ *    above what the client actually uses so it never OOMs under normal load;
+ *  - `disable-features` is merged into Discord's own list rather than replacing it;
+ *  - nothing here touches the sandbox, the GPU, or media/codec behaviour.
+ *
+ * Must run before the app's first window exists, which is why it is called from
+ * the top of the patcher rather than at renderer startup.
+ */
+function applyPerformanceFlags() {
+    // Merge into any list Discord already set, instead of overwriting it.
+    const originalAppendSwitch = app.commandLine.appendSwitch.bind(app.commandLine);
+    app.commandLine.appendSwitch = function (name: string, value?: string) {
+        if (name === "disable-features") {
+            const merged = new Set((value ?? "").split(",").filter(Boolean));
+            const existing = app.commandLine.getSwitchValue("disable-features");
+            for (const feature of existing.split(",").filter(Boolean)) merged.add(feature);
+            value = [...merged].join(",");
+        }
+        return originalAppendSwitch(name, value);
+    };
+
+    // A V8 heap ceiling. Discord does not set one, so the heap is free to grow to
+    // a multi-gigabyte default before collecting. This only bounds that growth;
+    // it does not shrink the working set or slow the JIT.
+    app.commandLine.appendSwitch("js-flags", "--max-old-space-size=1024 --max-semi-space-size=16");
+
+    // Keep the on-disk caches small. Both regrow on demand; this only stops them
+    // from occupying hundreds of megabytes on disk and the pages backing them.
+    app.commandLine.appendSwitch("disk-cache-size", String(64 * 1024 * 1024));
+    app.commandLine.appendSwitch("media-cache-size", String(32 * 1024 * 1024));
+
+    // Chromium keeps a hidden window's timers at full rate unless told otherwise.
+    // Without these, a backgrounded Discord can drop its gateway and reload.
+    app.commandLine.appendSwitch("disable-renderer-backgrounding");
+    app.commandLine.appendSwitch("disable-background-timer-throttling");
+
+    // Drop the back/forward cache and translation feature, which this client never
+    // uses and which hold a full page snapshot each.
+    app.commandLine.appendSwitch("disable-features", "BackForwardCache,Translate");
+}
 
 // Our injector file at app/index.js
 const injectorPath = require.main!.filename;
@@ -53,7 +100,7 @@ if (!IS_VANILLA) {
         try {
             require("./hostUpdateHook").installHostUpdateHook();
         } catch (err) {
-            console.error("[Equicord] Failed to install host update hook", err);
+            console.error("[Larpcord] Failed to install host update hook", err);
         }
     }
 
@@ -134,6 +181,25 @@ if (!IS_VANILLA) {
 
             super(options);
 
+            // Only the main window: trimming popouts would fight the user, and
+            // the main window is the one that sits hidden in the tray for hours.
+            if (isMainWindow) {
+                try {
+                    initMemoryTrim(this);
+                    console.log("[Larpcord] Idle memory trimming enabled for the main window");
+                } catch (err) {
+                    // Trimming is an optimisation; never let it stop a window.
+                    console.error("[Larpcord] Failed to start idle memory trimming", err);
+                }
+            }
+
+            // Show the Larpcord icon on the main window (taskbar/dock) by default.
+            if (isMainWindow && process.platform !== "darwin") {
+                try {
+                    this.setIcon(nativeImage.createFromBuffer(Buffer.from(larpcordPng, "base64")));
+                } catch { /* ignore: the window keeps Discord's default icon */ }
+            }
+
             if (disableMinSize) {
                 // Disable the Electron call entirely so that Discord can't dynamically change the size
                 this.setMinimumSize = (_width: number, _height: number) => { };
@@ -159,15 +225,17 @@ if (!IS_VANILLA) {
         s.set("DANGEROUS_ENABLE_DEVTOOLS_ONLY_ENABLE_IF_YOU_KNOW_WHAT_YOURE_DOING", true);
     });
 
-    process.env.DATA_DIR = join(app.getPath("userData"), "..", "Equicord");
+    process.env.DATA_DIR = join(app.getPath("userData"), "..", "Larpcord");
     if (settings.plugins?.NoTrack?.disableStackDumping !== false) process.env.ELECTRON_ENABLE_STACK_DUMPING = "true";
+
+    applyPerformanceFlags();
 
     if (settings.disableBackgroundOptimization !== false) {
         app.commandLine.appendSwitch("disable-backgrounding-occluded-windows");
     }
 } else {
-    console.log("[Equicord] Running in vanilla mode. Not loading Equicord");
+    console.log("[Larpcord] Running in vanilla mode. Not loading Equicord");
 }
 
-console.log("[Equicord] Loading original Discord app.asar");
+console.log("[Larpcord] Loading original Discord app.asar");
 require(require.main!.filename);

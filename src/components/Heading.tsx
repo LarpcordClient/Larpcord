@@ -27,3 +27,8 @@ export function Heading<T extends HeadingTag = "h5">(props: HeadingProps<T>) {
         </Text>
     );
 }
+
+/** Compatibility for plugins written against Endcord: a secondary section heading. */
+export function HeadingSecondary(props: HeadingProps<"h3">) {
+    return <Heading tag="h3" {...props} />;
+}

@@ -1,0 +1,72 @@
+.vc-patch-health-ok {
+    padding: 14px 16px;
+    border: 1px solid var(--status-positive-background, var(--background-modifier-accent));
+    border-radius: 8px;
+    background: var(--background-secondary);
+    color: var(--text-normal);
+}
+
+.vc-patch-health-summary {
+    color: var(--text-warning);
+    font-weight: 600;
+}
+
+.vc-patch-health-filter {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--background-modifier-accent);
+    border-radius: 8px;
+    background: var(--input-background, var(--background-tertiary));
+    color: var(--text-normal);
+    font: inherit;
+}
+
+.vc-patch-health-filter:focus-visible {
+    outline: 2px solid var(--brand-500);
+    outline-offset: 1px;
+}
+
+.vc-patch-health-group {
+    padding: 12px 14px;
+    border: 1px solid var(--background-modifier-accent);
+    border-radius: 8px;
+    background: var(--background-secondary);
+}
+
+.vc-patch-health-group-title {
+    margin-bottom: 8px;
+    color: var(--header-primary);
+    font-weight: 600;
+}
+
+.vc-patch-health-count {
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.vc-patch-health-row {
+    padding: 8px 0;
+    border-top: 1px solid var(--background-modifier-accent);
+}
+
+.vc-patch-health-row:first-of-type {
+    border-top: 0;
+}
+
+.vc-patch-health-plugin {
+    color: var(--header-primary);
+    font-weight: 500;
+}
+
+.vc-patch-health-kind {
+    color: var(--text-danger, var(--status-danger));
+    font-size: 12px;
+}
+
+.vc-patch-health-anchor {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--text-muted);
+    font-family: var(--font-code);
+    font-size: 12px;
+}

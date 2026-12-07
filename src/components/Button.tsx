@@ -59,3 +59,49 @@ export function TextButton({ variant = "primary", className, ...restProps }: Tex
         <button className={classes(textBtnCls("base", variant), className)} {...restProps} />
     );
 }
+
+// #region Endcord compatibility
+
+/** Compatibility wrapper for plugins written against Endcord's Discord Button. */
+export type EndcordButtonColor = "BRAND" | "PRIMARY" | "RED" | "TRANSPARENT" | "CUSTOM" | "GREEN" | "LINK" | "WHITE";
+
+const ButtonColorMapping: Record<EndcordButtonColor, ButtonVariant> = {
+    BRAND: "primary",
+    PRIMARY: "secondary",
+    RED: "dangerPrimary",
+    TRANSPARENT: "secondary",
+    CUSTOM: "none",
+    GREEN: "positive",
+    LINK: "link",
+    WHITE: "overlayPrimary",
+};
+
+const TextButtonColorMapping: Record<EndcordButtonColor, TextButtonVariant> = {
+    BRAND: "primary",
+    PRIMARY: "primary",
+    RED: "danger",
+    TRANSPARENT: "secondary",
+    CUSTOM: "secondary",
+    GREEN: "primary",
+    LINK: "link",
+    WHITE: "secondary",
+};
+
+export const ButtonCompat = function ButtonCompat({ look, color = "BRAND", size = "medium", ...restProps }: any) {
+    return look === "LINK"
+        ? <TextButton variant={TextButtonColorMapping[color as EndcordButtonColor] ?? "primary"} {...restProps} />
+        : <Button variant={ButtonColorMapping[color as EndcordButtonColor] ?? "primary"} size={size as ButtonSize} {...restProps} />;
+} as ((props: any) => any) & {
+    Looks: { FILLED: ""; LINK: "LINK"; };
+    Colors: Record<EndcordButtonColor, EndcordButtonColor>;
+    Sizes: { SMALL: "small"; MEDIUM: "medium"; LARGE: "medium"; XLARGE: "medium"; NONE: "min"; MIN: "min"; };
+};
+
+ButtonCompat.Looks = { FILLED: "", LINK: "LINK" } as const;
+ButtonCompat.Colors = {
+    BRAND: "BRAND", PRIMARY: "PRIMARY", RED: "RED", TRANSPARENT: "TRANSPARENT",
+    CUSTOM: "CUSTOM", GREEN: "GREEN", LINK: "LINK", WHITE: "WHITE",
+} as const;
+ButtonCompat.Sizes = { SMALL: "small", MEDIUM: "medium", LARGE: "medium", XLARGE: "medium", NONE: "min", MIN: "min" } as const;
+
+// #endregion

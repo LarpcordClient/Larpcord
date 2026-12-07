@@ -4,8 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
-import { isDiscordAppUrl } from "@illegalcordplugins/DiscordHardened/nativeSecurity";
-import { addContentPolicy } from "@illegalcordplugins/DiscordHardened/policy";
+import { isDiscordAppUrl } from "@larpcordplugins/DiscordHardened/nativeSecurity";
+import { addContentPolicy } from "@larpcordplugins/DiscordHardened/policy";
 import { NativeSettings, RendererSettings } from "@main/settings";
 import { session } from "electron";
 

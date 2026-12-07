@@ -18,21 +18,70 @@
 
 import "./ipcMain";
 
-import { app, crashReporter, net, protocol } from "electron";
+import { app, crashReporter, net, protocol, session } from "electron";
 import { join } from "path";
 import { pathToFileURL } from "url";
 
 import { initCsp } from "./csp";
+import { installDownloadGuard } from "./downloadGuard";
 import { RendererSettings } from "./settings";
 import { IS_VANILLA, THEMES_DIR } from "./utils/constants";
 import { ensureSafePath } from "./utils/ensureSafePath";
 import { installExt } from "./utils/extensions";
 
+/** decodeURI throws on malformed percent-escapes; a bad URL must not reject the whole handler. */
+function safeDecodeUri(value: string): string | null {
+    try {
+        return decodeURI(value);
+    } catch {
+        return null;
+    }
+}
+
 if (!IS_VANILLA && !IS_EXTENSION) {
     crashReporter.start({ uploadToServer: false });
+
+    /**
+     * Global safety net for every WebContents the app creates, including ones
+     * this codebase never sees directly.
+     *
+     * Two things are always refused: navigation away from the app's own
+     * origins (a page that navigates itself to a remote document would then run
+     * with whatever bridge that window exposes), and attaching a webview.
+     * Windows that need their own rules still set them; this only adds a floor.
+     */
+    app.on("web-contents-created", (_event, contents) => {
+        contents.on("will-navigate", (event, url) => {
+            try {
+                const { protocol, hostname } = new URL(url);
+                // `about:` covers the about:blank shells Discord opens for its own
+                // popouts; they carry no origin of their own.
+                const isOwnOrigin =
+                    protocol === "vencord:" ||
+                    protocol === "equicord:" ||
+                    protocol === "larpcord:" ||
+                    protocol === "about:" ||
+                    protocol === "file:" ||
+                    hostname === "discord.com" ||
+                    hostname.endsWith(".discord.com");
+                if (!isOwnOrigin) event.preventDefault();
+            } catch {
+                event.preventDefault();
+            }
+        });
+
+        contents.on("will-attach-webview", event => {
+            // No part of this client needs a <webview>; refusing them removes a
+            // whole class of guest-page privilege confusion.
+            event.preventDefault();
+        });
+    });
+
     app.whenReady().then(() => {
         protocol.handle("vencord", ({ url: unsafeUrl }) => {
-            let url = decodeURI(unsafeUrl).slice("vencord://".length).replace(/\?v=\d+$/, "");
+            const decoded = safeDecodeUri(unsafeUrl);
+            if (decoded === null) return new Response(null, { status: 400 });
+            let url = decoded.slice("vencord://".length).replace(/\?v=\d+$/, "");
 
             if (url.endsWith("/")) url = url.slice(0, -1);
 
@@ -66,7 +115,9 @@ if (!IS_VANILLA && !IS_EXTENSION) {
         });
 
         protocol.handle("equicord", ({ url: unsafeUrl }) => {
-            let url = decodeURI(unsafeUrl).slice("equicord://".length).replace(/\?v=\d+$/, "");
+            const decoded = safeDecodeUri(unsafeUrl);
+            if (decoded === null) return new Response(null, { status: 400 });
+            let url = decoded.slice("equicord://".length).replace(/\?v=\d+$/, "");
 
             if (url.endsWith("/")) url = url.slice(0, -1);
 
@@ -102,11 +153,17 @@ if (!IS_VANILLA && !IS_EXTENSION) {
         try {
             if (RendererSettings.store.enableReactDevtools)
                 installExt("fmkadmapgofadopljbjfkapdkoienihi")
-                    .then(() => console.info("[Equicord] Installed React Developer Tools"))
-                    .catch(err => console.error("[Equicord] Failed to install React Developer Tools", err));
+                    .then(() => console.info("[Larpcord] Installed React Developer Tools"))
+                    .catch(err => console.error("[Larpcord] Failed to install React Developer Tools", err));
         } catch { }
 
         initCsp();
+
+        try {
+            installDownloadGuard(session.defaultSession);
+        } catch (err) {
+            console.error("[Larpcord] Failed to install the download guard", err);
+        }
     });
 }
 

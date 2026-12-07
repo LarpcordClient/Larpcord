@@ -5,6 +5,7 @@
  */
 
 import { Settings } from "@api/Settings";
+import { recordPatchFailure } from "@debug/patchDiagnostics";
 import { reporterData } from "@debug/reporterData";
 import { traceFunctionWithResults } from "@debug/Tracer";
 import { makeLazy } from "@utils/lazy";
@@ -551,6 +552,7 @@ function patchFactory(moduleId: PropertyKey, originalFactory: AnyModuleFactory):
                 if (newPatchedCode === patchedCode) {
                     if (!(patch.noWarn || replacement.noWarn)) {
                         logger.warn(`Patch by ${patch.plugin} had no effect (Module id is ${String(moduleId)}): ${replacement.match}`);
+                        recordPatchFailure({ plugin: patch.plugin, kind: "hadNoEffect", find: patch.find, moduleId: String(moduleId) });
                         if (IS_DEV) {
                             logger.debug("Function Source:\n", patchedCode);
                         }
@@ -563,6 +565,7 @@ function patchFactory(moduleId: PropertyKey, originalFactory: AnyModuleFactory):
 
                     if (patch.group) {
                         logger.warn(`Undoing patch group ${patch.find} by ${patch.plugin} because replacement ${replacement.match} had no effect`);
+                        recordPatchFailure({ plugin: patch.plugin, kind: "undoingPatchGroup", find: patch.find, moduleId: String(moduleId) });
 
                         if (markedAsPatched) {
                             patchedBy.delete(patch.plugin);
@@ -605,6 +608,7 @@ function patchFactory(moduleId: PropertyKey, originalFactory: AnyModuleFactory):
                 const shouldSuppressError = patch.plugin === "ContextMenuAPI" && err instanceof SyntaxError && err.message.includes("arguments");
                 if (!shouldSuppressError) {
                     logger.error(`Patch by ${patch.plugin} errored (Module id is ${String(moduleId)}): ${replacement.match}\n`, err);
+                    recordPatchFailure({ plugin: patch.plugin, kind: "errored", find: patch.find, moduleId: String(moduleId) });
 
                     if (IS_COMPANION_TEST)
                         reporterData.failedPatches.erroredPatch.push({

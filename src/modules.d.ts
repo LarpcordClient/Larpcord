@@ -48,3 +48,6 @@ declare module "*.css?managed" {
     const name: string;
     export default name;
 }
+
+/** Endcord compatibility: styles imported this way are plain imports in Larpcord. */
+declare module "*.css?screen";

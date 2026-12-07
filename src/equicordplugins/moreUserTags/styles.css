@@ -1,14 +1,8 @@
-.vc-message-decorations-wrapper .vc-mut-message-tag {
-    margin-bottom: 1px;
-}
-
 .vc-mut-message-tag {
-    /* Remove default margin from tags in messages */
+    /* Placement is handled by the message-decorations wrapper now, so no
+     * manual top/bottom offsets: those pushed the tag out of line with the
+     * native Discord tags beside it. */
     margin-top: unset !important;
-
-    /* Align with Discord default tags in messages */
-    bottom: 0px;
-    top: -2px;
     margin-right: 3px;
 }
 

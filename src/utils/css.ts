@@ -33,3 +33,6 @@ export const classNameFactory = (prefix: string = "") => (...args: ClassNameFact
     }
     return Array.from(classNames, name => prefix + name).join(" ");
 };
+
+/** Compatibility shim for plugins written against Endcord. */
+export const ENDCORD_THEME = "ec-theme theme-dark";

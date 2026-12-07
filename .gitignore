@@ -49,3 +49,6 @@ installer/
 
 # Local AI/tooling state (do not commit)
 .commandcode/
+
+# Local installer backup artifacts
+.installer-backup/

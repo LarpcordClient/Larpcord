@@ -83,9 +83,14 @@ export async function installExt(id: string) {
 
         const buf = await fetchBuffer(url, {
             headers: {
-                "User-Agent": `Electron ${process.versions.electron} ~ Equicord (https://github.com/Equicord/Equicord)`
+                "User-Agent": `Electron ${process.versions.electron} ~ Larpcord`
             }
-        });
+        }, 50 * 1024 * 1024);
+
+        if (buf.length === 0) {
+            console.error(`Refused to install extension ${id}: empty download`);
+            return;
+        }
 
         await extract(crxToZip(buf), extDir)
             .catch(err => console.error(`Failed to extract extension ${id}`, err));

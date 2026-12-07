@@ -109,25 +109,31 @@ let directoryState = {} as {
     isViewingOtherUser?: boolean;
 };
 
-async function loadBadges(url: string, noCache = false) {
+const BADGE_FETCH_TIMEOUT = 10_000;
+
+async function loadBadges<T = Record<string, any>>(url: string, noCache = false): Promise<T> {
     const init = {} as RequestInit;
     if (noCache) init.cache = "no-cache";
+    init.signal = AbortSignal.timeout(BADGE_FETCH_TIMEOUT);
 
     return await fetch(url, init).then(r => r.json());
 }
 
 async function loadAllBadges(noCache = false) {
-    const vencordBadges = await loadBadges("https://badges.vencord.dev/badges.json", noCache);
-    const equicordBadges = await loadBadges("https://badge.equicord.org/badges.json", noCache);
-    const illegalcordBadges = await loadBadges("https://raw.githubusercontent.com/ImHisako/ImHisako/refs/heads/main/Images/badges.json", noCache);
-    const nightcordBadges = await loadBadges("https://api.nightcord.st/badges", noCache).catch(() => ({}));
-    // const TrashCordBadges = await loadBadges("https://raw.githubusercontent.com/zFrxncesck1/zFrxncesck1/refs/heads/main/host/files/badges.json", noCache);
+    // Every source is fetched in parallel and individually fault-isolated: one
+    // slow or unreachable host must never block plugin startup, which awaits
+    // this function. A failed source simply yields no badges.
+    const [vencordBadges, equicordBadges, illegalcordBadges, nightcordBadges] = await Promise.all([
+        loadBadges<typeof DonorBadges>("https://badges.vencord.dev/badges.json", noCache).catch(() => ({}) as typeof DonorBadges),
+        loadBadges<typeof EquicordDonorBadges>("https://badge.equicord.org/badges.json", noCache).catch(() => ({}) as typeof EquicordDonorBadges),
+        loadBadges<typeof IllegalcordDonorBadges>("https://raw.githubusercontent.com/ImHisako/ImHisako/refs/heads/main/Images/badges.json", noCache).catch(() => ({}) as typeof IllegalcordDonorBadges),
+        loadBadges<typeof NightcordBadges>("https://api.nightcord.st/badges", noCache).catch(() => ({}) as typeof NightcordBadges)
+    ]);
 
     DonorBadges = vencordBadges;
     EquicordDonorBadges = equicordBadges;
     IllegalcordDonorBadges = illegalcordBadges;
     NightcordBadges = nightcordBadges;
-    // TrashCordDonorBadges = TrashCordBadges;
     DirectoryBadges = {};
 }
 
@@ -407,7 +413,7 @@ export default definePlugin({
             iconSrc: badge.badge,
             description: badge.tooltip,
             name: badge.tooltip,
-            infoLabel: "Illegalcord Donor",
+            infoLabel: "Larpcord Donor",
             rarity: BadgeRarity.MYTHIC,
             position: BadgePosition.START,
             props: {

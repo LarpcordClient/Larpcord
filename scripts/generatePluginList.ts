@@ -29,17 +29,18 @@ import { getEntryPoint, isPluginFile, parseDevs, parseEquicordDevs, parseFile, P
     const illegalcordFlag = args.includes("--illegalcord");
     const equicordFlag = args.includes("--equicord");
     const vencordFlag = args.includes("--vencord");
+    const endcordFlag = args.includes("--endcord");
 
     let dirs: string[];
 
-    if (illegalcordFlag) {
-        dirs = ["src/illegalcordplugins"];
+    if (illegalcordFlag || endcordFlag) {
+        dirs = ["src/larpcordplugins"];
     } else if (equicordFlag) {
         dirs = ["src/equicordplugins/_core", "src/equicordplugins"];
     } else if (vencordFlag) {
         dirs = ["src/plugins", "src/plugins/_core"];
     } else {
-        dirs = ["src/plugins", "src/plugins/_core", "src/equicordplugins/_core", "src/equicordplugins", "src/illegalcordplugins"];
+        dirs = ["src/plugins", "src/plugins/_core", "src/equicordplugins/_core", "src/equicordplugins", "src/larpcordplugins"];
     }
 
     const outputPath = args.find(a => !a.startsWith("--")) ?? null;

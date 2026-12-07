@@ -34,7 +34,9 @@
             "@webpack/wreq.d": ["./src/webpack/wreq.d"],
             "@webpack/types": ["./src/webpack/types"],
             "@equicordplugins/*": ["./src/equicordplugins/*"],
-            "@illegalcordplugins/*": ["./src/illegalcordplugins/*"]
+            "@larpcordplugins/*": ["./src/larpcordplugins/*"],
+            "@endcord/discord-types": ["./packages/discord-types/src/index.d.ts"],
+            "@endcord/discord-types/enums": ["./packages/discord-types/enums/index.ts"]
         },
         "plugins": [
             // Transform paths in output .d.ts files (Include this line if you output declarations files)

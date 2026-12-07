@@ -72,7 +72,7 @@ waitFor("parseTopic", m => Parser = m);
 export let Alerts: t.Alerts;
 waitFor(["show", "close"], m => Alerts = m);
 
-export const showToast: t.showToast = proxyLazyWebpack(() => {
+const discordShowToast: t.showToast = proxyLazyWebpack(() => {
     const Toaster = findByCode(".currentToastMap.get(", "setState");
     if (Toaster) return Toaster;
 
@@ -80,6 +80,53 @@ export const showToast: t.showToast = proxyLazyWebpack(() => {
     logger.error("Failed to find showToast! Falling back to logging");
     return logger.log.bind(logger);
 });
+
+/** Discord's toast types, mirrored for plugins written against Endcord. */
+const ToastType = {
+    MESSAGE: 0,
+    SUCCESS: 1,
+    FAILURE: 2,
+    CUSTOM: 3,
+    CLIP: 4,
+    LINK: 5,
+    FORWARD: 6,
+    BOOKMARK: 7,
+    CLOCK: 8,
+} as const;
+
+const ToastPosition = { TOP: 0, BOTTOM: 1 } as const;
+
+const VariantToType: Record<string, number> = {
+    success: ToastType.SUCCESS,
+    positive: ToastType.SUCCESS,
+    critical: ToastType.FAILURE,
+    danger: ToastType.FAILURE,
+    error: ToastType.FAILURE,
+    link: ToastType.LINK,
+};
+
+/**
+ * Larpcord's toast helper. Accepts Discord's `{ text, ... }` object as before,
+ * and also the `(text, type)` form Endcord plugins use.
+ */
+export function showToast(message: string | (Record<string, any> & { text: string; }), type?: number | string, options?: Record<string, any>) {
+    if (typeof message === "string") {
+        message = { text: message, type: type ?? ToastType.MESSAGE, ...options };
+    } else if (message && typeof message === "object" && "variant" in message) {
+        const { variant, ...rest } = message as any;
+        message = { ...rest, type: VariantToType[variant] ?? ToastType.MESSAGE };
+    }
+    return discordShowToast(message as any);
+}
+
+export const Toasts = {
+    Type: ToastType,
+    Position: ToastPosition,
+    genId: () => (Math.random() || Math.random()).toString(36).slice(2),
+    show: (toast: Record<string, any>) => discordShowToast(toast as any),
+    pop: () => { },
+    create: (text: string, type: number = ToastType.MESSAGE, options?: Record<string, any>) => ({ text, type, ...options }),
+};
 
 export const UserUtils = {
     getUser: findByCodeLazy(".USER(")
