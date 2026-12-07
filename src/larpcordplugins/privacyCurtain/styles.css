@@ -15,7 +15,9 @@ html.ec-curtain-on #app-mount {
     background: color-mix(in srgb, var(--ec-night) 62%, transparent);
     visibility: hidden;
     opacity: 0;
-    transition: opacity 300ms ease, visibility 0s linear 300ms;
+    transition:
+        opacity 300ms ease,
+        visibility 0s linear 300ms;
     pointer-events: none;
 }
 

@@ -39,7 +39,9 @@
     height: 16px;
     color: var(--interactive-normal);
     fill: currentcolor;
-    transition: opacity 0.15s ease, transform 0.2s ease;
+    transition:
+        opacity 0.15s ease,
+        transform 0.2s ease;
 }
 
 .zp-card {
@@ -89,7 +91,10 @@
 .zp-zip-preview {
     max-height: 0;
     overflow: hidden;
-    transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1), padding 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+    transition:
+        max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        padding 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        opacity 0.3s ease;
     color: var(--text-normal);
     padding: 0;
     display: flex;
@@ -160,7 +165,9 @@
     cursor: pointer;
     padding: 6px 8px;
     border-radius: 6px;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
     font-size: 14px;
     line-height: 1.375;
     color: var(--text-normal);
@@ -229,7 +236,9 @@
     width: 24px;
     height: 24px;
     border-radius: 6px;
-    transition: background-color 0.15s ease, opacity 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        opacity 0.15s ease;
     flex-shrink: 0;
     color: var(--interactive-normal);
 }
@@ -354,7 +363,9 @@
     border: 1px solid var(--background-modifier-accent);
     border-radius: 8px;
     animation: zp-expand 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 8px 32px rgb(0 0 0 / 40%), inset 0 1px 0 rgb(255 255 255 / 10%);
+    box-shadow:
+        0 8px 32px rgb(0 0 0 / 40%),
+        inset 0 1px 0 rgb(255 255 255 / 10%);
 }
 
 @keyframes zp-expand {
@@ -449,7 +460,6 @@
     margin-top: 0;
 }
 
-
 .zp-injected-preview .zp-card {
     background: transparent;
 }
@@ -505,7 +515,9 @@ button[class*="closeButton"] {
     justify-content: center;
     border-radius: 8px;
     cursor: pointer;
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
 }
 
 button[class*="closeButton"]:hover {
@@ -515,4 +527,3 @@ button[class*="closeButton"]:hover {
 button[class*="closeButton"]:active {
     background-color: var(--background-modifier-active);
 }
-

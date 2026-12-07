@@ -2,7 +2,10 @@
     display: inline-flex;
     cursor: grab;
     pointer-events: auto;
-    transition: opacity var(--ec-motion-base) ease, outline-color var(--ec-motion-base) ease, border-radius var(--ec-motion-base) ease;
+    transition:
+        opacity var(--ec-motion-base) ease,
+        outline-color var(--ec-motion-base) ease,
+        border-radius var(--ec-motion-base) ease;
 }
 
 /* the item left behind after you begin dragging it */

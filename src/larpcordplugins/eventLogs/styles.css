@@ -1,7 +1,6 @@
 /* Community stylesheet: its class names (BEM "--modifier") and rule order are kept as written. */
 /* stylelint-disable selector-class-pattern, no-duplicate-selectors, no-descending-specificity */
 
-
 .el-content {
     padding: 10px 16px 16px;
     display: flex;
@@ -30,7 +29,10 @@
     font-size: 12px;
     cursor: pointer;
     color: rgb(255 255 255 / 50%);
-    transition: border-color var(--ec-motion-fast) ease, color var(--ec-motion-fast) ease, background-color var(--ec-motion-fast) ease;
+    transition:
+        border-color var(--ec-motion-fast) ease,
+        color var(--ec-motion-fast) ease,
+        background-color var(--ec-motion-fast) ease;
     font-family: inherit;
 }
 
@@ -89,7 +91,7 @@
     font-size: 13px;
     font-family: inherit;
     outline: none;
-    transition: border-color .15s;
+    transition: border-color 0.15s;
 }
 
 .el-search-input:focus {
@@ -119,7 +121,7 @@
     cursor: pointer;
     color: var(--status-danger);
     font-family: inherit;
-    transition: background .1s;
+    transition: background 0.1s;
 }
 
 .el-clear-all:hover {
@@ -169,7 +171,7 @@
     gap: 8px;
     padding: 5px 8px;
     border-radius: 5px;
-    transition: background .1s;
+    transition: background 0.1s;
 }
 
 .el-row:hover {
@@ -314,11 +316,11 @@
     color: rgb(255 255 255 / 70%);
     font-size: 11px;
     font-family: inherit;
-    transition: background .1s;
+    transition: background 0.1s;
 }
 
 .el-pagination button:disabled {
-    opacity: .25;
+    opacity: 0.25;
     cursor: not-allowed;
 }
 

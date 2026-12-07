@@ -71,7 +71,9 @@
     color: var(--interactive-icon-default, var(--interactive-normal, #b5bac1));
     background: transparent;
     cursor: pointer;
-    transition: color 120ms ease, background-color 120ms ease;
+    transition:
+        color 120ms ease,
+        background-color 120ms ease;
 }
 
 .vc-pdfViewer-button svg {
@@ -85,16 +87,25 @@
 
 .vc-pdfViewer-button:hover:not(:disabled) {
     color: var(--interactive-icon-hover, var(--interactive-hover, #dbdee1));
-    background: var(--background-mod-subtle, var(--background-modifier-hover, rgb(255 255 255 / 8%)));
+    background: var(
+        --background-mod-subtle,
+        var(--background-modifier-hover, rgb(255 255 255 / 8%))
+    );
 }
 
 .vc-pdfViewer-button:active:not(:disabled) {
-    background: var(--background-mod-strong, var(--background-modifier-active, rgb(255 255 255 / 12%)));
+    background: var(
+        --background-mod-strong,
+        var(--background-modifier-active, rgb(255 255 255 / 12%))
+    );
 }
 
 .vc-pdfViewer-button-active {
     color: var(--text-link, var(--interactive-icon-active, var(--interactive-active, #00a8fc)));
-    background: var(--background-mod-strong, var(--background-modifier-selected, rgb(88 101 242 / 18%)));
+    background: var(
+        --background-mod-strong,
+        var(--background-modifier-selected, rgb(88 101 242 / 18%))
+    );
 }
 
 .vc-pdfViewer-button-active:hover:not(:disabled) {
@@ -120,7 +131,11 @@
     width: 36px;
     height: 6px;
     pointer-events: none;
-    background-image: radial-gradient(circle, var(--interactive-icon-default, var(--text-muted, #b5bac1)) 1.3px, transparent 1.5px);
+    background-image: radial-gradient(
+        circle,
+        var(--interactive-icon-default, var(--text-muted, #b5bac1)) 1.3px,
+        transparent 1.5px
+    );
     background-repeat: repeat-x;
     background-size: 8px 6px;
     opacity: 0.55;
@@ -194,7 +209,9 @@
     opacity: 0;
     pointer-events: none;
     transform: translateY(-4px);
-    transition: opacity 120ms ease, transform 120ms ease;
+    transition:
+        opacity 120ms ease,
+        transform 120ms ease;
 }
 
 .vc-pdfViewer-page:hover .vc-pdfViewer-pageBadge {

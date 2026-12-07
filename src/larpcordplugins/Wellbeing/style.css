@@ -41,8 +41,8 @@
     min-height: 3px;
     border-radius: 6px 6px 3px 3px;
     background: var(--brand-500);
-    opacity: .85;
-    transition: height .3s ease;
+    opacity: 0.85;
+    transition: height 0.3s ease;
 }
 
 .tc-well-bar:last-child .tc-well-bar-fill {

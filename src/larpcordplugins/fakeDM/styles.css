@@ -1,19 +1,22 @@
 /* Community stylesheet: its class names (BEM "--modifier") and rule order are kept as written. */
 /* stylelint-disable selector-class-pattern, no-duplicate-selectors, no-descending-specificity */
 
-
 /* Semi-transparent backdrop */
 .fdm-backdrop {
     position: fixed;
     inset: 0;
     z-index: 9997;
     background: rgb(0 0 0 / 40%);
-    animation: fdm-fade .12s ease;
+    animation: fdm-fade 0.12s ease;
 }
 
 @keyframes fdm-fade {
-    from { opacity: 0; }
-    to   { opacity: 1; }
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
 }
 
 /* Main panel, positioned next to the button from JS */
@@ -25,13 +28,15 @@
     background: #2b2d31;
     border: 1px solid rgb(255 255 255 / 10%);
     border-radius: 12px;
-    box-shadow: 0 16px 48px rgb(0 0 0 / 65%), 0 2px 8px rgb(0 0 0 / 40%);
+    box-shadow:
+        0 16px 48px rgb(0 0 0 / 65%),
+        0 2px 8px rgb(0 0 0 / 40%);
     width: 430px;
     max-width: 95vw;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    animation: fdm-up .15s cubic-bezier(.2,.8,.4,1);
+    animation: fdm-up 0.15s cubic-bezier(0.2, 0.8, 0.4, 1);
 }
 
 @keyframes fdm-up {
@@ -58,7 +63,7 @@
 .fdm-title {
     font-size: 12px;
     font-weight: 700;
-    letter-spacing: .07em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     color: rgb(255 255 255 / 45%) !important;
     margin: 0;
@@ -73,9 +78,11 @@
     line-height: 1;
     padding: 2px 4px;
     border-radius: 4px;
-    transition: color .1s;
+    transition: color 0.1s;
 }
-.fdm-close:hover { color: #fff; }
+.fdm-close:hover {
+    color: #fff;
+}
 
 /* Sender picker */
 .fdm-sender-row {
@@ -95,7 +102,9 @@
     border: 1.5px solid rgb(255 255 255 / 6%);
     background: rgb(255 255 255 / 3%);
     cursor: pointer;
-    transition: background-color var(--ec-motion-fast) ease, border-color var(--ec-motion-fast) ease;
+    transition:
+        background-color var(--ec-motion-fast) ease,
+        border-color var(--ec-motion-fast) ease;
     font-size: 13px;
     font-weight: 500;
     color: rgb(255 255 255 / 60%) !important;
@@ -170,10 +179,12 @@
     font-size: 12px;
     font-family: monospace;
     outline: none;
-    transition: border-color .1s;
+    transition: border-color 0.1s;
     color-scheme: dark;
 }
-.fdm-date-input:focus { border-color: var(--brand-500, #5865f2); }
+.fdm-date-input:focus {
+    border-color: var(--brand-500, #5865f2);
+}
 
 .fdm-date-now {
     background: rgb(255 255 255 / 6%);
@@ -187,7 +198,7 @@
     white-space: nowrap;
     font-family: inherit;
     flex-shrink: 0;
-    transition: background .1s;
+    transition: background 0.1s;
 }
 
 .fdm-date-now:hover {
@@ -217,11 +228,15 @@
     resize: none;
     min-height: 38px;
     max-height: 110px;
-    transition: border-color .1s;
+    transition: border-color 0.1s;
     line-height: 1.45;
 }
-.fdm-textarea:focus { border-color: rgb(255 255 255 / 18%); }
-.fdm-textarea::placeholder { color: rgb(255 255 255 / 28%) !important; }
+.fdm-textarea:focus {
+    border-color: rgb(255 255 255 / 18%);
+}
+.fdm-textarea::placeholder {
+    color: rgb(255 255 255 / 28%) !important;
+}
 
 /* Buttons */
 .fdm-actions {
@@ -241,13 +256,15 @@
     font-weight: 600;
     cursor: pointer;
     font-family: inherit;
-    transition: opacity .1s;
+    transition: opacity 0.1s;
     white-space: nowrap;
 }
-.fdm-send-btn:hover:not(:disabled) { opacity: .85; }
+.fdm-send-btn:hover:not(:disabled) {
+    opacity: 0.85;
+}
 
 .fdm-send-btn:disabled {
-    opacity: .35;
+    opacity: 0.35;
     cursor: not-allowed;
 }
 
@@ -261,10 +278,12 @@
     font-weight: 700;
     cursor: pointer;
     font-family: inherit;
-    transition: background .1s;
+    transition: background 0.1s;
     white-space: nowrap;
 }
-.fdm-clear-btn:hover { background: rgb(237 66 69 / 22%); }
+.fdm-clear-btn:hover {
+    background: rgb(237 66 69 / 22%);
+}
 
 /* Status */
 .fdm-status {
@@ -273,7 +292,11 @@
     text-align: center;
     padding: 2px 12px 10px;
     min-height: 20px;
-    transition: color .2s;
+    transition: color 0.2s;
 }
-.fdm-status--ok  { color: var(--status-positive) !important; }
-.fdm-status--err { color: var(--status-danger) !important; }
+.fdm-status--ok {
+    color: var(--status-positive) !important;
+}
+.fdm-status--err {
+    color: var(--status-danger) !important;
+}

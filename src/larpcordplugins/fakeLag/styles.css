@@ -8,7 +8,15 @@
     justify-content: center;
     background: var(--background-primary, #313338);
     color: var(--header-primary, #f2f3f5);
-    font-family: var(--font-primary, "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif);
+    font-family: var(
+        --font-primary,
+        "gg sans",
+        "Noto Sans",
+        "Helvetica Neue",
+        Helvetica,
+        Arial,
+        sans-serif
+    );
     user-select: none;
 }
 
