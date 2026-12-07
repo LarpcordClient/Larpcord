@@ -93,6 +93,10 @@ export const Devs = /* #__PURE__*/ Object.freeze({
         name: "Megumin",
         id: 545581357812678656n
     },
+    clrxxo: {
+        name: "clrxxo",
+        id: 1413598677028569259n,
+    },
     botato: {
         name: "botato",
         id: 440990343899643943n
@@ -655,6 +659,22 @@ export const Devs = /* #__PURE__*/ Object.freeze({
         name: "u32",
         id: 1063237286818488351n,
     },
+    sadie: {
+        name: "sadie",
+        id: 0n
+    },
+    feelslove: {
+        name: "feelslove",
+        id: 249620332925812736n
+    },
+    Nerdwave: {
+        name: "Nerdwave",
+        id: 1424997641821098026n
+    },
+    Xylen: {
+        name: "Xylen",
+        id: 185344151510974464n
+    },
     prism: {
         name: "prism",
         id: 390884143749136386n,
@@ -674,6 +694,10 @@ export const Devs = /* #__PURE__*/ Object.freeze({
     Lunascape: {
         name: "Lunascape",
         id: 383365021415243776n
+    },
+    nightwielder23: {
+        name: "nightwielder23",
+        id: 717165925232672830n
     },
     paige: {
         name: "paige",
@@ -1209,6 +1233,104 @@ export const EquicordDevs = Object.freeze({
     korzi: {
         name: "korzi",
         id: 740966310875365416n
+    },
+    davri: {
+        name: "Davri",
+        id: 457579346282938368n
+    },
+
+    Solace: {
+        name: "Solace",
+        id: 1472732509241479218n,
+    },
+
+    irritably: {
+        name: "irritably",
+        id: 928787166916640838n,
+    },
+    appleflyer: {
+        name: "appleflyer",
+        id: 1209096766075703368n
+    },
+    Aurick: {
+        name: "Aurick",
+        id: 1348025017233047634n
+    },
+    Block: {
+        name: "Block",
+        id: 1449096170646536233n
+    },
+    Dadian1: {
+        name: "Dadian1",
+        id: 131825869302792192n
+    },
+    Death: {
+        name: "Death",
+        id: 1003477997728313405n
+    },
+    diram1x: {
+        name: "diram1x",
+        id: 710580442180485120n
+    },
+    gandhistyle: {
+        name: "gandhistyle",
+        id: 0n
+    },
+    onewhobridges: {
+        name: "onewhobridges",
+        id: 0n
+    },
+    tomfront: {
+        name: "tomfront",
+        id: 175656408459640832n
+    },
+    unclide: {
+        name: "unclide",
+        id: 395504896817758210n
+    },
+    vejcowski: {
+        name: "vejcowski",
+        id: 1375544683908042862n
+    },
+    zFrxncesck1: {
+        name: "zFrxncesck1",
+        id: 456195985404592149n
+    },
+    q1: {
+        name: ".q1",
+        id: 1263457746829705310n
+    },
+    Jelly: {
+        name: "Jelly",
+        id: 1147940825330876538n
+    },
+    Raf: {
+        name: "Raf",
+        id: 121253596753952768n
+    },
+    Sami: {
+        name: "Sami",
+        id: 1403404140461297816n
+    },
+    TopQ: {
+        name: "TopQ",
+        id: 523800559791374356n
+    },
+    dxrx99: {
+        name: "dxrx99",
+        id: 1463629522359423152n
+    },
+    luxed: {
+        name: "luxed",
+        id: 763399787747082250n
+    },
+    omawAlt: {
+        name: "omaw",
+        id: 1474576133088481351n
+    },
+    zastix: {
+        name: "zastix",
+        id: 253302259696271360n
     },
     yash: {
         name: "yash",

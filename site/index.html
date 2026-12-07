@@ -1,0 +1,4151 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>Larpcord — a Discord client mod, 454 plugins</title>
+        <meta
+            name="description"
+            content="Larpcord is a client mod for the Discord you already run. 454 plugins, a profile editor only you can see, and nothing leaving your machine."
+        />
+        <meta name="color-scheme" content="dark" />
+        <meta property="og:title" content="Larpcord — a Discord client mod" />
+        <meta
+            property="og:description"
+            content="454 plugins, a profile editor only you can see. Nothing leaves your machine."
+        />
+        <meta property="og:type" content="website" />
+        <link
+            rel="icon"
+            href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABwElEQVR4nNVXy07CQBQ90wxoNIrGsgHdEIwuqPgrLEQ/wPBRfIHiB7h1azAq1igRV0RMsATEGF8LrgvtNKFDmUJb41ne3seZO7czZxgk2F7fI5l9Wlw2DtiwTRjy2d1Qio5C7f6QCQL57E6kxR0SR4wDgPV86+moJzZdtk6/PlVxOye3DS3LlDqmkwY6/TpWEhuub5WyPGYciiVDLIDnMgXqvjTw2pPvQssykU4aIBq4vp2evE1EoFI2USwZyGUKxAHv7XeIBTcmDnECJ1JLrOrnB0QETnC3Vuqs6OeLAAbgUF1ZgB24uTNFztA6IIpIcHy2L3KGNgN2kVFYnF/7nYEQh3BhbnVsPg7l1k4yhONjQu2ASgwnxQNG1c9vDIfkiJVnm2ALFGL+vgN/PgP/5i94/+z6Lu8VMxtfVicgEyvppOEZ4yVWiiUDH189zMSW1O6CUWLFC15ixRYkhAG0IG85VQhyRNDCuOdVQRhAC0PpKBMgghak1lOFoxUIvNmuspSeo+uL9hSJ/MHWCs12lTEASOm5yNugaXE8PJ3/vIwYi0VdXxzT4nGaTuYj7ULLqjmP02Gk9K1QyDx2rlz1vgHB7+0+kS1dzAAAAABJRU5ErkJggg=="
+        />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            :root {
+                --bg: #14102a;
+                --bg2: #1b1540;
+                --panel: #241c4a;
+                --panel2: #2c2358;
+                --edge: #42357c;
+                --edge-hot: #6d55c4;
+                --ink: #f4efff;
+                --dim: #b0a5d6;
+                --dim2: #8a7fb8;
+                --lilac: #a98bfa;
+                --mint: #6ff0c0;
+                --rose: #ff86b0;
+                --gold: #ffd166;
+
+                --px: "Silkscreen", ui-monospace, monospace;
+                --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+                --u: 4px;
+                --shell: 1200px;
+            }
+
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+            html {
+                -webkit-text-size-adjust: 100%;
+                scroll-behavior: smooth;
+            }
+            body {
+                margin: 0;
+                background: var(--bg);
+                color: var(--ink);
+                font-family: var(--mono);
+                font-size: 15px;
+                line-height: 1.7;
+                -webkit-font-smoothing: antialiased;
+                /* fine dither across the whole page */
+                background-image: repeating-conic-gradient(
+                    rgba(255, 255, 255, 0.014) 0% 25%,
+                    transparent 0% 50%
+                );
+                background-size: 4px 4px;
+            }
+            img {
+                max-width: 100%;
+                display: block;
+            }
+            a {
+                color: inherit;
+            }
+            button,
+            input {
+                font: inherit;
+                color: inherit;
+            }
+            h1,
+            h2,
+            h3 {
+                font-family: var(--px);
+                font-weight: 700;
+                margin: 0;
+                line-height: 1.12;
+                letter-spacing: 0;
+                text-wrap: balance;
+            }
+            p {
+                margin: 0;
+            }
+            ::selection {
+                background: var(--mint);
+                color: var(--bg);
+            }
+
+            .shell {
+                width: min(100% - 40px, var(--shell));
+                margin-inline: auto;
+            }
+
+            .skip {
+                position: absolute;
+                left: -9999px;
+                top: 0;
+                z-index: 99;
+                background: var(--mint);
+                color: var(--bg);
+                padding: 10px 16px;
+                font-weight: 700;
+                text-decoration: none;
+            }
+            .skip:focus {
+                left: 12px;
+                top: 12px;
+            }
+            :focus-visible {
+                outline: 3px solid var(--mint);
+                outline-offset: 2px;
+            }
+
+            .sr-only {
+                position: absolute;
+                width: 1px;
+                height: 1px;
+                padding: 0;
+                margin: -1px;
+                overflow: hidden;
+                clip: rect(0 0 0 0);
+                white-space: nowrap;
+                border: 0;
+            }
+
+            /* ---------- pixel primitives ---------- */
+            .px {
+                box-shadow:
+                    0 -3px 0 0 var(--edge),
+                    0 3px 0 0 var(--edge),
+                    -3px 0 0 0 var(--edge),
+                    3px 0 0 0 var(--edge);
+            }
+            .px-hot {
+                box-shadow:
+                    0 -3px 0 0 var(--edge-hot),
+                    0 3px 0 0 var(--edge-hot),
+                    -3px 0 0 0 var(--edge-hot),
+                    3px 0 0 0 var(--edge-hot);
+            }
+
+            .dither {
+                background-color: var(--panel);
+                background-image: repeating-conic-gradient(
+                    var(--panel2) 0% 25%,
+                    transparent 0% 50%
+                );
+                background-size: 4px 4px;
+            }
+
+            .hr {
+                height: 0;
+                border: 0;
+                margin: 0;
+                border-top: 2px dashed var(--edge);
+            }
+
+            /* ---------- top strip ---------- */
+            .strip {
+                background: var(--bg2);
+                border-bottom: 2px solid var(--edge);
+                font-size: 11.5px;
+                letter-spacing: 0.06em;
+                color: var(--dim2);
+            }
+            .strip .shell {
+                display: flex;
+                gap: 18px;
+                justify-content: space-between;
+                align-items: center;
+                padding-block: 8px;
+                flex-wrap: wrap;
+            }
+            .strip b {
+                color: var(--mint);
+                font-weight: 700;
+            }
+            .strip .dot {
+                display: inline-block;
+                width: 7px;
+                height: 7px;
+                background: var(--mint);
+                margin-right: 6px;
+                vertical-align: 1px;
+            }
+            .strip .dot-l {
+                background: var(--lilac);
+            }
+            .strip .dot-r {
+                background: var(--rose);
+            }
+
+            /* ---------- masthead ---------- */
+            .masthead {
+                border-bottom: 2px solid var(--edge);
+                background: var(--bg);
+            }
+            .masthead .shell {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                padding-block: 14px;
+            }
+            .brand {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                text-decoration: none;
+                margin-right: auto;
+            }
+            .brand img {
+                width: 32px;
+                height: 32px;
+                image-rendering: pixelated;
+            }
+            .brand span {
+                font-family: var(--px);
+                font-weight: 700;
+                font-size: 22px;
+                letter-spacing: 0;
+            }
+            .nav {
+                display: flex;
+                gap: 4px;
+                align-items: center;
+                flex-wrap: wrap;
+            }
+            .nav a {
+                font-size: 12px;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                text-decoration: none;
+                color: var(--dim);
+                padding: 8px 10px;
+                border: 2px solid transparent;
+            }
+            .nav a:hover {
+                color: var(--ink);
+                border-color: var(--edge);
+                background: var(--panel);
+            }
+            .nav .src {
+                color: var(--bg);
+                background: var(--lilac);
+                border: 2px solid var(--lilac);
+                font-weight: 700;
+            }
+            .nav .src:hover {
+                background: var(--mint);
+                border-color: var(--mint);
+                color: var(--bg);
+            }
+
+            /* ---------- hero ---------- */
+            .hero {
+                padding-block: 56px 40px;
+                position: relative;
+            }
+            .hero .shell {
+                display: grid;
+                grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+                gap: 48px;
+                align-items: start;
+            }
+            .hero .shell > * {
+                min-width: 0;
+            }
+
+            .kicker {
+                display: flex;
+                align-items: center;
+                gap: 9px;
+                margin-bottom: 18px;
+                font-size: 12px;
+                letter-spacing: 0.02em;
+                color: var(--dim);
+            }
+            .kicker i {
+                width: 8px;
+                height: 8px;
+                background: var(--mint);
+                display: block;
+                flex: none;
+            }
+            .kicker span {
+                border-bottom: 2px solid var(--edge);
+                padding-bottom: 3px;
+            }
+
+            h1 {
+                font-size: clamp(2rem, 4.6vw, 3.6rem);
+                line-height: 1.06;
+                margin-top: 2px;
+            }
+            h1 .accent {
+                color: var(--lilac);
+            }
+            .caret {
+                display: inline-block;
+                width: 0.55em;
+                height: 0.14em;
+                background: var(--mint);
+                vertical-align: baseline;
+                margin-left: 0.12em;
+                animation: blink 1.05s steps(1, end) infinite;
+            }
+            @keyframes blink {
+                0%,
+                50% {
+                    opacity: 1;
+                }
+                50.01%,
+                100% {
+                    opacity: 0;
+                }
+            }
+
+            .deck {
+                margin-top: 22px;
+                font-size: 16px;
+                line-height: 1.75;
+                max-width: 46ch;
+                color: var(--dim);
+            }
+            .deck b {
+                color: var(--ink);
+                font-weight: 700;
+            }
+
+            .cta {
+                display: flex;
+                align-items: center;
+                gap: 14px;
+                flex-wrap: wrap;
+                margin-top: 28px;
+            }
+            .btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                background: var(--mint);
+                color: #0d2019;
+                border: 3px solid var(--mint);
+                font-family: var(--px);
+                font-weight: 700;
+                font-size: 15px;
+                padding: 11px 16px;
+                box-shadow: 4px 4px 0 0 #2e7a5f;
+                transition:
+                    transform 60ms steps(2),
+                    box-shadow 60ms steps(2),
+                    background 100ms;
+            }
+            .btn:hover {
+                background: #8ffbd2;
+            }
+            .btn:active {
+                transform: translate(4px, 4px);
+                box-shadow: 0 0 0 0 #2e7a5f;
+            }
+            .btn svg {
+                width: 16px;
+                height: 16px;
+            }
+            .ghost {
+                font-size: 12px;
+                letter-spacing: 0.05em;
+                text-transform: uppercase;
+                text-decoration: none;
+                color: var(--dim);
+                border: 2px solid var(--edge);
+                padding: 9px 12px;
+                background: var(--bg2);
+            }
+            .ghost:hover {
+                color: var(--ink);
+                border-color: var(--edge-hot);
+            }
+
+            /* ---------- specimen ---------- */
+            .spec {
+                position: relative;
+            }
+            .screen {
+                border: 3px solid var(--edge-hot);
+                background: var(--panel);
+                box-shadow: 6px 6px 0 0 rgba(0, 0, 0, 0.35);
+            }
+            .screen-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                gap: 10px;
+                padding: 7px 10px;
+                border-bottom: 2px solid var(--edge);
+                background: var(--panel2);
+                font-size: 10.5px;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--dim);
+            }
+            .screen-top .lights {
+                display: flex;
+                gap: 4px;
+            }
+            .screen-top .lights i {
+                width: 7px;
+                height: 7px;
+                display: block;
+            }
+            .screen-top .lights i:nth-child(1) {
+                background: var(--rose);
+            }
+            .screen-top .lights i:nth-child(2) {
+                background: var(--gold);
+            }
+            .screen-top .lights i:nth-child(3) {
+                background: var(--mint);
+            }
+
+            .pf {
+                background: var(--bg2);
+            }
+            .pf-banner {
+                height: 96px;
+                position: relative;
+                background-color: var(--accent-a);
+                background-image: repeating-conic-gradient(
+                    var(--accent-b) 0% 25%,
+                    transparent 0% 50%
+                );
+                background-size: 8px 8px;
+            }
+            .pf-banner::after {
+                content: "";
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(20, 16, 42, 0.85));
+            }
+            .pf-body {
+                padding: 0 16px 16px;
+                margin-top: -34px;
+                position: relative;
+            }
+            .pf-av {
+                width: 64px;
+                height: 64px;
+                image-rendering: pixelated;
+                border: 3px solid #3a2f6b;
+                background: #2a2350;
+                border-radius: 50%;
+            }
+            .pf-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-top: 10px;
+                flex-wrap: wrap;
+            }
+            .pf-name {
+                font-family: var(--px);
+                font-weight: 700;
+                font-size: 19px;
+                line-height: 1;
+                color: #fff;
+            }
+            .pf-pill {
+                font-size: 10px;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                font-weight: 700;
+                padding: 3px 5px;
+                color: #0d2019;
+                background: var(--mint);
+                border: 0;
+            }
+            .pf-handle {
+                display: block;
+                margin-top: 5px;
+                font-size: 12px;
+                color: var(--dim2);
+            }
+            .pf-bio {
+                margin-top: 10px;
+                font-size: 13px;
+                line-height: 1.6;
+                color: var(--dim);
+                min-height: 3.4em;
+            }
+
+            .pf-meta {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 0 14px;
+                margin-top: 14px;
+            }
+            .pf-meta div {
+                padding: 6px 0;
+                border-top: 1px dashed var(--edge);
+            }
+            .pf-meta dt {
+                font-size: 9.5px;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--dim2);
+            }
+            .pf-meta dd {
+                margin: 2px 0 0;
+                font-size: 12.5px;
+                color: var(--ink);
+                font-weight: 500;
+            }
+            .pf-block {
+                margin-top: 12px;
+            }
+            .pf-label {
+                font-size: 9.5px;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--dim2);
+                margin-bottom: 6px;
+            }
+            .pf-badges,
+            .pf-conns {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+                min-height: 22px;
+            }
+            .pf-badge {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 11.5px;
+                line-height: 1;
+                padding: 5px 6px;
+                border: 2px solid var(--edge);
+                background: var(--panel);
+                color: var(--dim);
+            }
+            .pf-badge i {
+                width: 5px;
+                height: 5px;
+                display: block;
+                background: var(--lilac);
+                flex: none;
+            }
+            .pf-badge[data-k="boost"] i {
+                background: var(--rose);
+            }
+            .pf-badge[data-k="quest"] i {
+                background: var(--gold);
+            }
+            .pf-badge[data-k="dev"] i {
+                background: #79b8f5;
+            }
+            .pf-conn {
+                display: inline-flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 11.5px;
+                color: var(--dim);
+                padding: 4px 6px;
+                border: 2px solid var(--edge);
+                background: var(--bg);
+            }
+            .pf-conn svg {
+                width: 10px;
+                height: 10px;
+            }
+            .pf-foot {
+                margin-top: 12px;
+                padding-top: 10px;
+                border-top: 1px dashed var(--edge);
+                font-size: 10.5px;
+                line-height: 1.5;
+                color: var(--dim2);
+                display: flex;
+                gap: 7px;
+                align-items: flex-start;
+            }
+            .pf-foot svg {
+                width: 11px;
+                height: 11px;
+                flex: none;
+                margin-top: 2px;
+                color: var(--mint);
+            }
+
+            .tabs {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+                margin-top: 14px;
+            }
+            .tab {
+                background: var(--bg2);
+                border: 2px solid var(--edge);
+                color: var(--dim2);
+                cursor: pointer;
+                font-size: 11px;
+                letter-spacing: 0.04em;
+                text-transform: uppercase;
+                padding: 9px 4px;
+                transition:
+                    background 90ms steps(2),
+                    color 90ms steps(2),
+                    border-color 90ms steps(2);
+            }
+            .tab:hover {
+                color: var(--ink);
+                border-color: var(--edge-hot);
+            }
+            .tab[aria-pressed="true"] {
+                background: var(--lilac);
+                border-color: var(--lilac);
+                color: #160f2e;
+                font-weight: 700;
+            }
+            .fig {
+                margin-top: 10px;
+                font-size: 11px;
+                line-height: 1.6;
+                color: var(--dim2);
+            }
+            .fig b {
+                color: var(--lilac);
+                font-weight: 700;
+            }
+
+            /* ---------- readout bar ---------- */
+            .readout {
+                border-block: 2px solid var(--edge);
+                background: var(--bg2);
+            }
+            .readout .shell {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0;
+            }
+            .readout span {
+                font-size: 11.5px;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: var(--dim2);
+                padding: 12px 16px;
+                border-right: 2px solid var(--edge);
+            }
+            .readout span:first-child {
+                padding-left: 0;
+            }
+            .readout span:last-child {
+                border-right: 0;
+            }
+            .readout b {
+                color: var(--mint);
+                font-weight: 700;
+            }
+
+            /* ---------- sections ---------- */
+            .sec {
+                padding-block: 64px;
+            }
+            .sec + .sec {
+                border-top: 2px solid var(--edge);
+            }
+            .sec-head {
+                margin-bottom: 28px;
+                max-width: 64ch;
+            }
+            .sec-head h2 {
+                font-size: clamp(1.45rem, 2.9vw, 2.15rem);
+                display: block;
+            }
+            .sec-head h2 i {
+                margin-right: 10px;
+                display: inline-block;
+                vertical-align: 2px;
+            }
+            .sec-head h2 i {
+                width: 14px;
+                height: 14px;
+                background: var(--lilac);
+                box-shadow:
+                    inset -3px -3px 0 0 var(--bg),
+                    inset -6px -6px 0 0 var(--lilac);
+            }
+            .sec-head p {
+                margin-top: 12px;
+                font-size: 15px;
+                line-height: 1.72;
+                color: var(--dim);
+            }
+
+            .two {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+                gap: 44px;
+                align-items: start;
+            }
+            .two > * {
+                min-width: 0;
+            }
+
+            .points {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .points li {
+                padding: 15px 0;
+                border-top: 2px dashed var(--edge);
+                font-size: 14.5px;
+                line-height: 1.68;
+                color: var(--dim);
+            }
+            .points li:last-child {
+                border-bottom: 2px dashed var(--edge);
+            }
+            .points b {
+                color: var(--ink);
+                font-weight: 700;
+            }
+
+            /* terminal listing */
+            .term {
+                border: 3px solid var(--edge);
+                background: #100c22;
+            }
+            .term-top {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                padding: 8px 11px;
+                overflow: hidden;
+                border-bottom: 2px solid var(--edge);
+                background: var(--panel);
+                font-size: 11px;
+                color: var(--dim);
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            .term-top i {
+                width: 7px;
+                height: 7px;
+                background: var(--gold);
+                display: block;
+                flex: none;
+            }
+            .term pre {
+                margin: 0;
+                padding: 15px 13px;
+                overflow-x: auto;
+                font-family: var(--mono);
+                font-size: 12.5px;
+                line-height: 1.85;
+                tab-size: 4;
+                color: #d8d0f5;
+            }
+            .k {
+                color: var(--lilac);
+            }
+            .s {
+                color: var(--mint);
+            }
+            .f {
+                color: var(--gold);
+            }
+            .c {
+                color: #7b71a8;
+            }
+
+            /* settings panel */
+            .panel {
+                border: 3px solid var(--edge);
+                background: var(--panel);
+            }
+            .panel-top {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 8px 11px;
+                border-bottom: 2px solid var(--edge);
+                background: var(--panel2);
+                font-size: 11px;
+                color: var(--dim);
+            }
+            .rows {
+                display: grid;
+            }
+            .rowf {
+                display: grid;
+                grid-template-columns: 1fr auto;
+                gap: 10px;
+                align-items: baseline;
+                padding: 10px 12px;
+                border-bottom: 1px solid rgba(66, 53, 124, 0.55);
+            }
+            .rowf:last-child {
+                border-bottom: 0;
+            }
+            .rowf:nth-child(odd) {
+                background: rgba(255, 255, 255, 0.015);
+            }
+            .rowf code {
+                font-family: var(--mono);
+                font-size: 12.5px;
+                color: var(--lilac);
+            }
+            .rowf b {
+                font-size: 12.5px;
+                color: var(--dim);
+                font-weight: 400;
+                text-align: right;
+            }
+            .quote {
+                margin-top: 26px;
+                padding: 14px 16px;
+                border-left: 4px solid var(--mint);
+                background: var(--bg2);
+                font-size: 14px;
+                line-height: 1.7;
+                color: var(--dim);
+            }
+
+            /* ---------- catalog ---------- */
+            .catalog {
+                background: var(--bg2);
+                border-top: 2px solid var(--edge);
+            }
+            .cat-bar {
+                position: sticky;
+                top: 0;
+                z-index: 6;
+                background: var(--bg2);
+                border-bottom: 2px solid var(--edge);
+            }
+            .cat-bar .shell {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                padding-block: 10px;
+                flex-wrap: wrap;
+            }
+            .search {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                background: var(--bg);
+                border: 2px solid var(--edge);
+                padding: 0 10px;
+                flex: 1 1 220px;
+                max-width: 320px;
+            }
+            .search:focus-within {
+                border-color: var(--mint);
+            }
+            .search svg {
+                width: 13px;
+                height: 13px;
+                color: var(--dim2);
+                flex: none;
+            }
+            .search input {
+                border: 0;
+                background: transparent;
+                padding: 9px 0;
+                width: 100%;
+                font-size: 12.5px;
+            }
+            .search input::placeholder {
+                color: var(--dim2);
+            }
+            .search input:focus {
+                outline: none;
+            }
+            .chips {
+                display: flex;
+                gap: 4px;
+                flex-wrap: wrap;
+            }
+            .chip {
+                background: var(--bg);
+                border: 2px solid var(--edge);
+                color: var(--dim2);
+                cursor: pointer;
+                font-size: 10.5px;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                padding: 7px 9px;
+                transition:
+                    background 90ms steps(2),
+                    color 90ms steps(2),
+                    border-color 90ms steps(2);
+            }
+            .chip:hover {
+                color: var(--ink);
+                border-color: var(--edge-hot);
+            }
+            .chip[aria-pressed="true"] {
+                background: var(--mint);
+                border-color: var(--mint);
+                color: #0d2019;
+                font-weight: 700;
+            }
+            .cat-count {
+                margin-left: auto;
+                font-size: 11px;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: var(--dim2);
+            }
+
+            .index {
+                border-top: 2px solid var(--edge);
+            }
+            .row {
+                display: grid;
+                grid-template-columns: 46px minmax(140px, 0.7fr) minmax(0, 2fr) 92px;
+                gap: 14px;
+                align-items: baseline;
+                padding: 9px 8px;
+                border-bottom: 1px solid rgba(66, 53, 124, 0.5);
+                transition: background 70ms steps(2);
+            }
+            .row:hover {
+                background: var(--panel);
+            }
+            .row .no {
+                font-size: 10.5px;
+                color: var(--dim2);
+            }
+            .row .nm {
+                font-size: 12.5px;
+                font-weight: 700;
+                color: var(--ink);
+                overflow-wrap: anywhere;
+            }
+            .row .ds {
+                font-size: 12.5px;
+                line-height: 1.5;
+                color: var(--dim);
+            }
+            .row .cl {
+                justify-self: end;
+                font-size: 9.5px;
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                color: var(--dim2);
+                white-space: nowrap;
+            }
+            .row[data-b="illegalcord"] .cl {
+                color: var(--rose);
+                font-weight: 700;
+            }
+            .empty {
+                padding: 48px 0;
+                text-align: center;
+                color: var(--dim2);
+                font-size: 13px;
+            }
+            .more-row {
+                display: flex;
+                justify-content: center;
+                padding-top: 24px;
+            }
+            .more {
+                background: var(--bg);
+                border: 3px solid var(--edge);
+                color: var(--ink);
+                cursor: pointer;
+                font-family: var(--px);
+                font-size: 13px;
+                padding: 10px 16px;
+                box-shadow: 4px 4px 0 0 rgba(0, 0, 0, 0.3);
+            }
+            .more:hover {
+                border-color: var(--mint);
+                color: var(--mint);
+            }
+            .more:active {
+                transform: translate(3px, 3px);
+                box-shadow: none;
+            }
+
+            /* ---------- notice ---------- */
+            .notice {
+                border-block: 2px solid var(--edge);
+                background: #1d1430;
+            }
+            .notice .shell {
+                display: grid;
+                grid-template-columns: auto minmax(0, 1fr) auto;
+                gap: 16px;
+                align-items: center;
+                padding-block: 20px;
+            }
+            .notice i.warn {
+                width: 26px;
+                height: 26px;
+                flex: none;
+                background: var(--gold);
+                clip-path: polygon(50% 0, 100% 100%, 0 100%);
+            }
+            .notice p {
+                font-size: 13px;
+                line-height: 1.7;
+                color: var(--dim);
+                max-width: 76ch;
+            }
+            .notice b {
+                color: var(--ink);
+            }
+            .notice a {
+                font-size: 11px;
+                letter-spacing: 0.06em;
+                text-transform: uppercase;
+                color: var(--gold);
+                text-decoration: none;
+                border-bottom: 2px solid var(--gold);
+                white-space: nowrap;
+            }
+
+            /* ---------- install ---------- */
+            .steps {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                counter-reset: s;
+            }
+            .step {
+                display: grid;
+                grid-template-columns: 44px minmax(0, 1fr);
+                gap: 14px;
+                padding: 16px 0;
+                border-top: 2px dashed var(--edge);
+            }
+            .step:last-child {
+                border-bottom: 2px dashed var(--edge);
+            }
+            .step-no {
+                counter-increment: s;
+                font-family: var(--px);
+                font-size: 13px;
+                color: var(--mint);
+                padding-top: 3px;
+            }
+            .step-no::before {
+                content: "0" counter(s);
+            }
+            .step h3 {
+                font-size: 14px;
+                font-family: var(--mono);
+                font-weight: 700;
+                color: var(--ink);
+                line-height: 1.4;
+            }
+            .step p {
+                font-size: 12.5px;
+                color: var(--dim2);
+                margin-top: 3px;
+            }
+            .cmd {
+                display: flex;
+                align-items: center;
+                gap: 6px;
+                margin-top: 9px;
+                background: #100c22;
+                border: 2px solid var(--edge);
+                padding: 6px 6px 6px 10px;
+            }
+            .cmd code {
+                font-size: 12px;
+                color: var(--mint);
+                flex: 1;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+            .copy {
+                border: 2px solid var(--edge);
+                background: var(--panel);
+                color: var(--dim);
+                cursor: pointer;
+                width: 26px;
+                height: 24px;
+                flex: none;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+            .copy:hover {
+                color: var(--ink);
+                border-color: var(--mint);
+            }
+            .copy svg {
+                width: 11px;
+                height: 11px;
+            }
+            .copy.done {
+                color: #0d2019;
+                background: var(--mint);
+                border-color: var(--mint);
+            }
+            .prereq {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+            }
+            .prereq li {
+                display: grid;
+                grid-template-columns: 16px 1fr;
+                gap: 8px;
+                padding: 8px 0;
+                font-size: 13px;
+                color: var(--dim);
+                border-bottom: 1px dashed var(--edge);
+            }
+            .prereq li:first-child {
+                border-top: 2px dashed var(--edge);
+            }
+            .prereq span:first-child {
+                color: var(--mint);
+                font-size: 11px;
+                padding-top: 3px;
+            }
+            .prereq code {
+                color: var(--ink);
+                background: var(--panel);
+                padding: 0 4px;
+            }
+
+            /* ---------- faq ---------- */
+            .faq details {
+                border-top: 2px dashed var(--edge);
+            }
+            .faq details:last-of-type {
+                border-bottom: 2px dashed var(--edge);
+            }
+            .faq summary {
+                list-style: none;
+                cursor: pointer;
+                padding: 15px 0;
+                display: grid;
+                grid-template-columns: 20px 1fr;
+                gap: 10px;
+                font-size: 14px;
+                font-weight: 700;
+                color: var(--ink);
+            }
+            .faq summary::-webkit-details-marker {
+                display: none;
+            }
+            .faq summary .pm {
+                color: var(--mint);
+                font-weight: 400;
+            }
+            .faq details[open] summary .pm {
+                color: var(--rose);
+            }
+            .faq .ans {
+                padding: 0 0 16px 30px;
+                font-size: 13px;
+                line-height: 1.75;
+                color: var(--dim);
+                max-width: 72ch;
+            }
+            .faq .ans code {
+                color: var(--mint);
+                background: #100c22;
+                padding: 1px 4px;
+            }
+
+            /* ---------- footer ---------- */
+            footer {
+                border-top: 2px solid var(--edge);
+                background: var(--bg2);
+            }
+            .foot {
+                display: grid;
+                grid-template-columns: 1.4fr 1fr 1fr;
+                gap: 36px;
+                padding-block: 44px;
+            }
+            .foot .brand {
+                margin-bottom: 14px;
+            }
+            .foot .brand img {
+                width: 26px;
+                height: 26px;
+            }
+            .foot .brand span {
+                font-size: 16px;
+            }
+            .foot p {
+                font-size: 12.5px;
+                line-height: 1.7;
+                color: var(--dim2);
+                max-width: 42ch;
+            }
+            .foot h3 {
+                font-family: var(--mono);
+                font-size: 10.5px;
+                letter-spacing: 0.1em;
+                text-transform: uppercase;
+                color: var(--dim2);
+                font-weight: 700;
+                margin-bottom: 10px;
+            }
+            .foot ul {
+                list-style: none;
+                margin: 0;
+                padding: 0;
+                display: grid;
+                gap: 7px;
+            }
+            .foot a {
+                font-size: 12.5px;
+                color: var(--dim);
+                text-decoration: none;
+                border-bottom: 2px solid transparent;
+            }
+            .foot a:hover {
+                color: var(--ink);
+                border-bottom-color: var(--mint);
+            }
+            .legal {
+                border-top: 2px solid var(--edge);
+                padding-block: 14px 34px;
+                display: flex;
+                justify-content: space-between;
+                gap: 16px;
+                flex-wrap: wrap;
+                font-size: 10.5px;
+                line-height: 1.7;
+                color: var(--dim2);
+            }
+
+            @media (max-width: 980px) {
+                .hero .shell,
+                .two {
+                    grid-template-columns: minmax(0, 1fr);
+                }
+                .spec {
+                    max-width: 480px;
+                }
+                .foot {
+                    grid-template-columns: 1fr 1fr;
+                }
+                .notice .shell {
+                    grid-template-columns: auto 1fr;
+                }
+                .notice .shell a {
+                    grid-column: 2;
+                }
+            }
+            @media (max-width: 680px) {
+                body {
+                    font-size: 14.5px;
+                }
+                h1 {
+                    font-size: clamp(1.6rem, 7.4vw, 2.2rem);
+                }
+                .masthead .shell {
+                    padding-block: 10px;
+                }
+                .nav a.hide-sm {
+                    display: none;
+                }
+                .nav a {
+                    font-size: 11px;
+                    padding: 7px 8px;
+                }
+                .brand span {
+                    font-size: 18px;
+                }
+                .sec {
+                    padding-block: 44px;
+                }
+                .readout .shell {
+                    display: grid;
+                    grid-template-columns: 1fr 1fr;
+                }
+                .readout span {
+                    padding: 9px 12px;
+                    border-right: 2px solid var(--edge);
+                    border-bottom: 2px solid var(--edge);
+                }
+                .readout span:first-child {
+                    padding-left: 12px;
+                }
+                .readout span:nth-child(2n) {
+                    border-right: 0;
+                }
+                .readout span:nth-last-child(-n + 2) {
+                    border-bottom: 0;
+                }
+                .row {
+                    grid-template-columns: 1fr auto;
+                    gap: 2px 10px;
+                }
+                .row .no {
+                    display: none;
+                }
+                .row .ds {
+                    grid-column: 1 / -1;
+                }
+                .foot {
+                    grid-template-columns: 1fr;
+                }
+                .rowf {
+                    grid-template-columns: 1fr;
+                    gap: 2px;
+                }
+                .rowf b {
+                    text-align: left;
+                }
+                .search {
+                    max-width: none;
+                }
+                .search input {
+                    font-size: 16px;
+                }
+                .spec {
+                    max-width: none;
+                }
+                .strip .hide-sm {
+                    display: none;
+                }
+                .term pre {
+                    font-size: 11.5px;
+                }
+            }
+            @media (prefers-reduced-motion: reduce) {
+                *,
+                *::before,
+                *::after {
+                    animation-duration: 0.001ms !important;
+                    animation-iteration-count: 1 !important;
+                    transition-duration: 0.001ms !important;
+                }
+                html {
+                    scroll-behavior: auto;
+                }
+                .caret {
+                    animation: none;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <a class="skip" href="#main">Skip to content</a>
+
+        <header>
+            <div class="strip">
+                <div class="shell">
+                    <span><i class="dot"></i>LARPCORD v1.15.21</span>
+                    <span class="hide-sm"><i class="dot dot-l"></i>454 PLUGINS LOADED</span>
+                    <span class="hide-sm"><i class="dot dot-r"></i>TELEMETRY: <b>OFF</b></span>
+                    <span>GPL-3.0</span>
+                </div>
+            </div>
+            <div class="masthead">
+                <div class="shell">
+                    <a class="brand" href="#top">
+                        <img
+                            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADdklEQVR4nO2bz08TQRTHv1sbMKakJVBNqGhVMNWktCY1Xr1wIJ4MWvwDDH8U4Q+QqmcPXriSkNBSQwxgwGhJtECX0NAfkawHmLL9sds3s9stu9NPMknbzL5539d5u7NvdxQQSU6/06h9rwPZnQ8KpZ9hp+T0gqsEdyO7s9JRa9uPiSlvCW8lt9sciKYviam0p8UzcruZhu7Gh8TUWynEM3K7HxUA8LMfpFKvQwGAmUdvpNS/+eOTcjkDpNQP4DIF5JXfOAfIGwIl/vC1vOoB+KVWD8Av8/QHAL+myR0AX78d6DeDFNBkD4CIfrW8R+oXCjywbIMHs/GM4E4BtbwPACgU86b9IuE41PIeQoGooY3MkrkNHtKLxuOZoTyJviJH4KT8E8CF+HLJ/LDAqIJIOA4ACAbut9nILOWxtnrG5awZL17eQnqxfbxucF8FKOIBoFzSGrOEiWbYLR4A1lbPGjOqdTwzfNA0kBtAEs/QB0Fvw27xDH0QqJp6fhVgAXPqasOCSx1vsBBybiHk9HqDNp5j9wJO33NQxxukgNdSYGubLa4kTIGt7Ty+rL/nGs8zKaAXPxaMkY9zXQpcTfFm9OJrdZVsz7HbYTvG0f/LnRgLxlCtl7hsCt0OC2FxHMoUr9b4xAMumgF68ZXasR0uAXDZOeBC/JENvlzhqquA3eIBl60DeuGr72JqUps4ldqhZRt8vtKaIynAiiJWp3AvUsCnaRqoTZSmypAgrNJTqR2R/aU0x1LAahD05a5q/bhjE0kBf/tQvYOnntiJpppfC+nFOKr1Em4OjXLZdN2TIaOCamYp3wjC8FCIbI+7Knxd0c+OWl0la3LVQqgbZilihOtSoBu8ZXEPPx6nBkBu/d5LAcYgBXr1aOzbxh9uV5zEqGZoBPe9wPzCrOUg8DrJY1dfFqc05d6d51w58O+8AgD4vPJVyMn5hVkAwFxqGU8fx4VsdKK1Zkh9R0CZ5AwAAJxfBsEqc6llW+wAzTVDleMFCQUAJm+nhM6EoZGoyGEAgKOT78LHGjEWjEE93Sf3//V33dp+AfV0T+g4ALjhGwYAhEb43+wyQsSfvu8XKFkIoh0M9guwD3fDz6SKwu/ixmDXGNCycTISTkoRh0Ix275xkhEJJzwdhEIxZ7x1Vs/EuLcCcXCYo22eNmJifMZVATk43CRp+w/yCMVrcD6kZgAAAABJRU5ErkJggg=="
+                            alt=""
+                            width="32"
+                            height="32"
+                        />
+                        <span>Larpcord</span>
+                    </a>
+                    <nav class="nav" aria-label="Main">
+                        <a class="hide-sm" href="#plugins">Plugins</a>
+                        <a class="hide-sm" href="#editor">Editor</a>
+                        <a class="hide-sm" href="#install">Install</a>
+                        <a class="hide-sm" href="#faq">FAQ</a>
+                        <a
+                            class="src"
+                            href="https://github.com/LarpcordClient/Larpcord"
+                            rel="noopener"
+                            >Source</a
+                        >
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <main id="main">
+            <span id="top"></span>
+
+            <section class="hero" aria-labelledby="hero-title">
+                <div class="shell">
+                    <div>
+                        <p class="kicker">
+                            <i aria-hidden="true"></i><span>A client mod for Discord</span>
+                        </p>
+                        <h1 id="hero-title">
+                            Your Discord,<br />in <span class="accent">costume</span
+                            ><span class="caret" aria-hidden="true"></span>
+                        </h1>
+                        <p class="deck">
+                            It patches the client you already have. <b>454 plugins</b>, a profile
+                            editor that only you can see, and nothing leaving your machine.
+                        </p>
+                        <div class="cta">
+                            <a class="btn" href="#install">
+                                Install
+                                <svg
+                                    viewBox="0 0 24 24"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    stroke-width="3"
+                                    stroke-linecap="square"
+                                    aria-hidden="true"
+                                >
+                                    <path d="M4 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            </a>
+                            <a class="ghost" href="#plugins">Browse 454 plugins</a>
+                        </div>
+                    </div>
+
+                    <div class="spec">
+                        <div class="screen">
+                            <div class="screen-top">
+                                <span>profile_preview</span>
+                                <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                            </div>
+                            <div class="pf">
+                                <div
+                                    class="pf-banner"
+                                    id="pfBanner"
+                                    style="--accent-a: #4b32b8; --accent-b: #8d6ef5"
+                                ></div>
+                                <div class="pf-body">
+                                    <img
+                                        class="pf-av"
+                                        id="pfAv"
+                                        src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAL40lEQVR4nN2bf2xk1XXHP/fe997M7Ni749/rXyy7ZOnuwm6p20qEhaY0pRWF/KhapWqVCEgCQQSFEir4o0mF0rSiTdNEUUPTiAhCo6qKIpqklVKhLGKBxYalKIUsENKWDeu1xx57/GvG9rxft3+8mfGM5703s157zfIdPfn53nPvPefOueeec+4dQQwy6cFTIJYcd6U00DNyOJHY2RFHv93Q2tdvjR87LoQpTSOVSAr3A9lCNhfXRqwvyKSHRmvLhVBqsPdXf20L+N0yCCEZn3rxpNa+v1aqe+eLZ/c10FZeMunBWRCzQF7JpDnYNzJSqfN8Z4tZ3nwoaZbfBGeyoye19l2ge744fnktnVHzPgdiznOXbRT6YhS6Fmv8CzyvZHu+65tGKr+eTsCa2nvuin3J4HXXXUhGLxSUSvD2xIkXAC2gb644vg9AluuFUpapjIS1fSxuNTRKWib4ULP0jfLDYM/IiOc7oPU2Mbi18NwSu7sPj7w98dyzhpGCQG5tZNoGf4KmoAk+735INGQzbYM/EZoxiRYFIZTabrYuFKRUSgploEUBsEV7ouv48MA1v7HdjF1IKGVxZvKFFwDEZQO/mbes9ne0hxcHpRSf+Oin8TyvpszgW//8D3i+F9pGCEnJXlxw3ZWicTELDyCEYP++g7ieWy0zDBMhGpzcKrT2scy2XQIwuOgNXxT/OqZuDbJi/eM+SoU/W/GJGgsR3WY9PM/jI79/C52ZrtixpErskCGT0gAhwp+t0J2osc4FWvscPvQrpFI7YumkVKYR5/hYZjByFEXCACGhVKqn6NvdxdNjj8cOfvDSm+r+FwJMQ0SOZajAfSvZun5CYvh/4E//EtOwuPv+j+G64bGNEVpa6bvm3XZW8ctW1TQTKGmgASUlkxNT9e20xneKkf1KM83kxExdmWkq+gc6q+1L9nKVi2SirYGfNQgyuzopOSWWlhbqaorFAlLGK3kTI7g21Vf/8ofoygwA8MqbTzM18xYA42emyRefih1kPXyn2NDm9FsTfPimewFIJtL8ztGPBxwIyY9HH6tO/np+Xdfmk/f8AT3dfdz36QcjRow2iKFGEDSmGcycUiY3ve8uejqGzknIzYLWPjded0d1/NZNYU0fcYawFSZW7SK+DncqLgRW7eXzGl8pA8MIX+2yqh01j9Zg28GAnufw5IlvMTM3sWEGzgeVJVAdP4TfGA3H930e+vzX+eZXvhfapiUNUNLA9WxK9jIle7lmPYKUklxujpD0YosQ5HJzzOUXqyUVI1h5lDRiPTsIBF0qLCBC+LAdG9suhY9++SW/G7l8ElbsJlGHl1/7Pr5bsfwCw4gPMF03cF2lkWbk0IdbHme15Eb6BUoZfPkLj2A7jcLu2tnBpz77kYby2F2gZAd7Z8IyI2kquHz4Bipa0NvXyfMvfTuSVpppDgz/Vvk/TVt7umn/juvi+7qJU9TMNWusj/2KKxGW50mklAgh6qKuWtQKkU6nmjACbe1rXlpYn6omReF5Hp7n4fu6rnwzYOgIT8owDV5584f4zgpCwN13PsSLYz9l7L+/R8JqTB3u67+ezq7MOTOQnZxhfPbZurJcLs+N138CCIQf/a/HsUwTDfR1vp/du7tC+4qSBQLdDKuPWQKaRMJixVnmM3f9LT974zQAlmXyjYcfZfTEiwDMLuZ58sknNpxK1FpjJUwmzma5757PAZBOp/mnx77IXz/4MKffOstnP/Nl7v2zj3Lw0F609omPAKMgQuubWjnP8xl7/tW6stdfe5Nnjo8CMDEz2ayLlrC8vFLts6+vh0eOXkW6bQdCCF4c+ykL84VNGWc9QjWguyfDseOP4DvLIU22F1P5p1BWmsP7f29djUZgN9BLqfjcX92Ody7BkBCCRCLc8icSFisrKzXf/BwQ7MNaQ3Yyh/abr4fs5AyDQ714XnB819Gxs9pnZc83zUb2kkkLaUYfX3RkuinZq9X/pVS4rovr2kBju1AjGLeej+y/mS999QEe+87X68p6ejsxTYNc8QR+yD5cC98pkp07xkD3DQwN93Fk/83s3TeE1sHJVW46z5H9N8f20ci3xvM8brnr/REtRJQRjEc6neKVn/8Hd9/+Fzzz9MsA3HHb5ymtBkJOLU2j9f+uCWcXWs5gZBeer77PTk2ye+d7gcC77O4JUpWe53Hq/34E2PjO5p9XNp0ArTXaKZLNzpCdnAmjqI/9zyF9U9tudnYBv7x0fN+rjuV6HiuFORJbdGoXsQQay777xJe2hIEK3rN/mOzcsZbpa3lUsrVIMUyuloKhdzNCt0GtNY7jhlrh7YZtOyjtsLGUbGMbcdng+xpKtQ4s6unsc7G5ve2Asg4z0NFLakcSJVubBM+PtkuRfkAqldwQg7WnUblcDrEuKdnV1VWN2OUG4pr+zCB9fUEsUCjMIsT5reLIYCgusIiEhtmsRIgg3r/iyA20tbXVkYw+9zRWOZjqHfaJOL6LxN9/8XFS5eOMO+/9ADtbuLgWGyTtG7gutFYIwZWHLyeZNPmX7zbfAfLTEimg4nFqrTn12uuYpsEtt93Offfew5VXHOLAgV+qenqGFWhMZ58f03OAV08WmJ9xyedcKkr1izP/A2i+9s0HUTHq5HrRExBp5bTWvPrKz1qK7QFcG2q1XQjBlVccQimF7/sMDw9x8OCBhjatakBx0WN+1q0bY8/we3BdB89zEYimZwBhMJrdCjnfWyOe5/Hc8WORWdnzhWGY/N0XvkNuNstXHv7zujq3HJ/EQeztvzaWRCnJ1ddcxf0P3MYVh/dH0k2PSzbwBeB7gS2IZFDA2FOLzM842KVoVm2nxC/e/nmZZ4N/fPSh4Mi8yQS0lA848ezLzH/qD5uRbhlmsg5+zDoGsMwE+y+7Egi0Alo7vRWX9h9tScfzswuUbJv84ijJZKKhXipAw9QZ2XI40LvHBz/aDvz43/Lkp11S6dZUy/VcPnbnb2NZSTKZztAU+Xq0vDA7u3YBsKO9E3AbQl7fA3TwtzIBYYa5TtgI4YUAYUhSO2TLwiupaGvbRWZXF4lE6z6MjD9qaXz2Dhzl3594Mrw3AX2X+PQO+/QO+eiQpd0zVK6P8QFWln1+8Og0+ZwbThCCyakzfPKem0gkEuckj7h093tbWgKPf/sbXHvtEQAW5n1WV+s1YPceH3+dwE01oEyTPV3/LQsBiZSsvj/zn1PVUHk9XNfm1rtvJGElaG/b1YoodWh5CSwsLJLLrdQx3gyt7vFhfdmlYDbD7Ykop7gCjzOzs3PD22xTP+CdiI5MN39yR/lqoxAYhrEhf8X1SgvvvHg3BNMzE3g12+BqaaW81Z0/DPD94KZPPFzXw3EcTLN+YCGCGN22622AAMyQM0XHceq8M6nAcYJjt/Vq7LouUkr+5mv3Y9uNKe/zg9agtWhP9jzVsWvf9c3IbdvG83xeful4NZoD6O1P0dtzFVrXH5CblsHZmZca8gl7Bq+ntLomjCaYxH179/DDH/xrHe0f/fHHOXXq9Q2H5lGQ0mBu4fQoAgwhpBKIpmuoIrRlWXUTgEUog5Vs0vocfiqVDA1akslkfb9AMpnYdOFF5SOEBC1FJj00BkJm2od+vZVrKKZprrPMIlI9A4HqJ9a2w1PbQoiGFJzjuBvLS8RgYfHtE1Kalkb7QuiXDCW8Wz2tHvObXjUKYDutr8VSxK2MMAS3QjZ7nYeMg/ZBZ5TwPui7LBuzhck3MukhghUcfoL6LoQ5W5h8A2ocoaWl8ZO+9uydbQNHt4+vrYMUioXCxEm5ziiVrZHu1WhXoz0pFFK8u35AIoVCSgMC9e8F+it1NT+cHHoTyJcbmOkd3SMNPV2kWCpOn6Qcms0Xx6+urYv66Sy+DtKbQgjVnu6/5kIwunkQLBYmT1B2zaQwLI3uXyie3bOessEVFtAHCCUMNGSFwJAySGxeDAZSSgUIpFAWiA6BqMjYF0YflzIp/6ROFABSycwBJc1zjzcvKLReKubGRPm0RAnv1oq1j0JcMKTRjAm0rREjvu9VfVoh1A4p5OZEI+cP7flO+ZqpJvhlLFLASd8VTc/1/h97qXQVCtwgRwAAAABJRU5ErkJggg=="
+                                        alt="Profile picture in the preview"
+                                        width="64"
+                                        height="64"
+                                    />
+                                    <div class="pf-row">
+                                        <span class="pf-name" id="pfName">larpcat</span>
+                                        <span class="pf-pill" id="pfPill">Nitro</span>
+                                    </div>
+                                    <span class="pf-handle" id="pfHandle">@larpcord</span>
+                                    <p class="pf-bio" id="pfBio">
+                                        Pixel cat. Runs a client mod. Has never once been online.
+                                    </p>
+                                    <dl class="pf-meta">
+                                        <div>
+                                            <dt>member since</dt>
+                                            <dd id="pfSince">2026-11-30</dd>
+                                        </div>
+                                        <div>
+                                            <dt>nitro</dt>
+                                            <dd id="pfNitro">1 month</dd>
+                                        </div>
+                                        <div>
+                                            <dt>boosting</dt>
+                                            <dd id="pfBoost">none</dd>
+                                        </div>
+                                        <div>
+                                            <dt>pronouns</dt>
+                                            <dd id="pfPron">they/them</dd>
+                                        </div>
+                                    </dl>
+                                    <div class="pf-block">
+                                        <div class="pf-label">badges</div>
+                                        <div class="pf-badges" id="pfBadges"></div>
+                                    </div>
+                                    <div class="pf-block">
+                                        <div class="pf-label">connections</div>
+                                        <div class="pf-conns" id="pfConns"></div>
+                                    </div>
+                                    <div class="pf-foot">
+                                        <svg
+                                            viewBox="0 0 24 24"
+                                            fill="none"
+                                            stroke="currentColor"
+                                            stroke-width="2.4"
+                                            aria-hidden="true"
+                                        >
+                                            <path
+                                                d="M12 3 4 6v6c0 5 3.4 8.2 8 9 4.6-.8 8-4 8-9V6l-8-3Z"
+                                            />
+                                        </svg>
+                                        <span>client-side only. nobody else sees this.</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tabs" role="group" aria-label="Preview states">
+                            <button class="tab" type="button" data-p="0" aria-pressed="true">
+                                01 Default
+                            </button>
+                            <button class="tab" type="button" data-p="1" aria-pressed="false">
+                                02 Veteran
+                            </button>
+                            <button class="tab" type="button" data-p="2" aria-pressed="false">
+                                03 Owner
+                            </button>
+                        </div>
+                        <p class="fig" id="pfFig">
+                            <b>fig.1</b> start state. one badge, two links, no history.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="readout" aria-label="Project figures">
+                <div class="shell">
+                    <span><b>454</b> plugins</span>
+                    <span>165 vencord</span>
+                    <span>207 equicord</span>
+                    <span>82 larpcord</span>
+                    <span>12 profile fields</span>
+                    <span><b>0</b> telemetry</span>
+                </div>
+            </section>
+
+            <section class="sec" aria-labelledby="how-title">
+                <div class="shell">
+                    <div class="sec-head">
+                        <h2 id="how-title">
+                            <i aria-hidden="true"></i>It patches the app you have
+                        </h2>
+                        <p>
+                            No second client, no Electron wrapper, no new login. Larpcord injects
+                            into the official Discord install and adds a plugin layer on top.
+                            Discord keeps its own updates.
+                        </p>
+                    </div>
+                    <div class="two">
+                        <ul class="points">
+                            <li>
+                                <b>Every plugin is a file you can read.</b> A TypeScript module with
+                                a name, a description and a list of patches. Nothing is compiled
+                                into a binary.
+                            </li>
+                            <li>
+                                <b>Three collections, one settings screen.</b> 165 upstream Vencord
+                                plugins, 207 Equicord additions and 82 Larpcord-specific ones ship
+                                together.
+                            </li>
+                            <li>
+                                <b>Settings stay on your disk.</b> Config is written to the client's
+                                local data store, not to a server we run.
+                            </li>
+                        </ul>
+                        <div class="term">
+                            <div class="term-top">
+                                <i aria-hidden="true"></i>src/illegalcordplugins/LarpCord/index.tsx
+                            </div>
+                            <pre><code><span class="k">export default</span> <span class="f">definePlugin</span>({
+    <span class="k">name</span>: <span class="s">"LarpCord"</span>,
+    <span class="k">enabledByDefault</span>: <span class="k">true</span>,
+    <span class="k">description</span>: <span class="s">"Visually customize your local
+        Discord profile preview with names,
+        avatars, banners, badges and effects."</span>,
+    <span class="k">authors</span>: [EquicordDevs.irritably],
+    <span class="k">dependencies</span>: [<span class="s">"HeaderBarAPI"</span>],
+
+    <span class="k">patches</span>: [{
+        <span class="k">find</span>: <span class="s">'"SHOULD_LOAD");'</span>,
+        <span class="k">replacement</span>: [{ <span class="c">/* swap banner URL */</span> }]
+    }]
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" id="editor" aria-labelledby="ed-title">
+                <div class="shell">
+                    <div class="sec-head">
+                        <h2 id="ed-title">
+                            <i aria-hidden="true"></i>The profile editor is the point
+                        </h2>
+                        <p>
+                            LarpCord is the plugin the fork is named after, and it is on by default.
+                            It rewrites your own profile on your screen: name, picture, banner,
+                            badges, decorations, even the account creation date. Right-click anyone
+                            to import their public profile and see how it would look as yours.
+                        </p>
+                    </div>
+                    <div class="two">
+                        <div>
+                            <div class="panel">
+                                <div class="panel-top">
+                                    <span>larpcord.settings</span><span>12 / 12 fields</span>
+                                </div>
+                                <div class="rows">
+                                    <div class="rowf">
+                                        <code>username</code><b>and display name</b>
+                                    </div>
+                                    <div class="rowf">
+                                        <code>avatar</code><b>image URL or upload</b>
+                                    </div>
+                                    <div class="rowf">
+                                        <code>banner</code><b>with simulated Nitro</b>
+                                    </div>
+                                    <div class="rowf">
+                                        <code>themeColors</code><b>two-tone gradient</b>
+                                    </div>
+                                    <div class="rowf"><code>bio</code><b>and pronouns</b></div>
+                                    <div class="rowf">
+                                        <code>createdAt</code><b>fabricated join date</b>
+                                    </div>
+                                    <div class="rowf">
+                                        <code>badgeFlags</code><b>12 official badges</b>
+                                    </div>
+                                    <div class="rowf">
+                                        <code>nitroLevel</code><b>0 to 72 month tenure</b>
+                                    </div>
+                                    <div class="rowf">
+                                        <code>boostMonths</code><b>1 to 24 month booster</b>
+                                    </div>
+                                    <div class="rowf">
+                                        <code>decorationAsset</code><b>46 avatar decorations</b>
+                                    </div>
+                                    <div class="rowf">
+                                        <code>profileEffect</code><b>30 animated effects</b>
+                                    </div>
+                                    <div class="rowf">
+                                        <code>fakeConnections</code><b>GitHub, Spotify, Steam</b>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="quote">
+                                Everything is local. The person on the other end still sees the real
+                                you, which is either the joke or the relief, depending on the day.
+                            </p>
+                            <ul class="points" style="margin-top: 22px">
+                                <li>
+                                    <b>Import in one click.</b> Right-click any user, "Import
+                                    Profile into LarpCord", and their public profile becomes your
+                                    preview.
+                                </li>
+                                <li>
+                                    <b>Per account.</b> Each logged-in account keeps its own set of
+                                    overrides.
+                                </li>
+                                <li>
+                                    <b>Reset any time.</b> One button puts your real profile back.
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec catalog" id="plugins" aria-labelledby="idx-title">
+                <div class="cat-bar">
+                    <div class="shell">
+                        <label class="search">
+                            <svg
+                                viewBox="0 0 24 24"
+                                fill="none"
+                                stroke="currentColor"
+                                stroke-width="2.6"
+                                stroke-linecap="square"
+                                aria-hidden="true"
+                            >
+                                <circle cx="11" cy="11" r="7" />
+                                <path d="m20 20-3.2-3.2" />
+                            </svg>
+                            <span class="sr-only">Search plugins</span>
+                            <input
+                                id="q"
+                                type="search"
+                                placeholder="search 454 plugins"
+                                autocomplete="off"
+                                spellcheck="false"
+                            />
+                        </label>
+                        <div class="chips" role="group" aria-label="Filter by collection">
+                            <button class="chip" type="button" data-c="all" aria-pressed="true">
+                                All
+                            </button>
+                            <button
+                                class="chip"
+                                type="button"
+                                data-c="vencord"
+                                aria-pressed="false"
+                            >
+                                Vencord
+                            </button>
+                            <button
+                                class="chip"
+                                type="button"
+                                data-c="equicord"
+                                aria-pressed="false"
+                            >
+                                Equicord
+                            </button>
+                            <button
+                                class="chip"
+                                type="button"
+                                data-c="illegalcord"
+                                aria-pressed="false"
+                            >
+                                Larpcord
+                            </button>
+                        </div>
+                        <div class="cat-count" id="count">454 plugins</div>
+                    </div>
+                </div>
+                <div class="shell" style="padding-top: 44px">
+                    <div class="sec-head">
+                        <h2 id="idx-title"><i aria-hidden="true"></i>Index of plugins</h2>
+                        <p>
+                            Every plugin in the source tree, in alphabetical order, with the
+                            description its author wrote. Search by name or by what it does.
+                        </p>
+                    </div>
+                    <p class="sr-only" id="live" aria-live="polite"></p>
+                    <div class="index" id="list"></div>
+                    <div class="empty" id="empty" hidden>no entry matches that search.</div>
+                    <div class="more-row" id="moreRow" hidden>
+                        <button class="more" type="button" id="more">Load 60 more</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="notice" aria-label="Terms of service note">
+                <div class="shell">
+                    <i class="warn" aria-hidden="true"></i>
+                    <p>
+                        <b>Client mods sit outside Discord's Terms of Service.</b> Using one can, in
+                        principle, get your account actioned. Larpcord ships a LegalWarnings plugin
+                        that asks you to acknowledge that before it enables anything risky.
+                    </p>
+                    <a href="#faq">Read more</a>
+                </div>
+            </section>
+
+            <section class="sec" id="install" aria-labelledby="inst-title">
+                <div class="shell">
+                    <div class="sec-head">
+                        <h2 id="inst-title"><i aria-hidden="true"></i>Build it and inject it</h2>
+                        <p>
+                            Larpcord is distributed as source. You need Node LTS, pnpm and Git, and
+                            Discord must be fully closed before the last step.
+                        </p>
+                    </div>
+                    <div class="two">
+                        <div>
+                            <div class="panel">
+                                <div class="panel-top">
+                                    <span>prerequisites</span><span>3</span>
+                                </div>
+                                <ul class="prereq">
+                                    <li>
+                                        <span>1</span><span>Install Node LTS from nodejs.org</span>
+                                    </li>
+                                    <li>
+                                        <span>2</span><span>Run <code>npm i -g pnpm</code></span>
+                                    </li>
+                                    <li>
+                                        <span>3</span><span>Do not run the shell as root.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        <ol class="steps">
+                            <li class="step">
+                                <span class="step-no" aria-hidden="true"></span>
+                                <div>
+                                    <h3>Clone the repository</h3>
+                                    <div class="cmd">
+                                        <code
+                                            >git clone
+                                            https://github.com/LarpcordClient/Larpcord.git</code
+                                        ><button
+                                            class="copy"
+                                            type="button"
+                                            data-copy="git clone https://github.com/LarpcordClient/Larpcord.git"
+                                            aria-label="Copy clone command"
+                                        >
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2.4"
+                                                aria-hidden="true"
+                                            >
+                                                <rect x="9" y="9" width="11" height="11" />
+                                                <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="step">
+                                <span class="step-no" aria-hidden="true"></span>
+                                <div>
+                                    <h3>Install dependencies</h3>
+                                    <div class="cmd">
+                                        <code
+                                            >cd Larpcord &amp;&amp; pnpm install
+                                            --frozen-lockfile</code
+                                        ><button
+                                            class="copy"
+                                            type="button"
+                                            data-copy="cd Larpcord &amp;&amp; pnpm install --frozen-lockfile"
+                                            aria-label="Copy install command"
+                                        >
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2.4"
+                                                aria-hidden="true"
+                                            >
+                                                <rect x="9" y="9" width="11" height="11" />
+                                                <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="step">
+                                <span class="step-no" aria-hidden="true"></span>
+                                <div>
+                                    <h3>Build</h3>
+                                    <p>Compiles all 454 plugins into the client bundle.</p>
+                                    <div class="cmd">
+                                        <code>pnpm build</code
+                                        ><button
+                                            class="copy"
+                                            type="button"
+                                            data-copy="pnpm build"
+                                            aria-label="Copy build command"
+                                        >
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2.4"
+                                                aria-hidden="true"
+                                            >
+                                                <rect x="9" y="9" width="11" height="11" />
+                                                <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="step">
+                                <span class="step-no" aria-hidden="true"></span>
+                                <div>
+                                    <h3>Inject into Discord</h3>
+                                    <p>Close Discord first. Reopen it and the plugins are there.</p>
+                                    <div class="cmd">
+                                        <code>pnpm inject</code
+                                        ><button
+                                            class="copy"
+                                            type="button"
+                                            data-copy="pnpm inject"
+                                            aria-label="Copy inject command"
+                                        >
+                                            <svg
+                                                viewBox="0 0 24 24"
+                                                fill="none"
+                                                stroke="currentColor"
+                                                stroke-width="2.4"
+                                                aria-hidden="true"
+                                            >
+                                                <rect x="9" y="9" width="11" height="11" />
+                                                <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+                                            </svg>
+                                        </button>
+                                    </div>
+                                </div>
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <section class="sec" id="faq" aria-labelledby="faq-title" style="padding-top: 0">
+                <div class="shell">
+                    <div class="sec-head">
+                        <h2 id="faq-title"><i aria-hidden="true"></i>Questions</h2>
+                    </div>
+                    <div class="faq">
+                        <details>
+                            <summary>
+                                <span class="pm" aria-hidden="true">+</span
+                                ><span>Is this just Equicord renamed?</span>
+                            </summary>
+                            <div class="ans">
+                                Larpcord is built on the Vencord and Equicord codebases under the
+                                GPL, and says so in the README and in every license header. What it
+                                adds is a third collection of 82 plugins, plus its own defaults and
+                                branding. If you want plain upstream, use upstream.
+                            </div>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="pm" aria-hidden="true">+</span
+                                ><span>Can other people see the fake profile?</span>
+                            </summary>
+                            <div class="ans">
+                                No. LarpCord patches your local user store, so the change appears in
+                                your own profile popout, account panel, settings and member list.
+                                Messages you send still carry your real account. That is why the
+                                editor calls it a local preview.
+                            </div>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="pm" aria-hidden="true">+</span
+                                ><span>Will I get banned?</span>
+                            </summary>
+                            <div class="ans">
+                                Client mods are against Discord's Terms of Service, and enforcement
+                                is rare but not zero. Larpcord does not automate your account,
+                                scrape your token or talk to a third-party server. Some bundled
+                                plugins do things Discord clearly dislikes; they are labelled. Turn
+                                off what you do not need.
+                            </div>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="pm" aria-hidden="true">+</span
+                                ><span>Does it collect anything?</span>
+                            </summary>
+                            <div class="ans">
+                                There is no telemetry module in the build. Plugin settings are
+                                written to the client's local data store inside your Discord profile
+                                folder. A few plugins make their own network requests, for example a
+                                GIF picker or a presence provider, and each is documented in its own
+                                file.
+                            </div>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="pm" aria-hidden="true">+</span
+                                ><span>What about the browser?</span>
+                            </summary>
+                            <div class="ans">
+                                The same source builds a web extension with
+                                <code>pnpm buildWeb</code>. The zip lands in <code>dist</code>.
+                                Firefox needs the Developer Edition to load it unsigned.
+                            </div>
+                        </details>
+                        <details>
+                            <summary>
+                                <span class="pm" aria-hidden="true">+</span
+                                ><span>How do I uninstall it?</span>
+                            </summary>
+                            <div class="ans">
+                                Run <code>pnpm uninject</code> from the same checkout, or
+                                <code>pnpm repair</code> if a Discord update left things half
+                                patched.
+                            </div>
+                        </details>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="shell">
+                <div class="foot">
+                    <div>
+                        <a class="brand" href="#top">
+                            <img
+                                src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAADdklEQVR4nO2bz08TQRTHv1sbMKakJVBNqGhVMNWktCY1Xr1wIJ4MWvwDDH8U4Q+QqmcPXriSkNBSQwxgwGhJtECX0NAfkawHmLL9sds3s9stu9NPMknbzL5539d5u7NvdxQQSU6/06h9rwPZnQ8KpZ9hp+T0gqsEdyO7s9JRa9uPiSlvCW8lt9sciKYviam0p8UzcruZhu7Gh8TUWynEM3K7HxUA8LMfpFKvQwGAmUdvpNS/+eOTcjkDpNQP4DIF5JXfOAfIGwIl/vC1vOoB+KVWD8Av8/QHAL+myR0AX78d6DeDFNBkD4CIfrW8R+oXCjywbIMHs/GM4E4BtbwPACgU86b9IuE41PIeQoGooY3MkrkNHtKLxuOZoTyJviJH4KT8E8CF+HLJ/LDAqIJIOA4ACAbut9nILOWxtnrG5awZL17eQnqxfbxucF8FKOIBoFzSGrOEiWbYLR4A1lbPGjOqdTwzfNA0kBtAEs/QB0Fvw27xDH0QqJp6fhVgAXPqasOCSx1vsBBybiHk9HqDNp5j9wJO33NQxxukgNdSYGubLa4kTIGt7Ty+rL/nGs8zKaAXPxaMkY9zXQpcTfFm9OJrdZVsz7HbYTvG0f/LnRgLxlCtl7hsCt0OC2FxHMoUr9b4xAMumgF68ZXasR0uAXDZOeBC/JENvlzhqquA3eIBl60DeuGr72JqUps4ldqhZRt8vtKaIynAiiJWp3AvUsCnaRqoTZSmypAgrNJTqR2R/aU0x1LAahD05a5q/bhjE0kBf/tQvYOnntiJpppfC+nFOKr1Em4OjXLZdN2TIaOCamYp3wjC8FCIbI+7Knxd0c+OWl0la3LVQqgbZilihOtSoBu8ZXEPPx6nBkBu/d5LAcYgBXr1aOzbxh9uV5zEqGZoBPe9wPzCrOUg8DrJY1dfFqc05d6d51w58O+8AgD4vPJVyMn5hVkAwFxqGU8fx4VsdKK1Zkh9R0CZ5AwAAJxfBsEqc6llW+wAzTVDleMFCQUAJm+nhM6EoZGoyGEAgKOT78LHGjEWjEE93Sf3//V33dp+AfV0T+g4ALjhGwYAhEb43+wyQsSfvu8XKFkIoh0M9guwD3fDz6SKwu/ixmDXGNCycTISTkoRh0Ix275xkhEJJzwdhEIxZ7x1Vs/EuLcCcXCYo22eNmJifMZVATk43CRp+w/yCMVrcD6kZgAAAABJRU5ErkJggg=="
+                                alt=""
+                                width="26"
+                                height="26"
+                            />
+                            <span>Larpcord</span>
+                        </a>
+                        <p>
+                            A Discord client mod. Source released under GPL-3.0-or-later and
+                            maintained by people who use it every day.
+                        </p>
+                    </div>
+                    <div>
+                        <h3>Project</h3>
+                        <ul>
+                            <li>
+                                <a href="https://github.com/LarpcordClient/Larpcord" rel="noopener"
+                                    >Repository</a
+                                >
+                            </li>
+                            <li><a href="#install">Installation</a></li>
+                            <li><a href="#plugins">Plugin index</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Standing on</h3>
+                        <ul>
+                            <li>
+                                <a href="https://github.com/Vendicated/Vencord" rel="noopener"
+                                    >Vencord</a
+                                >
+                            </li>
+                            <li>
+                                <a href="https://github.com/Equicord/Equicord" rel="noopener"
+                                    >Equicord</a
+                                >
+                            </li>
+                            <li><a href="#faq">Credits and licence</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="legal">
+                    <span
+                        >GPL-3.0-or-later. Not affiliated with, endorsed by or sponsored by Discord
+                        Inc.</span
+                    >
+                    <span
+                        >Discord is a trademark of Discord Inc., named only to describe what this
+                        modifies.</span
+                    >
+                </div>
+            </div>
+        </footer>
+
+        <script type="application/json" id="pluginData">
+            [
+                ["1FA", "hide the 2fa moderation warning because annoying", "illegalcord"],
+                [
+                    "AccountPanelServerProfile",
+                    "Right click your account panel in the bottom left to view your profile in the current server",
+                    "vencord"
+                ],
+                [
+                    "AddAttachments",
+                    "Allows you to add new attachments while editing messages",
+                    "vencord"
+                ],
+                ["AdvancedPermissions", "Show advanced permissions card by default.", "equicord"],
+                [
+                    "AltKrispSwitch",
+                    "Makes the Noise Suppression Popout switch between None and Krisp instead of Krisp and Standard",
+                    "equicord"
+                ],
+                ["AlwaysAnimate", "Animates anything that can be animated", "vencord"],
+                [
+                    "AlwaysExpandProfiles",
+                    "Always expands profile popouts to the full modal",
+                    "equicord"
+                ],
+                ["AlwaysExpandRoles", "Always expands the role list in profile popouts", "vencord"],
+                [
+                    "AlwaysTrust",
+                    "Removes the annoying untrusted domain and suspicious file popup",
+                    "vencord"
+                ],
+                [
+                    "Animalese",
+                    "Plays animal crossing animalese for every message sent (they yap a lot)",
+                    "equicord"
+                ],
+                [
+                    "AnonLi",
+                    "Uploads encrypted files to Anon.li Drop from the upload button context menu.",
+                    "illegalcord"
+                ],
+                ["AnonymiseFileNames", "Anonymise uploaded file names", "vencord"],
+                ["AtSomeone", "Mention someone randomly", "equicord"],
+                [
+                    "AutoDNDWhilePlaying",
+                    "Automatically updates your online status (online, idle, dnd) when launching games",
+                    "vencord"
+                ],
+                [
+                    "AutoJumpToMessage",
+                    "Automatically opens the channel from new messages.",
+                    "equicord"
+                ],
+                [
+                    "AutoModBypass",
+                    "Transforms your messages into various text styles (Fraktur, Zalgo, Squared, etc.) for automod bypass & Fun",
+                    "illegalcord"
+                ],
+                [
+                    "AutoZipper",
+                    "Automatically zips specified file types and folders before uploading to Discord",
+                    "equicord"
+                ],
+                [
+                    "BadgeSelector",
+                    "Customize user badges - add, remove, or hide any Discord badge",
+                    "illegalcord"
+                ],
+                ["BannersEverywhere", "Displays banners in the member list", "equicord"],
+                [
+                    "BetterActivities",
+                    "Shows activity icons in the member list and allows showing all activities",
+                    "equicord"
+                ],
+                [
+                    "BetterAudioPlayer",
+                    "Adds a spectrograph and oscilloscope visualizer to audio attachment players.",
+                    "equicord"
+                ],
+                [
+                    "BetterBackreading",
+                    "Improve backreading with earlier message loading and less rubberbanding.",
+                    "equicord"
+                ],
+                [
+                    "BetterBanReasons",
+                    "Create custom reasons to use in the Discord ban modal, and/or show a text input by default instead of the options.",
+                    "equicord"
+                ],
+                [
+                    "BetterBlockedUsers",
+                    "Allows you to search in blocked users list, make names selectable in settings, skips blocked profile prompt, and groups blocked / ignored messages.",
+                    "equicord"
+                ],
+                [
+                    "BetterCommands",
+                    "Enhances the command system with miscellaneous improvements.",
+                    "equicord"
+                ],
+                [
+                    "BetterFolders",
+                    "Shows server folders on dedicated sidebar and adds folder related improvements",
+                    "vencord"
+                ],
+                [
+                    "BetterForwards",
+                    "Message forward utilities including NSFW bypass and UI improvements.",
+                    "equicord"
+                ],
+                [
+                    "BetterGifAltText",
+                    "Change GIF alt text from simply being 'GIF' to containing the gif tags / filename",
+                    "vencord"
+                ],
+                [
+                    "BetterGifPicker",
+                    "Makes the gif picker open the favorite category by default",
+                    "vencord"
+                ],
+                [
+                    "BetterImageEditor",
+                    "Keeps a shelf of your pictures in the avatar and banner editor, and remembers how you cropped each one.",
+                    "equicord"
+                ],
+                [
+                    "BetterInvites",
+                    "See invites expiration date, view inviter profile and preview servers before joining by clicking the name",
+                    "equicord"
+                ],
+                [
+                    "BetterMicrophone",
+                    "This plugin allows you to further customize your microphone.",
+                    "illegalcord"
+                ],
+                [
+                    "BetterMutualServers",
+                    "Shows roles and join dates in the Mutual Servers list.",
+                    "equicord"
+                ],
+                [
+                    "BetterPlusReacts",
+                    "The amount of plus before :emoji: is the message to add it to",
+                    "equicord"
+                ],
+                [
+                    "BetterPollDetails",
+                    "Shows poll percentages and vote counts before voting or expiration without disabling the ability to vote",
+                    "equicord"
+                ],
+                [
+                    "BetterRoleContext",
+                    "Adds options to copy role color / edit role / view role icon when right clicking roles in the user profile or in the member list",
+                    "vencord"
+                ],
+                [
+                    "BetterRoleDot",
+                    "Copy role colour on RoleDot (accessibility setting) click. Also allows using both RoleDot and coloured names simultaneously",
+                    "vencord"
+                ],
+                [
+                    "BetterScreenshare",
+                    "This plugin allows you to further customize your screen sharing.",
+                    "illegalcord"
+                ],
+                [
+                    "BetterSearch",
+                    "Allows you to use channel message search options that aren't normally available",
+                    "vencord"
+                ],
+                [
+                    "BetterSessions",
+                    "Enhances the sessions (devices) menu. Allows you to view exact timestamps, give each session a custom name, and receive notifications about new...",
+                    "vencord"
+                ],
+                ["BetterSettings", "Enhances your settings-menu-opening experience", "vencord"],
+                [
+                    "BetterTimeMention",
+                    "Lets @time take durations like 24m or 2 hours and zoned times like UTC 02:45, 0300 GMT+2 or Europe/Berlin 15:00.",
+                    "equicord"
+                ],
+                [
+                    "BetterUploadButton",
+                    "Upload with a single click, open menu with right click",
+                    "vencord"
+                ],
+                ["BetterYouTubeEmbeds", "Block ads & bypass UMG blocks", "vencord"],
+                [
+                    "BiggerStreamPreview",
+                    "This plugin allows you to enlarge stream previews",
+                    "vencord"
+                ],
+                [
+                    "BlockKeywords",
+                    "Blocks messages containing specific user-defined keywords, as if the user sending them was blocked.",
+                    "equicord"
+                ],
+                ["BlockKrisp", "Prevent Krisp from loading", "equicord"],
+                ["BlurNSFW", "Blur attachments in NSFW channels until hovered", "vencord"],
+                [
+                    "BoostCounts",
+                    "Shows all the boosters in the server and the number of boosts for each booster.",
+                    "illegalcord"
+                ],
+                [
+                    "BypassPinPrompt",
+                    "Bypass the pin prompt when using the pin functions",
+                    "equicord"
+                ],
+                [
+                    "BypassStatus",
+                    "Still get notifications from specific sources when in do not disturb mode. Right-click on users/channels/guilds to set them to bypass do not...",
+                    "equicord"
+                ],
+                [
+                    "CallTimer",
+                    "Add call timers for all users in voice channels and in the connection status.",
+                    "vencord"
+                ],
+                [
+                    "CancelFriendRequest",
+                    "Adds a way to cancel outgoing friend requests from profiles.",
+                    "equicord"
+                ],
+                ["ChannelBadges", "Adds badges to channels based on their type", "equicord"],
+                [
+                    "ChannelTabs",
+                    "Group your commonly visited channels in tabs, like a browser",
+                    "equicord"
+                ],
+                ["CharacterCounter", "Adds a character counter to the chat input", "vencord"],
+                [
+                    "ClanSwitcher",
+                    "Automatically rotates Discord clan tags at a configurable interval.",
+                    "illegalcord"
+                ],
+                [
+                    "CleanChannelName",
+                    "Remove emoji and decoration from channel names. Reverts to the original while you're editing the channel.",
+                    "equicord"
+                ],
+                [
+                    "CleanerChannelGroups",
+                    "Hides all channels in collapsed categories, even if they have unread messages.",
+                    "equicord"
+                ],
+                [
+                    "ClearURLs",
+                    "Automatically removes tracking elements from URLs you send",
+                    "vencord"
+                ],
+                [
+                    "ClickableRoles",
+                    "Click on roles in user profiles and the member list to see which members have them.",
+                    "equicord"
+                ],
+                [
+                    "ClientDiagnostics",
+                    "Profiles plugins and monitors client memory growth, possible leaks, and responsiveness.",
+                    "illegalcord"
+                ],
+                [
+                    "ClientIcon",
+                    "Changes the client icon, including its Windows taskbar icon and Linux launcher icon.",
+                    "illegalcord"
+                ],
+                [
+                    "ClientSideBlock",
+                    "Allows you to locally hide almost all content from any user",
+                    "equicord"
+                ],
+                [
+                    "ClientTheme",
+                    "Recreation of the old client theme experiment. Add a color to your Discord client theme",
+                    "vencord"
+                ],
+                [
+                    "ClipsEnhancements",
+                    "Add more Clip FPS and duration options, custom clip length, RPC tagging and more",
+                    "equicord"
+                ],
+                [
+                    "ClipUpload",
+                    "Adds a button to upload a local video file as a Discord clip.",
+                    "equicord"
+                ],
+                [
+                    "CollapsibleUI",
+                    "Native collapsible channel, member, chat button, and user area surfaces.",
+                    "equicord"
+                ],
+                [
+                    "ColorSighted",
+                    "Removes the colorblind-friendly icons from statuses, just like 2015-2017 Discord",
+                    "vencord"
+                ],
+                [
+                    "CommandPalette",
+                    "Raycast style command palette for running actions anywhere in Discord",
+                    "equicord"
+                ],
+                [
+                    "ConfigEditor",
+                    "Edit client settings live, create named backups and remove unused plugin configuration.",
+                    "illegalcord"
+                ],
+                [
+                    "ConsoleCleaner",
+                    "Filters noisy Discord logs and deduplicates repeated messages without replacing console methods.",
+                    "illegalcord"
+                ],
+                ["ConsoleJanitor", "Disables annoying console messages/errors", "vencord"],
+                [
+                    "ConsoleShortcuts",
+                    "Adds shorter Aliases for many things on the window. Run `shortcutList` for a list.",
+                    "vencord"
+                ],
+                [
+                    "ContentWarning",
+                    "Allows you to specify certain trigger words that will be blurred by default. Hovering/Clicking on the blurred content will reveal it.",
+                    "equicord"
+                ],
+                [
+                    "CopyEmojiMarkdown",
+                    "Allows you to copy emojis as formatted string (<:blobcatcozy:1026533070955872337>)",
+                    "vencord"
+                ],
+                [
+                    "CopyFileContents",
+                    "Adds a button to text file attachments to copy their contents",
+                    "vencord"
+                ],
+                [
+                    "CopyProfileColors",
+                    "A plugin to copy people's profile gradient colors to clipboard.",
+                    "equicord"
+                ],
+                ["CopyStatusUrls", "Copy the users status url when you right-click it", "equicord"],
+                [
+                    "CopyUserMention",
+                    "Adds a button to copy user's mention on the user context menu, works best with ValidUser.",
+                    "equicord"
+                ],
+                [
+                    "CopyUserURLs",
+                    "Adds a 'Copy User URL' option to the user context menu.",
+                    "vencord"
+                ],
+                [
+                    "CrashHandler",
+                    "Utility plugin for handling and possibly recovering from crashes without a restart",
+                    "vencord"
+                ],
+                [
+                    "CrashHandlerEnhanced",
+                    "Adds Illegalcord crash recovery, support guidance, and a copyable crash report.",
+                    "illegalcord"
+                ],
+                ["CursorBuddy", "Adds a sprite that follows your cursor.", "equicord"],
+                ["CustomCommands", "Allows you to create custom slash commands / tags", "vencord"],
+                [
+                    "CustomDNS",
+                    "Resolve Discord hosts through DNS.SB, Quad9, or custom DNS servers.",
+                    "illegalcord"
+                ],
+                ["CustomFolderIcons", "Customize folder icons with any png", "equicord"],
+                [
+                    "CustomIdle",
+                    "Allows you to set the time before Discord goes idle (or disable auto-idle)",
+                    "vencord"
+                ],
+                [
+                    "CustomRPC",
+                    "Add a fully customisable Rich Presence (Game status) to your Discord profile",
+                    "vencord"
+                ],
+                ["CustomSounds", "Customize Discord's sounds.", "equicord"],
+                [
+                    "CustomStatusTimeouts",
+                    "Adds configurable timeout presets to the status (presence) menu.",
+                    "equicord"
+                ],
+                [
+                    "CustomStream-Preview",
+                    "Replace your stream preview with your own images, with profiles and a slideshow.",
+                    "illegalcord"
+                ],
+                ["CustomTimestamps", "Custom timestamps on messages and tooltips", "equicord"],
+                [
+                    "CustomUserColors",
+                    "Lets you add a custom color to any user, anywhere! Highly recommend to use with typingTweaks and roleColorEverywhere",
+                    "equicord"
+                ],
+                [
+                    "Dearrow",
+                    "Makes YouTube embed titles and thumbnails less sensationalist, powered by Dearrow",
+                    "vencord"
+                ],
+                [
+                    "Declutter",
+                    "Cleans up Discord by removing non-essential UI elements like profile effects, shop tabs, boosts, and more.",
+                    "equicord"
+                ],
+                [
+                    "DecodeBase64",
+                    "Decode base64 content of any message and copy the decoded content.",
+                    "equicord"
+                ],
+                [
+                    "Decor",
+                    "Create and use your own custom avatar decorations, or pick your favorite from the presets.",
+                    "vencord"
+                ],
+                [
+                    "DetectBlock",
+                    "Detects users who have blocked you and warns when they appear in voice channels or group DMs.",
+                    "illegalcord"
+                ],
+                [
+                    "DevCompanion",
+                    "Dev Companion Plugin. Please report anything not working or being weird (most likely its a bug) to sadan, either ping or dm, thanks!",
+                    "vencord"
+                ],
+                [
+                    "DirectFileDownload",
+                    "Directly download files from Discord instead of opening them in the browser",
+                    "vencord"
+                ],
+                ["DisableAnimations", "Disables most of Discord's animations.", "illegalcord"],
+                [
+                    "DisableCallIdle",
+                    "Disables automatically getting kicked from a DM voice call after 3 minutes and being moved to an AFK voice channel.",
+                    "vencord"
+                ],
+                ["DisableCameras", "Disables cameras in a call by default", "equicord"],
+                [
+                    "DisableDeepLinks",
+                    "Disables Discord's stupid deep linking feature which tries to force you to use their Desktop App",
+                    "vencord"
+                ],
+                [
+                    "DiscordCleaner",
+                    "Clears Discord cache, logs and old temporary files on Windows, Linux and macOS.",
+                    "illegalcord"
+                ],
+                [
+                    "DiscordDevBanner",
+                    "Enables the Discord developer banner, in which displays the build-ID",
+                    "equicord"
+                ],
+                [
+                    "DiscordHardened",
+                    "The best Discord plugin in the world for reducing tracking, improving privacy, offering advanced controls, and strengthening Discord's Electron...",
+                    "illegalcord"
+                ],
+                [
+                    "DiscordLock",
+                    "Locks Discord on startup, on inactivity, and on specified servers/channels/DMs.",
+                    "illegalcord"
+                ],
+                [
+                    "DontLimitMe",
+                    "removes the limit on message sending. spam away! (Bannable)",
+                    "illegalcord"
+                ],
+                [
+                    "DontRoundMyTimestamps",
+                    "Always rounds relative timestamps down, so 7.6y becomes 7y instead of 8y",
+                    "vencord"
+                ],
+                [
+                    "DownloadAllAttachments",
+                    "Adds a popover button to download all attachments in a message at once.",
+                    "equicord"
+                ],
+                [
+                    "DraftNavigator",
+                    "Search unsent drafts, preview their text, and jump to the channel.",
+                    "equicord"
+                ],
+                [
+                    "DragFavoriteEmotes",
+                    "Adds the ability to change the order of your favorite emotes",
+                    "equicord"
+                ],
+                [
+                    "Dragify",
+                    "Drop users, channels, or servers into chat to insert mentions or invites.",
+                    "equicord"
+                ],
+                [
+                    "DuplicateCategory",
+                    "Adds an option to duplicate a category with the same permissions.",
+                    "equicord"
+                ],
+                ["EditUsers", "Customize how users appear in your Discord client.", "vencord"],
+                ["ElementHighlighter", "Highlight and inspect elements easily.", "equicord"],
+                [
+                    "EmbeddedURLs",
+                    "Turns plain social links into embeddable URLs so posts and videos are fully viewable in Discord instead of forcing users to open the external site.",
+                    "illegalcord"
+                ],
+                [
+                    "EquibopStreamFixes",
+                    "Tries to fix stream quality on Equibop by patching Discord's encoder and quality restrictions.",
+                    "equicord"
+                ],
+                [
+                    "EquicordHelper",
+                    "Used to provide support and fix discord caused crashes.",
+                    "equicord"
+                ],
+                [
+                    "EquicordToolbox",
+                    "Adds a button next to the inbox button in the channel header that houses Equicord quick actions",
+                    "equicord"
+                ],
+                ["Equissant", "Crossant every specified amount of clicks :trolley:", "equicord"],
+                ["EquiTweaks", "A collection of small tweaks and fixes for Discord.", "equicord"],
+                [
+                    "ExitSounds",
+                    "Play soundboard sounds when you disconnect from voice.",
+                    "equicord"
+                ],
+                [
+                    "ExpandedWidgets",
+                    "Enables setting multiple of the same tags for a game in your profile",
+                    "illegalcord"
+                ],
+                [
+                    "Experiments",
+                    "Enable Access to Experiments & other dev-only features in Discord!",
+                    "vencord"
+                ],
+                ["ExportMessages", "Allows you to export any message to a file", "equicord"],
+                [
+                    "ExpressionManager",
+                    "Clone Emotes & Stickers. Adds context menu options to quickly clone, edit, or delete them. Also adds Copy & Save options for stickers",
+                    "vencord"
+                ],
+                [
+                    "F8Break",
+                    "Pause the client when you press F8 with DevTools (+ breakpoints) open.",
+                    "vencord"
+                ],
+                [
+                    "FakeMuteAndDeafen",
+                    "You can fake mute and deafen yourself. You can continue speaking and being heard during this time.",
+                    "illegalcord"
+                ],
+                [
+                    "FakeNitro",
+                    "Allows you to send fake emojis/stickers, use nitro themes, and stream in nitro quality",
+                    "vencord"
+                ],
+                [
+                    "FakeProfileThemes",
+                    "Allows profile theming by hiding the colors in your bio thanks to invisible 3y3 encoding",
+                    "vencord"
+                ],
+                ["FastDeleteChannels", "Adds a trash icon to delete channels", "equicord"],
+                [
+                    "FastGifPicker",
+                    "Makes the GIF picker load lighter previews, retry failures, and avoid starting too many GIFs at once.",
+                    "illegalcord"
+                ],
+                ["FavoriteAnything", "Favorite any image, video, or file attachment", "equicord"],
+                [
+                    "FavoriteEmojiFirst",
+                    "Puts your favorite emoji first in the emoji autocomplete and also has emoji alias.",
+                    "vencord"
+                ],
+                [
+                    "FileUpload",
+                    "Upload files to hosting services like Zipline, Nest, S3, and WebDAV",
+                    "equicord"
+                ],
+                [
+                    "FindReply",
+                    "Jumps to the earliest reply to a message in a channel (lets you follow past conversations more easily).",
+                    "equicord"
+                ],
+                [
+                    "FixCodeblockGap",
+                    "Removes the gap between codeblocks and text below it",
+                    "vencord"
+                ],
+                [
+                    "FixFileExtensions",
+                    "Fixes file extensions by renaming them to a compatible supported format if possible",
+                    "equicord"
+                ],
+                [
+                    "FixImagesQuality",
+                    "Improves quality of images by loading them at their original resolution",
+                    "vencord"
+                ],
+                [
+                    "FixSpotifyEmbeds",
+                    "Fixes spotify embeds being incredibly loud by letting you customise the volume",
+                    "vencord"
+                ],
+                [
+                    "FloeP2PService",
+                    "Shares files and folders through Floe P2P CLI sessions.",
+                    "illegalcord"
+                ],
+                [
+                    "FollowUser",
+                    "Adds a follow option in the user context menu to always be in the same VC as them",
+                    "illegalcord"
+                ],
+                ["FollowVoiceUser", "Follow a friend in voice chat.", "equicord"],
+                ["FontLoader", "Loads any font from Google Fonts", "equicord"],
+                [
+                    "ForceOwnerCrown",
+                    "Force the owner crown next to usernames even if the server is large.",
+                    "vencord"
+                ],
+                [
+                    "FrequentQuickSwitcher",
+                    "Rewrites and filters the quick switcher results to be your most frequent channels",
+                    "equicord"
+                ],
+                ["FriendCodes", "Generate FriendCodes to easily add friends", "equicord"],
+                [
+                    "FriendInvites",
+                    "Create and manage friend invite links via slash commands (/create friend invite, /view friend invites, /revoke friend invites).",
+                    "vencord"
+                ],
+                [
+                    "FriendshipRanks",
+                    "Adds badges showcasing how long you have been friends with a user for",
+                    "equicord"
+                ],
+                [
+                    "FriendTags",
+                    "Allows you to filter by custom tags in the quick switcher by starting a search with &",
+                    "equicord"
+                ],
+                [
+                    "FullSearchContext",
+                    "Makes the message context menu in message search results have all options you'd expect",
+                    "vencord"
+                ],
+                ["FullVCPFP", "Makes avatars take up the entire vc tile", "equicord"],
+                [
+                    "GameActivityToggle",
+                    "Adds a button next to the mic and deafen button to toggle game activity. Right click it to toggle Spotify activity.",
+                    "vencord"
+                ],
+                [
+                    "GatewayLogger",
+                    "Logs gateway events to the console with optional full payloads.",
+                    "illegalcord"
+                ],
+                [
+                    "GhostClient",
+                    "Reduces visible client mod clues in activities and screen captures.",
+                    "illegalcord"
+                ],
+                ["Ghosted", "A cute ghost will appear if you don't answer their DMs", "equicord"],
+                [
+                    "GhostSelfbot",
+                    "Launch Ghost Selfbot (exe or source code) with optional auto-token fill from your current Discord session",
+                    "illegalcord"
+                ],
+                ["GifCollections", "Allows you to create collections of gifs.", "equicord"],
+                [
+                    "GifMaker",
+                    "Create and caption GIFs from any media in chat or the GIF picker.",
+                    "equicord"
+                ],
+                [
+                    "GifPaste",
+                    "Makes picking a gif in the gif picker insert a link into the chatbox instead of instantly sending it",
+                    "vencord"
+                ],
+                [
+                    "GifProviderSwitcher",
+                    "Allows you to use Tenor or Giphy GIF search instead of Klipy",
+                    "vencord"
+                ],
+                [
+                    "GitHubRepos",
+                    "Displays a user's public GitHub repositories in their profile",
+                    "equicord"
+                ],
+                ["GlobalBadges", "Adds global badges from other client mods", "equicord"],
+                ["GoogleThat", "Adds a command to send a internet search link", "equicord"],
+                [
+                    "GpuBinder",
+                    "Forces Discord to stay bound to a specific GPU even after updates by managing Windows Registry keys.",
+                    "illegalcord"
+                ],
+                [
+                    "GreetStickerPicker",
+                    "Allows you to use any greet sticker instead of only the random one by right-clicking the 'Wave to say hi!' button",
+                    "vencord"
+                ],
+                [
+                    "GuildPickerDumper",
+                    "Context menu to dump and download a server's emojis and stickers.",
+                    "equicord"
+                ],
+                ["HideChatButtons", "Able to hide the chat buttons", "equicord"],
+                [
+                    "HideMedia",
+                    "Hide attachments and embeds for individual messages via hover button",
+                    "vencord"
+                ],
+                [
+                    "HideMessages",
+                    "Temporarily hide messages and DMs until you restart.",
+                    "equicord"
+                ],
+                [
+                    "HideServers",
+                    "Allows you to hide servers from the guild list and quick switcher by right clicking them",
+                    "equicord"
+                ],
+                [
+                    "Hisako's Optimizations",
+                    "Reduces Discord spring and typing animations.",
+                    "illegalcord"
+                ],
+                [
+                    "HomeTyping",
+                    "Changes the home button to a typing indicator if someone in your dms is typing",
+                    "equicord"
+                ],
+                [
+                    "HopOn",
+                    "Hop on! Opens a configurable URL when a message matches a custom regex in the current channel.",
+                    "equicord"
+                ],
+                ["Husk", "Adds Husk button (check settings to change used emoji)", "equicord"],
+                ["IconViewer", "Adds a new tab to settings to preview all icons.", "equicord"],
+                [
+                    "IdleAutoRestart",
+                    "Automatically restarts the client after being idle for a configurable amount of time, but avoids restarting while you are in VC.",
+                    "equicord"
+                ],
+                [
+                    "IgnoreActivities",
+                    "Ignore activities from showing up on your status ONLY. You can configure which ones are specifically ignored from the Registered Games and...",
+                    "vencord"
+                ],
+                [
+                    "IgnoreCalls",
+                    "Allows you to ignore calls from specific users or dm groups.",
+                    "equicord"
+                ],
+                ["IGP", "Illegalcord PGP encryption.", "illegalcord"],
+                [
+                    "IllegalcordAnnouncements",
+                    "Shows Illegalcord Telegram and GitHub announcements.",
+                    "illegalcord"
+                ],
+                [
+                    "IllegalcordDynamicIsland",
+                    "Adds a Dynamic Island for Spotify, SoundCloud, calls, screen sharing, and notifications.",
+                    "illegalcord"
+                ],
+                [
+                    "IllegalcordEasterEgg",
+                    "Shows random Illegalcord loading jokes and gives developers colorful names in voice channels.",
+                    "illegalcord"
+                ],
+                [
+                    "IllegalcordTutorial",
+                    "Shows a first-run guided tutorial for Illegalcord features.",
+                    "illegalcord"
+                ],
+                [
+                    "IllegalMessageLogger",
+                    "Persistently logs deleted and edited messages with batched storage, pagination, search and automatic maintenance.",
+                    "illegalcord"
+                ],
+                ["ILoveSpam", "Do not hide messages from 'likely spammers'", "vencord"],
+                [
+                    "ImageFilename",
+                    "Display the file name of images & GIFs as a tooltip when hovering over them",
+                    "vencord"
+                ],
+                [
+                    "ImageLink",
+                    "Never hide image links in messages, even if it's the only content",
+                    "vencord"
+                ],
+                [
+                    "ImageZoom",
+                    "Lets you zoom in to images and gifs. Use scroll wheel to zoom in and shift + scroll wheel to increase lens radius / size",
+                    "vencord"
+                ],
+                [
+                    "ImplicitRelationships",
+                    "Shows your implicit relationships in the Friends tab.",
+                    "vencord"
+                ],
+                ["Ingtoninator", "Suffixes 'ington' to a random word in your message", "equicord"],
+                [
+                    "InRole",
+                    "Know who is in a role with the role context menu or /inrole command (read plugin info!)",
+                    "equicord"
+                ],
+                [
+                    "InstantScreenshare",
+                    "Instantly screenshare when joining a voice channel with support for desktop sources, windows, and video input devices (cameras, capture cards)",
+                    "equicord"
+                ],
+                ["InvisibleChat", "Encrypt your Messages in a non-suspicious way!", "equicord"],
+                [
+                    "InviteDefaults",
+                    "Allows you to edit the default values when creating server invites.",
+                    "equicord"
+                ],
+                [
+                    "IrcColors",
+                    "Makes username colors in chat unique, like in IRC clients",
+                    "vencord"
+                ],
+                [
+                    "IRememberYou",
+                    "Locally saves everyone you've been communicating with (including servers), in case of lose",
+                    "equicord"
+                ],
+                [
+                    "JumpTo",
+                    "Adds context menu options to jump to the start or bottom of a channel/DM.",
+                    "equicord"
+                ],
+                ["JumpToTop", "Adds a button to jump to the first message in a channel", "vencord"],
+                [
+                    "KeepCurrentChannel",
+                    "Attempt to navigate to the channel you were in before switching accounts or loading Discord.",
+                    "vencord"
+                ],
+                [
+                    "KeyboardNavigation",
+                    "Allows you to navigate the UI with a keyboard.",
+                    "equicord"
+                ],
+                [
+                    "KeyboardSounds",
+                    "Adds OperaGX or osu! sound effects when typing on your keyboard.",
+                    "equicord"
+                ],
+                [
+                    "KeywordNotify",
+                    "Sends a notification if a given message matches certain keywords or regexes",
+                    "equicord"
+                ],
+                [
+                    "LarpCord",
+                    "Visually customize your local Discord profile preview with names, avatars, banners, badges and effects.",
+                    "illegalcord"
+                ],
+                [
+                    "LastActive",
+                    "A plugin to jump to last active message from yourself or another user in a channel/server.",
+                    "equicord"
+                ],
+                [
+                    "LegalWarnings",
+                    "Displays legal and responsible use warnings for Illegalcord plugins.",
+                    "illegalcord"
+                ],
+                [
+                    "LimitlessScreenshare",
+                    "Adds a slider for screenshare resolution and fps.",
+                    "equicord"
+                ],
+                ["LoadingQuotes", "Replace Discords loading quotes", "vencord"],
+                [
+                    "LoginWithQR",
+                    "Allows you to login to another device by scanning a login QR code, just like on mobile!",
+                    "equicord"
+                ],
+                [
+                    "MarkdownTables",
+                    "Render GitHub-style markdown tables in Discord messages.",
+                    "equicord"
+                ],
+                [
+                    "MassMention",
+                    "Mention multiple users in a server with configurable batch sizes. Use /massmention to start.",
+                    "illegalcord"
+                ],
+                [
+                    "MediaPlaybackSpeed",
+                    "Allows changing the (default) playback speed of media embeds",
+                    "equicord"
+                ],
+                [
+                    "MemberCount",
+                    "Shows the number of online members, total members, and users in voice channels on the server - in the member list and tooltip.",
+                    "vencord"
+                ],
+                ["MentionAvatars", "Shows user avatars and role icons inside mentions", "vencord"],
+                [
+                    "MessageBurst",
+                    "Merges messages sent within a time period with your previous sent message if no one else sends a message before you.",
+                    "equicord"
+                ],
+                ["MessageClickActions", "Customize click actions on messages.", "vencord"],
+                [
+                    "MessageColors",
+                    "Displays color codes like #FF0042 inside of messages",
+                    "equicord"
+                ],
+                [
+                    "MessageFetchTimer",
+                    "Shows how long it took to fetch messages for the current channel",
+                    "equicord"
+                ],
+                [
+                    "MessageLatency",
+                    "Displays an indicator for messages that took ≥n seconds to send",
+                    "vencord"
+                ],
+                [
+                    "MessageLinkEmbeds",
+                    "Adds a preview to messages that link another message",
+                    "vencord"
+                ],
+                [
+                    "MessageLinkTooltip",
+                    "Adds a tooltip with a message preview when hovering over message links, replies, and forwarded messages.",
+                    "equicord"
+                ],
+                ["MessageLogger", "Temporarily logs deleted and edited messages.", "vencord"],
+                [
+                    "MessageLoggerEnhanced",
+                    "Improves MessageLogger with edited message history, ghost ping detection and more",
+                    "equicord"
+                ],
+                ["MessageNotifier", "Get toasts for when chosen users send a message", "equicord"],
+                [
+                    "MessagePeek",
+                    "Shows the last message preview and timestamp in the Direct Messages list.",
+                    "equicord"
+                ],
+                [
+                    "MessageTranslate",
+                    "Auto translate messages to your language with caching, per-channel toggles, and more options.",
+                    "equicord"
+                ],
+                ["MicLoopbackTester", "Adds mic loopback test icon to the user panel", "equicord"],
+                [
+                    "MiddleClickTweaks",
+                    "Various middle click tweaks, such as with pasting and link opening.",
+                    "equicord"
+                ],
+                ["MoreCommands", "Adds various fun and useful commands", "equicord"],
+                [
+                    "MoreQuickReactions",
+                    "Improves the quick react buttons in the message context menu.",
+                    "vencord"
+                ],
+                [
+                    "MoreStickers",
+                    "Adds sticker packs from other social media platforms. (e.g. LINE)",
+                    "equicord"
+                ],
+                [
+                    "MoreUserTags",
+                    "Adds tags for webhooks and moderative roles (owner, admin, etc.)",
+                    "equicord"
+                ],
+                [
+                    "Moyai",
+                    "Plays a 🗿 sound effect whenever a moyai emoji is sent, reacted, or used as a voice effect in your current channel.",
+                    "equicord"
+                ],
+                [
+                    "MultiInstance",
+                    "Opens extra Illegalcord windows with separate Discord sessions.",
+                    "illegalcord"
+                ],
+                ["MusicControls", "Music Controls and Lyrics for multiple services", "equicord"],
+                ["MusicRichPresence", "Rich Presence for Last.FM/Listenbrainz", "vencord"],
+                [
+                    "MutedServersActivityBadge",
+                    "Keeps the servers activity badge visible even when server is muted.",
+                    "vencord"
+                ],
+                ["MutualGroupDMs", "Shows mutual group dms in profiles", "vencord"],
+                [
+                    "MutualScanner",
+                    "Scans selected servers for members that share at least one mutual friend with your account and saves the results locally.",
+                    "illegalcord"
+                ],
+                [
+                    "NeverPausePreviews",
+                    "Prevents in-call/PiP previews (screenshare, streams, etc) from pausing even if the client loses focus",
+                    "equicord"
+                ],
+                [
+                    "NewGuildSettings",
+                    "Automatically mute new servers and change various other settings upon joining",
+                    "vencord"
+                ],
+                [
+                    "NewPluginsManager",
+                    "Utility that notifies you when new plugins are added to Equicord",
+                    "equicord"
+                ],
+                [
+                    "NightcordPort",
+                    "Marks Illegalcord plugins ported from Nightcord and Testcord.",
+                    "illegalcord"
+                ],
+                [
+                    "NitroSniper",
+                    "Automatically redeems Nitro gift links sent in chat.",
+                    "illegalcord"
+                ],
+                [
+                    "NitroSniper Nighty Ver",
+                    "Nighty Selfbot Nitro Sniper (This plugin is mandatory only for Nighty selfbot users.",
+                    "illegalcord"
+                ],
+                [
+                    "NoBlockedMessages",
+                    "Hide all blocked/ignored messages from chat completely.",
+                    "vencord"
+                ],
+                [
+                    "NoDevtoolsWarning",
+                    "Disables the 'HOLD UP' banner in the console. As a side effect, also prevents Discord from hiding your token, which prevents random logouts.",
+                    "vencord"
+                ],
+                ["NoF1", "Disables F1 help bind.", "vencord"],
+                [
+                    "NoMaskedUrlPaste",
+                    "Pasting a link while having text selected will not paste as masked URL",
+                    "vencord"
+                ],
+                ["NoMiddleClickPaste", "Disable Linux middle-click paste - Linux only", "vencord"],
+                ["NoMosaic", "Removes Discord image mosaic", "vencord"],
+                [
+                    "NoNitroUpsell",
+                    "Removes all of Discord's nitro upsells by tricking the client into thinking you have nitro.",
+                    "equicord"
+                ],
+                ["NoOnboardingDelay", "Skips the slow and annoying onboarding delay", "vencord"],
+                [
+                    "NoPendingCount",
+                    "Removes the ping count of incoming friend requests, message requests, and nitro offers.",
+                    "vencord"
+                ],
+                [
+                    "NoProfileThemes",
+                    "Completely removes Nitro profile themes from everyone but yourself",
+                    "vencord"
+                ],
+                [
+                    "NoPushToTalk",
+                    "Bypasses the push-to-talk requirement for voice activity in channels that enforce it.",
+                    "equicord"
+                ],
+                ["NoReplyMention", "Disables reply pings by default", "vencord"],
+                ["NormalizeMessageLinks", "Strip canary/ptb from message links", "equicord"],
+                [
+                    "NoRoleHeaders",
+                    "We are all equal!! Removes the role headers in the member list.",
+                    "equicord"
+                ],
+                ["NoRPC", "Disables Discord's RPC server.", "equicord"],
+                [
+                    "NoServerEmojis",
+                    "Do not show server emojis in the autocomplete menu.",
+                    "vencord"
+                ],
+                [
+                    "NoSystemBadge",
+                    "Disables the taskbar and system tray unread count badge.",
+                    "vencord"
+                ],
+                ["NotificationTitle", "Makes desktop notifications more informative", "equicord"],
+                [
+                    "NotificationVolume",
+                    "Save your ears and set a separate volume for notifications and in-app sounds",
+                    "vencord"
+                ],
+                [
+                    "NoTypingAnimation",
+                    "Disables the CPU-intensive typing dots animation",
+                    "vencord"
+                ],
+                [
+                    "NoUnblockToJump",
+                    "Allows you to jump to messages of blocked or ignored users and likely spammers without unblocking them",
+                    "vencord"
+                ],
+                [
+                    "OnePingPerDM",
+                    "If unread messages are sent by a user in DMs multiple times, you'll only receive one audio ping. Read the messages to reset the limit",
+                    "vencord"
+                ],
+                [
+                    "OpenInApp",
+                    "Open links in their respective apps instead of your browser",
+                    "vencord"
+                ],
+                ["OpenInMpv", "Opens video attachments and embeds in mpv.", "equicord"],
+                [
+                    "OpenOptimizer",
+                    "Uses Hisako's Optimizations to reduce interface animations without delaying updates.",
+                    "illegalcord"
+                ],
+                [
+                    "OpSec",
+                    "Safely autocorrects outgoing messages without touching links, mentions, or code.",
+                    "illegalcord"
+                ],
+                ["OrbolayBridge", "Bridge plugin to connect Orbolay to Discord", "equicord"],
+                [
+                    "OSINTToolkit",
+                    "Adds OSINT commands and quick lookup links, including CordCat Discord intelligence tools.",
+                    "illegalcord"
+                ],
+                [
+                    "OverrideForumDefaults",
+                    "Allows you to override default forum layout/sort order. you can still change it on a per-channel basis",
+                    "vencord"
+                ],
+                [
+                    "PartyMode",
+                    "Allows you to use party mode cause the party never ends ✨",
+                    "equicord"
+                ],
+                [
+                    "PauseInvitesForever",
+                    "Brings back the option to pause invites indefinitely that stupit Discord removed.",
+                    "vencord"
+                ],
+                [
+                    "PermissionFreeWill",
+                    "Disables the client-side restrictions for channel permission management.",
+                    "vencord"
+                ],
+                [
+                    "PermissionsViewer",
+                    "View the permissions a user or channel has, and the roles of a server",
+                    "vencord"
+                ],
+                [
+                    "PetPet",
+                    "Adds a /petpet slash command to create headpet gifs from any image",
+                    "vencord"
+                ],
+                ["PhilsPluginLibrary", "A library for phil's plugins", "illegalcord"],
+                [
+                    "PictureInPicture",
+                    "Adds picture in picture to videos (next to the Download button)",
+                    "vencord"
+                ],
+                [
+                    "PinDMs",
+                    "Allows you to pin private channels to the top of your DM list. To pin/unpin or re-order pins, right click DMs",
+                    "vencord"
+                ],
+                [
+                    "PingNotifications",
+                    "Customizable notifications with improved mention formatting",
+                    "equicord"
+                ],
+                ["PinIcon", "Adds a pin icon to pinned messages", "equicord"],
+                ["PlainFolderIcon", "Dont show the small guild icons in folders", "vencord"],
+                [
+                    "PlatformIndicators",
+                    "Adds platform indicators (Desktop, Mobile, Web...) to users",
+                    "vencord"
+                ],
+                ["PlatformSpoofer", "Spoof what platform or device you're on", "illegalcord"],
+                [
+                    "PluginStars",
+                    "Star your favourite plugins to pin them to the top of the plugin list.",
+                    "illegalcord"
+                ],
+                [
+                    "PolishWording",
+                    "Tweaks your messages to make them look nicer and have better grammar. See settings",
+                    "equicord"
+                ],
+                [
+                    "PresenceLab",
+                    "Local-only dashboard for operators, targets, and manually logged experimental presence sessions.",
+                    "illegalcord"
+                ],
+                ["PreviewMessage", "Lets you preview your message before sending it.", "vencord"],
+                ["PrivateSearchBrowser", "Opens a hardened private search window.", "illegalcord"],
+                [
+                    "ProfileSets",
+                    "Allows you to save and load different profile presets.",
+                    "equicord"
+                ],
+                [
+                    "Questify",
+                    "Enhance specific Quest features, disable annoyances, or completely remove Quests.",
+                    "equicord"
+                ],
+                [
+                    "QuickMention",
+                    "Adds a quick mention button to the message actions bar",
+                    "vencord"
+                ],
+                [
+                    "QuickReply",
+                    "Reply to (ctrl + up/down) and edit (ctrl + shift + up/down) messages via keybinds",
+                    "vencord"
+                ],
+                [
+                    "QuickThemeSwitcher",
+                    "Quickly switch between themes using keyboard shortcuts.",
+                    "equicord"
+                ],
+                [
+                    "Quoter",
+                    "Adds the ability to create an inspirational quote image from a message.",
+                    "equicord"
+                ],
+                [
+                    "RamOptimizer",
+                    "Adaptively reduces memory used by Discord's Electron processes while in the background.",
+                    "illegalcord"
+                ],
+                [
+                    "RandomVoice",
+                    "Adds a button near mute to join a random voice channel.",
+                    "equicord"
+                ],
+                ["ReactErrorDecoder", "Minified React Error", "vencord"],
+                [
+                    "ReactionTimestamps",
+                    "Shows each reaction time in the reaction popout.",
+                    "equicord"
+                ],
+                [
+                    "ReadAllNotificationsButton",
+                    "Read all server notifications with a single button click!",
+                    "vencord"
+                ],
+                [
+                    "RecentDMSwitcher",
+                    "Ctrl+Tab between most recently used DMs (Ctrl+Shift+Tab reverse)",
+                    "equicord"
+                ],
+                [
+                    "RelationshipNotifier",
+                    "Notifies you when a friend, group chat, or server removes you.",
+                    "vencord"
+                ],
+                ["RemixRevived", "Revives Remix and brings it to Desktop", "equicord"],
+                [
+                    "RepeatMessages",
+                    "Allows you to repeat messages quickly. If you hold shift while clicking the Repeat option, it will reply to the message.",
+                    "equicord"
+                ],
+                [
+                    "ReplaceGoogleSearch",
+                    "Replaces the Google search with different Engine(s)",
+                    "vencord"
+                ],
+                [
+                    "ReplyPingControl",
+                    "Control whether to always or never get pinged on message replies, with whitelist and blacklist features",
+                    "equicord"
+                ],
+                ["ReplyTimestamp", "Shows a timestamp on replied-message previews", "vencord"],
+                [
+                    "RevealAllSpoilers",
+                    "Reveal all spoilers in a message by Ctrl-clicking a spoiler, or in the chat with Ctrl+Shift-click",
+                    "vencord"
+                ],
+                ["ReverseImageSearch", "Adds ImageSearch to image context menus", "vencord"],
+                ["ReviewDB", "Review other users (Adds a new settings to profiles)", "vencord"],
+                ["RichMagnetLinks", "Renders magnet links like message links", "equicord"],
+                [
+                    "RichPresence",
+                    "Unified rich presence hub for AudioBookShelf, osu!, stats.fm, Jellyfin, Plex, Navidrome, and Gensokyo Radio.",
+                    "equicord"
+                ],
+                ["RoleColorEverywhere", "Adds the top role color anywhere possible", "vencord"],
+                ["RPCEditor", "Edit the type and content of any Rich Presence", "equicord"],
+                ["SaveFavoriteGIFs", "Export favorited GIF urls", "equicord"],
+                [
+                    "ScamLinkDetector",
+                    "Detects and warns about scam links using the Discord AntiScam database",
+                    "illegalcord"
+                ],
+                [
+                    "ScheduledMessages",
+                    "Schedule messages to be sent at a specific time or after a delay.",
+                    "equicord"
+                ],
+                [
+                    "ScreenRecorder",
+                    "Adds an option to record your screen and upload the recording to the channel",
+                    "equicord"
+                ],
+                [
+                    "ScreenShareAlert",
+                    "Sends native notifications when someone starts sharing their screen in voice.",
+                    "illegalcord"
+                ],
+                ["SearchFix", "We dropped the magnifying glass!", "equicord"],
+                [
+                    "SecretRingToneEnabler",
+                    "Always play the secret version of the discord ringtone (except during special ringtone events)",
+                    "vencord"
+                ],
+                [
+                    "SecureBookmarks",
+                    "Saves encrypted message bookmarks from the message context menu.",
+                    "illegalcord"
+                ],
+                [
+                    "Securecord",
+                    "AES-256 end-to-end encryption for Discord. Share the same password with other users to communicate securely.",
+                    "illegalcord"
+                ],
+                [
+                    "SecurecordOpossum",
+                    "High-Performance, Post-Quantum Resilient end-to-end encryption for Discord based on BlazingOpossum cipher. Share the same password with other...",
+                    "illegalcord"
+                ],
+                [
+                    "SecureZipper",
+                    "Encrypts Discord uploads into 7z archives with AES-256 before sending. (Required 7zip & Windows)",
+                    "illegalcord"
+                ],
+                ["SedEnhanced", "Expands on Discord's rudimentary `sed` support.", "equicord"],
+                [
+                    "SekaiStickers",
+                    "Sekai Stickers built in discord originally from github.com/TheOriginalAyaka",
+                    "equicord"
+                ],
+                [
+                    "SendTimestamps",
+                    "Send timestamps easily via chat box button & text shortcuts. Read the extended description!",
+                    "vencord"
+                ],
+                [
+                    "SendTrail",
+                    "Tracks your newly sent messages, lets you select them, and purges them in a dedicated Illegalcord settings page.",
+                    "illegalcord"
+                ],
+                [
+                    "ServerBadges",
+                    "Make servers you own read as natively Verified/Partnered (real header + tooltip badges), plus the real Partnered Server Owner badge on your profile.",
+                    "illegalcord"
+                ],
+                [
+                    "ServerCloner",
+                    "Clone servers with channels, roles, permissions and community features.",
+                    "illegalcord"
+                ],
+                ["ServerInfo", "Allows you to view info about a server", "vencord"],
+                [
+                    "ServerListIndicators",
+                    "Add online friend count or server count in the server list",
+                    "vencord"
+                ],
+                [
+                    "ServerSearch",
+                    "Navigate your servers better with a quick search button",
+                    "equicord"
+                ],
+                [
+                    "ShareClientConfig",
+                    "Share your Illegalcord configuration in chat without API keys or other sensitive values.",
+                    "illegalcord"
+                ],
+                [
+                    "ShikiCodeblocks",
+                    "Brings vscode-style codeblocks into Discord, powered by Shiki",
+                    "vencord"
+                ],
+                [
+                    "ShowAllMessageButtons",
+                    "Always show all message buttons no matter if you are holding the shift key or not.",
+                    "vencord"
+                ],
+                [
+                    "ShowBadgesInChat",
+                    "Shows the message author's badges beside their name in chat.",
+                    "equicord"
+                ],
+                [
+                    "ShowConnections",
+                    "Show connected accounts in user popouts and the DM sidebar",
+                    "vencord"
+                ],
+                [
+                    "ShowHiddenChannels",
+                    "Shows hidden channels. Discord heavily limited this functionality. More info in the plugin settings.",
+                    "vencord"
+                ],
+                [
+                    "ShowHiddenThings",
+                    "Displays various hidden & moderator-only things regardless of permissions.",
+                    "vencord"
+                ],
+                [
+                    "ShowMessageEmbeds",
+                    "Adds a context menu option to show embeds for links that don't have one",
+                    "equicord"
+                ],
+                [
+                    "ShowMeYourName",
+                    "Display any permutation of custom nicknames, friend nicknames, server nicknames, display names, and usernames in chat.",
+                    "vencord"
+                ],
+                [
+                    "ShowResourceChannels",
+                    "shows the channels hidden behind the server resources in the channel list",
+                    "equicord"
+                ],
+                [
+                    "ShowRolesInChat",
+                    "Shows a user's highest role next to their name in chat messages. Hide/show specific roles in their context menu (right-click).",
+                    "equicord"
+                ],
+                [
+                    "ShowSongName",
+                    "Shows song name instead of artist for Spotify activity",
+                    "equicord"
+                ],
+                [
+                    "ShowTimeoutDuration",
+                    "Shows how much longer a user's timeout will last, either in the timeout icon tooltip or next to it",
+                    "vencord"
+                ],
+                ["SidebarChat", "Open a channel or DM as a sidebar or a popout.", "equicord"],
+                ["Signature", "Automated fingerprint/end text", "equicord"],
+                [
+                    "SilenceUsers",
+                    "Silences @mention pings and server badge counts from specific users. Regular messages and DMs are untouched.",
+                    "equicord"
+                ],
+                [
+                    "SilentDelete",
+                    "\"Silently\" deletes a message. Bypass message loggers by replacing the message with a placeholder.",
+                    "illegalcord"
+                ],
+                [
+                    "SilentEdit",
+                    "\"Silently\" edit a message without showing the edit tag and bypass Vencord's message logger.",
+                    "illegalcord"
+                ],
+                [
+                    "SilentGroupCall",
+                    "Start DM and group calls without ringing the other members — they can still see and join the call, they just don't get the incoming-call...",
+                    "illegalcord"
+                ],
+                [
+                    "SilentMessageToggle",
+                    "Adds a button to the chat bar to toggle sending a silent message.",
+                    "vencord"
+                ],
+                ["SilentTyping", "Hide that you are typing", "vencord"],
+                ["Snowfall", "Let it snow on Discord", "equicord"],
+                ["SongLink", "Adds streaming service buttons below song links", "equicord"],
+                ["SongSpotlight", "Show off songs on your profile", "equicord"],
+                ["SortFriends", "Sorts friend requests by date of receipt", "vencord"],
+                [
+                    "SoundcloudRPC",
+                    "Shows SoundCloud playback from WebNowPlaying as Discord Rich Presence.",
+                    "illegalcord"
+                ],
+                [
+                    "SoundPad",
+                    "Routes local audio files through a virtual microphone device. (Beta) Require https://vb-audio.com/Cable/",
+                    "illegalcord"
+                ],
+                [
+                    "SplitLargeMessages",
+                    "Splits oversized messages into Discord-sized chunks before sending.",
+                    "equicord"
+                ],
+                [
+                    "SpotifyCrack",
+                    "Free listen along, no auto-pausing in voice chat, and allows activity to continue playing when idling",
+                    "vencord"
+                ],
+                [
+                    "SpotifyShareCommands",
+                    "Share your current Spotify track, album or artist via slash command (/track, /album, /artist)",
+                    "vencord"
+                ],
+                [
+                    "StaffDetector",
+                    "Highlights staff names in red in voice channels and alerts when staff join or leave your voice channel.",
+                    "illegalcord"
+                ],
+                ["Stalker", "Notifies you whenever a person does something.", "illegalcord"],
+                ["StartupTimings", "Adds Startup Timings to the Settings menu", "vencord"],
+                [
+                    "StatusCycler",
+                    "Automatically rotates through custom status phrases and emojis at a configurable interval.",
+                    "illegalcord"
+                ],
+                [
+                    "StatusPresets",
+                    "Allows you to remember your statuses and set them later",
+                    "equicord"
+                ],
+                [
+                    "StatusWhileActive",
+                    "Automatically updates your online status when in a voice channel.",
+                    "equicord"
+                ],
+                [
+                    "SteamStatusSync",
+                    "Sync your status to Steam! (Online, Away, Invisible, or Offline.)",
+                    "equicord"
+                ],
+                [
+                    "StereoInstaller",
+                    "Installs and reverts the Discord stereo voice module from selected method sources.",
+                    "illegalcord"
+                ],
+                [
+                    "StereoScreenshareAudio",
+                    "Patches Discord's WebRTC SDP to enable stereo audio while watching streams (should only be necessary with vesktop & co.)",
+                    "illegalcord"
+                ],
+                [
+                    "StickerBlocker",
+                    "Allows you to block stickers from being displayed.",
+                    "equicord"
+                ],
+                [
+                    "StickerPaste",
+                    "Makes picking a sticker in the sticker picker insert it into the chatbox instead of instantly sending",
+                    "vencord"
+                ],
+                ["StopAutoUnread", "All Messages", "equicord"],
+                [
+                    "Streaks",
+                    "Shows a streak next to a user when you exchange DMs with them on consecutive days.",
+                    "equicord"
+                ],
+                [
+                    "StreamerModeOn",
+                    "Automatically enables streamer mode when you start streaming in Discord",
+                    "vencord"
+                ],
+                [
+                    "StreamingCodecDisabler",
+                    "Disable video codecs of your choice for streaming and cameras.",
+                    "equicord"
+                ],
+                [
+                    "StreamProofEnhanched",
+                    "Hides sensitive chat content while screen sharing.",
+                    "illegalcord"
+                ],
+                [
+                    "SuperReactionTweaks",
+                    "Customize the limit of Super Reactions playing at once, and super react by default",
+                    "vencord"
+                ],
+                [
+                    "Surveillance",
+                    "Adds a local live event dashboard for selected users and servers.",
+                    "illegalcord"
+                ],
+                ["TalkInReverse", "Reverses the message content before sending it.", "equicord"],
+                [
+                    "TextReplace",
+                    "Replace text in your messages. You can find pre-made rules in the #textreplace-rules channel in Vencord's Server",
+                    "vencord"
+                ],
+                [
+                    "ThemeAttributes",
+                    "Adds data attributes to various elements for theming purposes",
+                    "vencord"
+                ],
+                ["ThemeLibrary", "A library of themes for Vencord.", "equicord"],
+                ["TidalEmbeds", "Embeds TIDAL songs to make them playable in Discord.", "equicord"],
+                [
+                    "Timezones",
+                    "Shows the local time of users in profiles and message headers",
+                    "equicord"
+                ],
+                ["Title", "Replaces the window title prefix", "equicord"],
+                [
+                    "ToastNotifications",
+                    "Show a pop-up toast notification, configurable for DMs, group, friends, or guild channels.",
+                    "equicord"
+                ],
+                ["ToggleVideoBind", "Adds a customizable bind to toggle webcam.", "equicord"],
+                [
+                    "ToneIndicators",
+                    "Show tooltips for tone indicators like /srs, /gen, etc. in sent messages.",
+                    "equicord"
+                ],
+                [
+                    "Translate",
+                    "Translate messages with Google Translate, DeepL or Kagi.",
+                    "vencord"
+                ],
+                [
+                    "Translate+",
+                    "Vencord's translate plugin but with support for artistic languages!",
+                    "equicord"
+                ],
+                [
+                    "TriviaAI",
+                    "A plugin that helps you answer trivia questions using AI.",
+                    "equicord"
+                ],
+                ["TypingFriends", "See which of your friends are typing anywhere", "illegalcord"],
+                [
+                    "TypingIndicator",
+                    "Adds an indicator if someone is typing on a channel.",
+                    "vencord"
+                ],
+                [
+                    "TypingTweaks",
+                    "Show avatars and role colours in the typing indicator",
+                    "vencord"
+                ],
+                ["Unindent", "Trims leading indentation from codeblocks", "vencord"],
+                [
+                    "UnitConverter",
+                    "Converts metric units to Imperal units and vice versa",
+                    "equicord"
+                ],
+                ["UniversalMention", "Mention any user, regardless of channel access.", "equicord"],
+                ["UnlimitedAccounts", "Increases the amount of accounts you can add.", "equicord"],
+                [
+                    "UnlockedAvatarZoom",
+                    "Allows you to zoom in further in the image crop tool when changing your avatar",
+                    "vencord"
+                ],
+                [
+                    "UnreadCountBadge",
+                    "Shows unread message count badges on channels in the channel list",
+                    "equicord"
+                ],
+                ["UnsuppressEmbeds", "Allows you to unsuppress embeds in messages", "vencord"],
+                [
+                    "UrlHighlighter",
+                    "Highlights URLs in messages that match your patterns.",
+                    "equicord"
+                ],
+                ["UserMessagesPronouns", "Adds pronouns to chat user messages", "vencord"],
+                [
+                    "UserPFP",
+                    "Allows you to set local static or animated avatars for yourself and other users",
+                    "equicord"
+                ],
+                [
+                    "UserpluginInstaller",
+                    "Install userplugins with a simple button click",
+                    "equicord"
+                ],
+                [
+                    "UserVoiceShow",
+                    "Shows an indicator when a user is in a Voice Channel",
+                    "vencord"
+                ],
+                [
+                    "USRBG",
+                    "Displays user banners from USRBG, allowing anyone to get a banner without Nitro",
+                    "vencord"
+                ],
+                ["ValidReply", "Message could not be loaded", "vencord"],
+                [
+                    "ValidUser",
+                    "Fix mentions for unknown users showing up as '@unknown-user' (hover over a mention to fix it)",
+                    "vencord"
+                ],
+                [
+                    "VcNarrator",
+                    "Announces when users join, leave, or move voice channels via narrator",
+                    "vencord"
+                ],
+                [
+                    "VCPanelSettings",
+                    "Control voice settings right from the voice panel",
+                    "equicord"
+                ],
+                [
+                    "ViewIcons",
+                    "Makes avatars and banners in user profiles clickable, adds View Icon/Banner/Avatar Decoration entries in the user, server and group channel...",
+                    "vencord"
+                ],
+                [
+                    "ViewRaw",
+                    "Copy and view the raw content/data of any message, channel or guild",
+                    "vencord"
+                ],
+                [
+                    "VoiceButtons",
+                    "Quickly DM, mute, or deafen any user right from the voice-call panel.",
+                    "equicord"
+                ],
+                [
+                    "VoiceChannelLog",
+                    "Logs voice channel activity including joins, leaves, soundboard, mute, camera, screenshare, and more.",
+                    "equicord"
+                ],
+                [
+                    "VoiceChatDoubleClick",
+                    "Join voice chats via double click instead of single click",
+                    "vencord"
+                ],
+                [
+                    "VoiceChatUtilities",
+                    "This plugin allows you to perform multiple actions on an entire channel (move, mute, disconnect, etc.) (originally by dutake)",
+                    "equicord"
+                ],
+                [
+                    "VoiceDownload",
+                    "Adds a download to voice messages. (Opens a new browser tab)",
+                    "vencord"
+                ],
+                [
+                    "VoiceJoinMessages",
+                    "Recieve client-side ephemeral messages when your friends join voice channels",
+                    "equicord"
+                ],
+                [
+                    "VoiceMessages",
+                    "Allows you to send voice messages like on mobile. To do so, right click the upload button and click Send Voice Message",
+                    "vencord"
+                ],
+                [
+                    "VoiceMessagesInBackground",
+                    "Keeps voice messages playing across chats with a synchronized mini player.",
+                    "equicord"
+                ],
+                [
+                    "VoiceMessageTranscriber",
+                    "On-device transcriptions for voice messages powered by Whisper",
+                    "equicord"
+                ],
+                [
+                    "VoiceRejoin",
+                    "Rejoins DM/Server call automatically when restarting Discord.",
+                    "equicord"
+                ],
+                [
+                    "VoiceServerInfo",
+                    "Shows the Discord voice relay IP address, location, organization and ping.",
+                    "illegalcord"
+                ],
+                [
+                    "VoiceStats",
+                    "Shows how long you've spent in voice with each user in their profile",
+                    "equicord"
+                ],
+                [
+                    "VolumeBooster",
+                    "Allows you to set the user and stream volume above the default maximum",
+                    "vencord"
+                ],
+                [
+                    "WaitForSlot",
+                    "Automatically join a full voice channel when a slot opens.",
+                    "equicord"
+                ],
+                [
+                    "WebContextMenus",
+                    "Re-adds context menus missing in the web version of Discord: Links & Images (Copy/Open Link/Image), Text Area (Copy, Cut, Paste, SpellCheck)",
+                    "vencord"
+                ],
+                [
+                    "WebKeybinds",
+                    "Re-adds keybinds missing in the web version of Discord. Only works fully on Vesktop/Equibop/Legcord, not inside your browser",
+                    "vencord"
+                ],
+                [
+                    "WebpackTarball",
+                    "Converts Discord's webpack sources into a tarball.",
+                    "equicord"
+                ],
+                [
+                    "WebPWA",
+                    "Makes Discord installable as an App (PWA). Enables notification badges, global key-binds and Discord's custom title bar.",
+                    "vencord"
+                ],
+                [
+                    "WebRichPresence",
+                    "Client plugin for arRPC to enable RPC on Discord Web (experimental)",
+                    "vencord"
+                ],
+                [
+                    "WebRTCLeakPrevent",
+                    "Prevents WebRTC IP leaks by forcing ICE policy to relay-only mode. Blocks Discord from exposing your real IP address during voice calls.",
+                    "illegalcord"
+                ],
+                [
+                    "WebScreenShare",
+                    "Adds a screenshare options menu. Allows for changing resolution, framerate, encoding hints, and system audio settings.",
+                    "vencord"
+                ],
+                [
+                    "WebScreenShareFixes",
+                    "Removes 2500kbps bitrate cap on chromium and vesktop clients, enables stereo stream audio with a higher bitrate, raises the start bitrate of...",
+                    "vencord"
+                ],
+                [
+                    "WhitelistedEmojis",
+                    "Adds the ability to disable all message emojis except for a whitelisted set.",
+                    "equicord"
+                ],
+                ["WhoReacted", "Renders the avatars of users who reacted to a message", "vencord"],
+                [
+                    "WhosWatching",
+                    "Hover over the screenshare icon to view what users are watching your stream",
+                    "equicord"
+                ],
+                [
+                    "WigglyText",
+                    "Adds a new markdown formatting that makes text wiggly.",
+                    "equicord"
+                ],
+                [
+                    "WriteUpperCase",
+                    "Changes the first Letter of each Sentence in Message Inputs to Uppercase",
+                    "equicord"
+                ],
+                [
+                    "XSOverlay",
+                    "Forwards discord notifications to XSOverlay, for easy viewing in VR",
+                    "vencord"
+                ],
+                [
+                    "YMusicSync",
+                    "Control Yandex Music through Ynison and Discord RPC",
+                    "illegalcord"
+                ],
+                [
+                    "ZeroWidthSanitizer",
+                    "Removes invisible zero-width characters from messages to prevent fingerprinting and tracking",
+                    "illegalcord"
+                ],
+                ["ZipPreview", "Previews ZIP contents inside file attachments.", "equicord"]
+            ]
+        </script>
+        <script>
+            (function () {
+                "use strict";
+
+                var people = [
+                    {
+                        name: "larpcat",
+                        handle: "@larpcord",
+                        pill: "Nitro",
+                        bio: "Pixel cat. Runs a client mod. Has never once been online.",
+                        a: "#4b32b8",
+                        b: "#8d6ef5",
+                        since: "2026-11-30",
+                        nitro: "1 month",
+                        boost: "none",
+                        pron: "they/them",
+                        badges: [["Nitro", "nitro"]],
+                        conns: ["github", "spotify"],
+                        fig: "start state. one badge, two links, no history.",
+                    },
+                    {
+                        name: "larpcat",
+                        handle: "@larpcord",
+                        pill: "Nitro",
+                        bio: "Subscribed since 2019. Definitely. Ask anyone.",
+                        a: "#8d6ef5",
+                        b: "#ff86b0",
+                        since: "2019-04-02",
+                        nitro: "72 months",
+                        boost: "24 months",
+                        pron: "they/them",
+                        badges: [
+                            ["Nitro 72mo", "nitro"],
+                            ["Boost 24mo", "boost"],
+                            ["Early supporter", "quest"],
+                            ["Bug hunter", "dev"],
+                        ],
+                        conns: ["github", "spotify", "steam", "twitch"],
+                        fig: "every value here is a number in a local data store.",
+                    },
+                    {
+                        name: "larpcat",
+                        handle: "@larpcord",
+                        pill: "Owner",
+                        bio: "Owner of a server with exactly one member. Me.",
+                        a: "#241d46",
+                        b: "#4b3f86",
+                        since: "2021-08-17",
+                        nitro: "none",
+                        boost: "12 months",
+                        pron: "they/them",
+                        badges: [
+                            ["Verified", "dev"],
+                            ["Partnered", "dev"],
+                            ["Boost 12mo", "boost"],
+                        ],
+                        conns: ["github", "steam"],
+                        fig: "server badges render from Discord's own flag bits.",
+                    },
+                ];
+
+                var icons = {
+                    github: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-1.04-.01-1.89-2.78.62-3.37-1.2-3.37-1.2-.45-1.18-1.11-1.5-1.11-1.5-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05a9.36 9.36 0 0 1 5 0c1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.81-4.57 5.06.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.02 10.02 0 0 0 22 12.25C22 6.58 17.52 2 12 2Z"/></svg>',
+                    spotify:
+                        '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm4.59 14.43a.78.78 0 0 1-1.07.26c-2.93-1.79-6.62-2.2-10.97-1.2a.78.78 0 1 1-.35-1.52c4.76-1.09 8.84-.62 12.13 1.39.36.22.48.7.26 1.07Zm1.22-2.72a.97.97 0 0 1-1.34.32c-3.35-2.06-8.46-2.66-12.42-1.46a.97.97 0 1 1-.56-1.86c4.53-1.37 10.16-.7 14.02 1.67.46.28.6.88.3 1.33Zm.11-2.83C14.02 8.5 7.6 8.28 3.77 9.44a1.17 1.17 0 1 1-.68-2.24c4.4-1.33 11.5-1.07 16.03 1.62a1.17 1.17 0 0 1-1.2 2Z"/></svg>',
+                    steam: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-9.96 9.06l5.36 2.22a2.83 2.83 0 0 1 1.6-.5h.14l2.38-3.45v-.05a3.78 3.78 0 1 1 3.78 3.78h-.09l-3.4 2.43v.12a2.84 2.84 0 0 1-5.63.5L2.4 13.6A10 10 0 1 0 12 2Zm0 1.8a8.2 8.2 0 1 1 0 16.4 8.2 8.2 0 0 1 0-16.4Zm-.02 3.1a2.05 2.05 0 1 0 0 4.1 2.05 2.05 0 0 0 0-4.1Zm0 .72a1.33 1.33 0 1 1 0 2.66 1.33 1.33 0 0 1 0-2.66ZM7.3 14.72a2.1 2.1 0 0 0 2.9 2.73 2.1 2.1 0 0 0 .9-2.8 2.1 2.1 0 0 0-2.8-.87l1.72.71a1.55 1.55 0 0 1-1.19 2.86l-1.53-.63Z"/></svg>',
+                    twitch: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.3 3 2.5 7.6v12.1h4.6V22h3.8l2.6-2.6h3.4l4.6-4.6V3H4.3Zm15.4 11.1-2.9 2.9h-4.2l-2.6 2.6v-2.6H5.9V4.8h13.8v9.3ZM15 7.9h1.8v5.2H15V7.9Zm-4.7 0h1.8v5.2h-1.8V7.9Z"/></svg>',
+                };
+
+                var q = function (id) {
+                    return document.getElementById(id);
+                };
+                var banner = q("pfBanner"),
+                    nameEl = q("pfName"),
+                    pillEl = q("pfPill"),
+                    handleEl = q("pfHandle"),
+                    bioEl = q("pfBio"),
+                    sinceEl = q("pfSince"),
+                    nitroEl = q("pfNitro"),
+                    boostEl = q("pfBoost"),
+                    pronEl = q("pfPron"),
+                    badgesEl = q("pfBadges"),
+                    connsEl = q("pfConns"),
+                    figEl = q("pfFig");
+                var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+
+                function render(i) {
+                    var p = people[i];
+                    if (!p) return;
+                    nameEl.textContent = p.name;
+                    pillEl.textContent = p.pill;
+                    handleEl.textContent = p.handle;
+                    bioEl.textContent = p.bio;
+                    sinceEl.textContent = p.since;
+                    nitroEl.textContent = p.nitro;
+                    boostEl.textContent = p.boost;
+                    pronEl.textContent = p.pron;
+                    banner.style.setProperty("--accent-a", p.a);
+                    banner.style.setProperty("--accent-b", p.b);
+
+                    badgesEl.textContent = "";
+                    p.badges.forEach(function (b) {
+                        var el = document.createElement("span");
+                        el.className = "pf-badge";
+                        el.setAttribute("data-k", b[1]);
+                        var dot = document.createElement("i");
+                        dot.setAttribute("aria-hidden", "true");
+                        el.appendChild(dot);
+                        el.appendChild(document.createTextNode(b[0]));
+                        badgesEl.appendChild(el);
+                    });
+
+                    connsEl.textContent = "";
+                    p.conns.forEach(function (c) {
+                        var el = document.createElement("span");
+                        el.className = "pf-conn";
+                        if (icons[c]) el.insertAdjacentHTML("beforeend", icons[c]);
+                        el.appendChild(document.createTextNode(c));
+                        connsEl.appendChild(el);
+                    });
+
+                    figEl.textContent = "";
+                    var b = document.createElement("b");
+                    b.textContent = "fig." + (i + 1);
+                    figEl.appendChild(b);
+                    figEl.appendChild(document.createTextNode(" " + p.fig));
+                }
+
+                tabs.forEach(function (t) {
+                    t.addEventListener("click", function () {
+                        tabs.forEach(function (x) {
+                            x.setAttribute("aria-pressed", x === t ? "true" : "false");
+                        });
+                        render(Number(t.getAttribute("data-p")));
+                    });
+                });
+                render(0);
+
+                /* ---- index ---- */
+                var data = JSON.parse(document.getElementById("pluginData").textContent);
+                var listEl = q("list"),
+                    emptyEl = q("empty"),
+                    countEl = q("count"),
+                    liveEl = q("live"),
+                    qEl = q("q"),
+                    moreRow = q("moreRow"),
+                    moreBtn = q("more"),
+                    PAGE = 60;
+                var chips = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+                var state = { q: "", c: "all", shown: PAGE };
+
+                function match(p) {
+                    if (state.c !== "all" && p[2] !== state.c) return false;
+                    if (!state.q) return true;
+                    return (
+                        p[0].toLowerCase().indexOf(state.q) !== -1 ||
+                        p[1].toLowerCase().indexOf(state.q) !== -1
+                    );
+                }
+
+                function row(p, i) {
+                    var el = document.createElement("div");
+                    el.className = "row";
+                    el.setAttribute("data-b", p[2]);
+                    var no = document.createElement("span");
+                    no.className = "no";
+                    no.textContent = String(i + 1).padStart(3, "0");
+                    var nm = document.createElement("span");
+                    nm.className = "nm";
+                    nm.textContent = p[0];
+                    var ds = document.createElement("span");
+                    ds.className = "ds";
+                    ds.textContent = p[1];
+                    var cl = document.createElement("span");
+                    cl.className = "cl";
+                    cl.textContent = p[2];
+                    el.append(no, nm, ds, cl);
+                    return el;
+                }
+
+                function update() {
+                    var hits = data.filter(match);
+                    var slice = hits.slice(0, state.shown);
+                    var frag = document.createDocumentFragment();
+                    slice.forEach(function (p, i) {
+                        frag.appendChild(row(p, i));
+                    });
+                    listEl.textContent = "";
+                    listEl.appendChild(frag);
+                    countEl.textContent =
+                        slice.length < hits.length
+                            ? slice.length + " of " + hits.length + " plugins"
+                            : hits.length + " plugins";
+                    emptyEl.hidden = hits.length !== 0;
+                    moreRow.hidden = hits.length <= state.shown;
+                    liveEl.textContent = hits.length + " plugins match";
+                }
+
+                qEl.addEventListener("input", function () {
+                    state.q = this.value.trim().toLowerCase();
+                    state.shown = PAGE;
+                    update();
+                });
+                chips.forEach(function (c) {
+                    c.addEventListener("click", function () {
+                        chips.forEach(function (x) {
+                            x.setAttribute("aria-pressed", x === c ? "true" : "false");
+                        });
+                        state.c = c.getAttribute("data-c");
+                        state.shown = PAGE;
+                        update();
+                    });
+                });
+                moreBtn.addEventListener("click", function () {
+                    state.shown += PAGE;
+                    update();
+                });
+                update();
+
+                /* ---- copy ---- */
+                var CHECK =
+                    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>';
+                Array.prototype.forEach.call(document.querySelectorAll(".copy"), function (btn) {
+                    var orig = btn.innerHTML;
+                    btn.addEventListener("click", function () {
+                        var text = btn.getAttribute("data-copy") || "";
+                        var done = function () {
+                            btn.classList.add("done");
+                            btn.innerHTML = CHECK;
+                            setTimeout(function () {
+                                btn.classList.remove("done");
+                                btn.innerHTML = orig;
+                            }, 1500);
+                        };
+                        if (navigator.clipboard && navigator.clipboard.writeText) {
+                            navigator.clipboard.writeText(text).then(done, legacy);
+                        } else {
+                            legacy();
+                        }
+                        function legacy() {
+                            var ta = document.createElement("textarea");
+                            ta.value = text;
+                            ta.setAttribute("readonly", "");
+                            ta.style.cssText = "position:fixed;top:-1000px";
+                            document.body.appendChild(ta);
+                            ta.select();
+                            try {
+                                document.execCommand("copy");
+                            } catch (e) {}
+                            document.body.removeChild(ta);
+                            done();
+                        }
+                    });
+                });
+            })();
+        </script>
+    </body>
+</html>

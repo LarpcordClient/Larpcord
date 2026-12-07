@@ -1,0 +1,271 @@
+/*
+ * Vencord, a Discord client mod
+ * Copyright (c) 2024 Vendicated and contributors
+ * SPDX-License-Identifier: GPL-3.0-or-later
+ */
+
+import { NavContextMenuPatchCallback } from "@api/ContextMenu";
+import { ChannelToolbarButton } from "@api/HeaderBar";
+import { definePluginSettings } from "@api/Settings";
+import ErrorBoundary from "@components/ErrorBoundary";
+import { Devs } from "@utils/constants";
+import { classes } from "@utils/misc";
+import definePlugin, { OptionType } from "@utils/types";
+import type { Channel, User, VoiceState } from "@vencord/discord-types";
+import {
+    ChannelActions,
+    ChannelStore,
+    Menu,
+    PermissionsBits,
+    PermissionStore,
+    SelectedChannelStore,
+    showToast,
+    UserStore,
+    VoiceStateStore
+} from "@webpack/common";
+import type { PropsWithChildren, SVGProps } from "react";
+
+interface BaseIconProps extends IconProps {
+    viewBox: string;
+}
+
+interface IconProps extends SVGProps<SVGSVGElement> {
+    className?: string;
+    height?: string | number;
+    width?: string | number;
+}
+
+function Icon({
+    height = 24,
+    width = 24,
+    className,
+    children,
+    viewBox,
+    ...svgProps
+}: PropsWithChildren<BaseIconProps>) {
+    return (
+        <svg
+            className={classes(className, "vc-icon")}
+            role="img"
+            width={width}
+            height={height}
+            viewBox={viewBox}
+            {...svgProps}
+        >
+            {children}
+        </svg>
+    );
+}
+
+function FollowIcon(props: IconProps) {
+    return (
+        <Icon
+            {...props}
+            className={classes(props.className, "vc-follow-icon")}
+            viewBox="0 -960 960 960"
+        >
+            <path
+                fill="currentColor"
+                d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Zm0-108q96-86 158-147.5t98-107q36-45.5 50-81t14-70.5q0-60-40-100t-100-40q-47 0-87 26.5T518-680h-76q-15-41-55-67.5T300-774q-60 0-100 40t-40 100q0 35 14 70.5t50 81q36 45.5 98 107T480-228Zm0-273Z"
+            />
+        </Icon>
+    );
+}
+
+function UnfollowIcon(props: IconProps) {
+    return (
+        <Icon
+            {...props}
+            className={classes(props.className, "vc-unfollow-icon")}
+            viewBox="0 -960 960 960"
+        >
+            <path
+                fill="currentColor"
+                d="m480-120-58-52q-101-91-167-157T150-447.5Q111-500 95.5-544T80-634q0-94 63-157t157-63q52 0 99 22t81 62q34-40 81-62t99-22q94 0 157 63t63 157q0 46-15.5 90T810-447.5Q771-395 705-329T538-172l-58 52Z"
+            />
+        </Icon>
+    );
+}
+
+export const settings = definePluginSettings({
+    executeOnFollow: {
+        type: OptionType.BOOLEAN,
+        description: "Make sure to be in the same VC when following a user",
+        restartNeeded: false,
+        default: true
+    },
+    onlyManualTrigger: {
+        type: OptionType.BOOLEAN,
+        description: "Only trigger on indicator click",
+        restartNeeded: false,
+        default: false
+    },
+    followLeave: {
+        type: OptionType.BOOLEAN,
+        description: "Also leave when the followed user leaves",
+        restartNeeded: false,
+        default: false
+    },
+    autoMoveBack: {
+        type: OptionType.BOOLEAN,
+        description: "Automatically move back to the VC of the followed user when you got moved",
+        restartNeeded: false,
+        default: false
+    },
+    followUserId: {
+        type: OptionType.STRING,
+        description: "Followed User ID",
+        restartNeeded: false,
+        hidden: true, // Managed via context menu and indicator
+        default: "",
+    },
+    channelFull: {
+        type: OptionType.BOOLEAN,
+        description: "Attempt to move you to the channel when is not full anymore",
+        restartNeeded: false,
+        default: true,
+    }
+});
+
+const FOLLOW_SETTING_KEYS = ["followUserId"] satisfies Array<keyof typeof settings.store>;
+
+function triggerFollow(userChannelId: string | null = VoiceStateStore.getVoiceStateForUser(settings.store.followUserId)?.channelId ?? null) {
+    if (settings.store.followUserId) {
+        const myChanId = SelectedChannelStore.getVoiceChannelId();
+        if (userChannelId) {
+            // join when not already in the same channel
+            if (userChannelId !== myChanId) {
+                const channel = ChannelStore.getChannel(userChannelId);
+                if (channel.type === 1 || PermissionStore.can(PermissionsBits.CONNECT, channel)) {
+                    if (channel.userLimit > 0 && !PermissionStore.can(PermissionsBits.MOVE_MEMBERS, channel)
+                        && Object.keys(VoiceStateStore.getVoiceStatesForChannel(userChannelId)).length >= channel.userLimit) {
+                        showToast({ text: "Channel is full", variant: "critical" });
+                        return;
+                    }
+                    ChannelActions.selectVoiceChannel(userChannelId);
+                    showToast({ text: "Followed user into a new voice channel", variant: "success" });
+                } else {
+                    showToast({ text: "Insufficient permissions to enter in the voice channel", variant: "critical" });
+                }
+            } else {
+                showToast({ text: "You are already in the same channel", variant: "critical" });
+            }
+        } else if (myChanId) {
+            // if not in a voice channel and the setting is on disconnect
+            if (settings.store.followLeave) {
+                ChannelActions.selectVoiceChannel(null);
+                showToast({ text: "Followed user left, disconnected", variant: "success" });
+            } else {
+                showToast({ text: "Followed user left, but not following disconnect", variant: "critical" });
+            }
+        } else {
+            showToast({ text: "Followed user is not in a voice channel", variant: "critical" });
+        }
+    }
+}
+
+function toggleFollow(userId: string) {
+    if (settings.store.followUserId === userId) {
+        settings.store.followUserId = "";
+    } else {
+        settings.store.followUserId = userId;
+        if (settings.store.executeOnFollow) {
+            triggerFollow();
+        }
+    }
+}
+
+interface UserContextProps {
+    channel: Channel;
+    guildId?: string;
+    user: User;
+}
+
+const UserContext: NavContextMenuPatchCallback = (children, { user }: UserContextProps) => {
+    if (!user || user.id === UserStore.getCurrentUser().id) return;
+    const isFollowed = settings.store.followUserId === user.id;
+    const label = isFollowed ? "Unfollow User" : "Follow User";
+    const icon = isFollowed ? UnfollowIcon : FollowIcon;
+
+    children.splice(-1, 0, (
+        <Menu.MenuGroup>
+            <Menu.MenuItem
+                id="follow-user"
+                label={label}
+                action={() => toggleFollow(user.id)}
+                icon={icon}
+            />
+        </Menu.MenuGroup>
+    ));
+};
+
+function FollowIndicator() {
+    const { followUserId } = settings.use(FOLLOW_SETTING_KEYS);
+    if (!followUserId) return null;
+
+    return (
+        <ChannelToolbarButton
+            tooltip={`Following ${UserStore.getUser(followUserId).username} (click to trigger manually, right-click to unfollow)`}
+            icon={UnfollowIcon}
+            onClick={() => triggerFollow()}
+            onContextMenu={() => settings.store.followUserId = ""}
+        />
+    );
+}
+
+const SafeFollowIndicator = ErrorBoundary.wrap(FollowIndicator, { noop: true });
+
+export default definePlugin({
+    name: "FollowUser",
+    description: "Adds a follow option in the user context menu to always be in the same VC as them",
+    tags: ["Friends", "Utility"],
+    authors: [Devs.D3SOX],
+    dependencies: ["HeaderBarAPI"],
+
+    settings,
+
+    headerBarButton: {
+        icon: UnfollowIcon,
+        location: "channeltoolbar",
+        render: () => <SafeFollowIndicator />
+    },
+
+    contextMenus: {
+        "user-context": UserContext
+    },
+
+    flux: {
+        VOICE_STATE_UPDATES({ voiceStates }: { voiceStates: VoiceState[]; }) {
+            const { onlyManualTrigger, followUserId, autoMoveBack, channelFull } = settings.store;
+            if (onlyManualTrigger || !followUserId) return;
+
+            const followedUpdate = voiceStates.findLast(state => state.userId === followUserId && state.channelId !== state.oldChannelId);
+            if (followedUpdate?.channelId || followedUpdate?.oldChannelId) {
+                // move or join new channel -> also join
+                // leave -> disconnect
+                triggerFollow(followedUpdate.channelId ?? null);
+                return;
+            }
+
+            if (!autoMoveBack && !channelFull) return;
+            const myId = UserStore.getCurrentUser().id;
+            // move back if the setting is on and you were moved
+            if (autoMoveBack && voiceStates.some(state => state.userId === myId && state.channelId && state.oldChannelId && state.channelId !== state.oldChannelId)) {
+                triggerFollow();
+                return;
+            }
+
+            // if you're not in the channel of the followed user and it is no longer full, join
+            if (!channelFull || !voiceStates.some(state => state.userId !== myId && state.oldChannelId && state.channelId !== state.oldChannelId)) return;
+            const followedChannelId = VoiceStateStore.getVoiceStateForUser(followUserId)?.channelId;
+            if (!followedChannelId || followedChannelId === SelectedChannelStore.getVoiceChannelId()) return;
+            if (!voiceStates.some(state => state.userId !== myId && state.oldChannelId === followedChannelId && state.channelId !== followedChannelId)) return;
+
+            const channel = ChannelStore.getChannel(followedChannelId);
+            if (channel.userLimit > 0 && !PermissionStore.can(PermissionsBits.MOVE_MEMBERS, channel)
+                && Object.keys(VoiceStateStore.getVoiceStatesForChannel(followedChannelId)).length < channel.userLimit) {
+                triggerFollow(followedChannelId);
+            }
+        },
+    },
+});

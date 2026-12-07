@@ -29,6 +29,21 @@ import { ASAR_FILE } from "./common";
 const API_BASE = `https://api.github.com/repos/${gitRemote}`;
 let PendingUpdate: string | null = null;
 
+// Release assets are served from GitHub's object CDN. Anything else is rejected
+// before its bytes are written over the running app.
+const ALLOWED_UPDATE_HOSTS = new Set([
+    "github.com",
+    "objects.githubusercontent.com",
+    "release-assets.githubusercontent.com"
+]);
+
+function assertAllowedUpdateUrl(rawUrl: string): URL {
+    const url = new URL(rawUrl);
+    if (url.protocol !== "https:" || !ALLOWED_UPDATE_HOSTS.has(url.hostname))
+        throw new Error(`Refusing to download an update from untrusted host: ${url.hostname}`);
+    return url;
+}
+
 async function githubGet<T = any>(endpoint: string) {
     return fetchJson<T>(API_BASE + endpoint, {
         headers: {
@@ -56,7 +71,9 @@ async function fetchUpdate() {
         return false;
 
     const data = await githubGet("/releases/latest");
-    const asset = data.assets.find(a => a.name === ASAR_FILE);
+    const asset = data.assets?.find((a: any) => a.name === ASAR_FILE);
+    if (!asset?.browser_download_url) return false;
+    assertAllowedUpdateUrl(asset.browser_download_url);
     PendingUpdate = asset.browser_download_url;
 
     return true;
@@ -65,7 +82,8 @@ async function fetchUpdate() {
 async function applyUpdate() {
     if (!PendingUpdate) return true;
 
-    const data = await fetchBuffer(PendingUpdate);
+    const url = assertAllowedUpdateUrl(PendingUpdate);
+    const data = await fetchBuffer(url.toString());
     writeFileSync(__dirname, data, { flush: true });
 
     PendingUpdate = null;

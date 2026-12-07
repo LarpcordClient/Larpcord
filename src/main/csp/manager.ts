@@ -8,6 +8,7 @@ import { NativeSettings, RendererSettings } from "@main/settings";
 import { IpcEvents } from "@shared/IpcEvents";
 import { dialog, ipcMain, IpcMainInvokeEvent } from "electron";
 
+import { isString, isTrustedEvent } from "../security";
 import { ImageAndCssSrc, isHostAllowed } from ".";
 
 export type CspRequestResult = "invalid" | "cancelled" | "unchecked" | "ok" | "conflict";
@@ -68,9 +69,13 @@ function getMessage(domain: string, directives: string[], isPlugin: boolean, cal
     return { message, detail };
 }
 
-async function addCspRule(_: IpcMainInvokeEvent, url: string | string[], directives: string[], callerName: string): Promise<CspRequestResult> {
+async function addCspRule(event: IpcMainInvokeEvent, url: string | string[], directives: string[], callerName: string): Promise<CspRequestResult> {
+    if (!isTrustedEvent(event)) return "invalid";
+    if (!Array.isArray(directives) || directives.some(d => !isString(d, 64))) return "invalid";
+    if (!isString(callerName, 128)) return "invalid";
+
     const urls = [url].flat();
-    if (!urls.length || urls.some(u => !validate(u, directives))) {
+    if (!urls.length || urls.some(u => !isString(u, 2048) || !validate(u, directives))) {
         return "invalid";
     }
 
@@ -105,7 +110,10 @@ async function addCspRule(_: IpcMainInvokeEvent, url: string | string[], directi
     return "ok";
 }
 
-function removeCspRule(_: IpcMainInvokeEvent, domain: string) {
+function removeCspRule(event: IpcMainInvokeEvent, domain: unknown) {
+    if (!isTrustedEvent(event)) return false;
+    if (!isString(domain, 512)) return false;
+
     if (domain in NativeSettings.store.customCspRules) {
         delete NativeSettings.store.customCspRules[domain];
         return true;
@@ -114,7 +122,10 @@ function removeCspRule(_: IpcMainInvokeEvent, domain: string) {
     return false;
 }
 
-function isDomainAllowed(_: IpcMainInvokeEvent, url: string, directives: string[]) {
+function isDomainAllowed(event: IpcMainInvokeEvent, url: unknown, directives: unknown) {
+    if (!isTrustedEvent(event)) return false;
+    if (!isString(url, 2048) || !Array.isArray(directives) || directives.some(d => !isString(d, 64))) return false;
+
     const domain = URL.parse(url)?.host;
     return !!domain && isHostAllowed(domain, directives);
 }

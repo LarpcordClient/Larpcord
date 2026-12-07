@@ -18,8 +18,9 @@
 
 import "./updater";
 import "./ipcPlugins";
-import "./settings";
 
+import { launchBrowser } from "@illegalcordplugins/DiscordHardened/browsers";
+import { isTrustedSender } from "@illegalcordplugins/DiscordHardened/nativeSecurity";
 import { debounce } from "@shared/debounce";
 import { IpcEvents } from "@shared/IpcEvents";
 import { app, BrowserWindow, dialog, ipcMain, nativeTheme, shell, systemPreferences } from "electron";
@@ -29,6 +30,8 @@ import { release } from "os";
 import { join } from "path";
 
 import { registerCspIpcHandlers } from "./csp/manager";
+import { isString, isTrustedEvent, trustWebContents } from "./security";
+import { RendererSettings } from "./settings";
 import { getThemeInfo, stripBOM, UserThemeHeader } from "./themes";
 import { ALLOWED_PROTOCOLS, QUICK_CSS_PATH, SETTINGS_DIR, THEMES_DIR } from "./utils/constants";
 import { ensureSafePath } from "./utils/ensureSafePath";
@@ -68,9 +71,13 @@ function getThemeData(fileName: string) {
     return readFile(safePath, "utf-8");
 }
 
-ipcMain.handle(IpcEvents.OPEN_QUICKCSS, () => shell.openPath(QUICK_CSS_PATH));
+ipcMain.handle(IpcEvents.OPEN_QUICKCSS, event => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+    return shell.openPath(QUICK_CSS_PATH);
+});
 
-ipcMain.handle(IpcEvents.OPEN_EXTERNAL, (_, url) => {
+ipcMain.handle(IpcEvents.OPEN_EXTERNAL, async (event, url: unknown) => {
+    if (typeof url !== "string" || url.length > 8192) throw "Malformed URL";
     try {
         var { protocol } = new URL(url);
     } catch {
@@ -79,23 +86,47 @@ ipcMain.handle(IpcEvents.OPEN_EXTERNAL, (_, url) => {
     if (!ALLOWED_PROTOCOLS.includes(protocol))
         throw "Disallowed protocol.";
 
+    const hardening = RendererSettings.store.plugins?.DiscordHardened;
+    const browser = hardening?.externalBrowser;
+    if (hardening?.enabled && typeof browser === "string" && browser !== "system" && ["http:", "https:"].includes(protocol)) {
+        if (!isTrustedSender(event)) throw "This page cannot open the selected browser.";
+        const opened = await launchBrowser(browser, url, () => isTrustedSender(event)).catch(() => false);
+        if (!opened) throw "Could not open the selected browser. Check DiscordHardened settings.";
+        return;
+    }
+
     shell.openExternal(url)
         .catch(err => console.error("[Vencord] Failed to open external link", url, err));
 });
 
-ipcMain.handle(IpcEvents.GET_QUICK_CSS, () => readCss());
-ipcMain.handle(IpcEvents.SET_QUICK_CSS, (_, css) =>
-    writeFileSync(QUICK_CSS_PATH, css)
-);
+ipcMain.handle(IpcEvents.GET_QUICK_CSS, event => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+    return readCss();
+});
+ipcMain.handle(IpcEvents.SET_QUICK_CSS, (event, css: unknown) => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+    if (!isString(css, 5_000_000)) throw new Error("Invalid QuickCSS payload.");
+    return writeFileSync(QUICK_CSS_PATH, css);
+});
 
-ipcMain.handle(IpcEvents.GET_THEMES_LIST, () => listThemes());
-ipcMain.handle(IpcEvents.GET_THEME_DATA, (_, fileName) => getThemeData(fileName));
-ipcMain.handle(IpcEvents.DELETE_THEME, (_, fileName) => {
+ipcMain.handle(IpcEvents.GET_THEMES_LIST, event => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+    return listThemes();
+});
+ipcMain.handle(IpcEvents.GET_THEME_DATA, (event, fileName: unknown) => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+    if (!isString(fileName, 512)) throw new Error("Invalid theme file name.");
+    return getThemeData(fileName);
+});
+ipcMain.handle(IpcEvents.DELETE_THEME, (event, fileName: unknown) => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+    if (!isString(fileName, 512) || !fileName.endsWith(".css")) throw new Error("Invalid theme file name.");
     const safePath = ensureSafePath(THEMES_DIR, fileName);
     if (!safePath) return Promise.reject(`Unsafe path ${fileName}`);
     return unlink(safePath);
 });
-ipcMain.handle(IpcEvents.GET_THEME_SYSTEM_VALUES, () => {
+ipcMain.handle(IpcEvents.GET_THEME_SYSTEM_VALUES, event => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
     let accentColor = systemPreferences.getAccentColor?.() ?? "";
 
     if (accentColor.length && accentColor[0] !== "#") {
@@ -107,12 +138,20 @@ ipcMain.handle(IpcEvents.GET_THEME_SYSTEM_VALUES, () => {
     };
 });
 
-ipcMain.handle(IpcEvents.OPEN_THEMES_FOLDER, () => shell.openPath(THEMES_DIR));
-ipcMain.handle(IpcEvents.OPEN_SETTINGS_FOLDER, () => shell.openPath(SETTINGS_DIR));
+ipcMain.handle(IpcEvents.OPEN_THEMES_FOLDER, event => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+    return shell.openPath(THEMES_DIR);
+});
+ipcMain.handle(IpcEvents.OPEN_SETTINGS_FOLDER, event => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+    return shell.openPath(SETTINGS_DIR);
+});
 
 let fsWatchers = [] as FSWatcher[];
 
-ipcMain.handle(IpcEvents.INIT_FILE_WATCHERS, ({ sender }) => {
+ipcMain.handle(IpcEvents.INIT_FILE_WATCHERS, event => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+    const { sender } = event;
     fsWatchers.forEach(w => w.close());
 
     let quickCssWatcher: FSWatcher | undefined;
@@ -146,12 +185,17 @@ ipcMain.handle(IpcEvents.INIT_FILE_WATCHERS, ({ sender }) => {
 });
 
 ipcMain.on(IpcEvents.GET_MONACO_THEME, e => {
+    if (!isTrustedEvent(e, true)) {
+        e.returnValue = "vs-dark";
+        return;
+    }
     e.returnValue = nativeTheme.shouldUseDarkColors ? "vs-dark" : "vs-light";
 });
 
 let monacoWin: BrowserWindow | null = null;
 
-ipcMain.handle(IpcEvents.OPEN_MONACO_EDITOR, async () => {
+ipcMain.handle(IpcEvents.OPEN_MONACO_EDITOR, event => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
     if (monacoWin && !monacoWin.isDestroyed()) {
         monacoWin.show();
         monacoWin.focus();
@@ -172,6 +216,8 @@ ipcMain.handle(IpcEvents.OPEN_MONACO_EDITOR, async () => {
     });
 
     monacoWin.once("closed", () => { monacoWin = null; });
+    // Trust is pinned to the editor URL only; the window loses it if it navigates.
+    trustWebContents(monacoWin.webContents, DESKTOP_MONACO_EDITOR_URL);
 
     // Intercept quit shortcuts so they don't quit the main application
     monacoWin.webContents.on("before-input-event", (e, input) => {
@@ -189,8 +235,9 @@ ipcMain.handle(IpcEvents.OPEN_MONACO_EDITOR, async () => {
 
     makeLinksOpenExternally(monacoWin);
     monacoWin.webContents.on("will-navigate", e => e.preventDefault());
+    monacoWin.webContents.on("will-redirect", e => e.preventDefault());
 
-    await monacoWin.loadURL(DESKTOP_MONACO_EDITOR_URL);
+    return monacoWin.loadURL(DESKTOP_MONACO_EDITOR_URL);
 });
 
 app.on("before-quit", async event => {
@@ -210,14 +257,25 @@ app.on("before-quit", async event => {
     }
 });
 
-ipcMain.handle(IpcEvents.GET_RENDERER_CSS, () => readFile(RENDERER_CSS_PATH, "utf-8"));
+ipcMain.handle(IpcEvents.GET_RENDERER_CSS, event => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+    return readFile(RENDERER_CSS_PATH, "utf-8");
+});
 
 if (IS_DISCORD_DESKTOP) {
     ipcMain.on(IpcEvents.PRELOAD_GET_RENDERER_JS, e => {
+        if (!isTrustedEvent(e, true)) {
+            e.returnValue = "";
+            return;
+        }
         e.returnValue = readFileSync(join(__dirname, "renderer.js"), "utf-8");
     });
 }
 
 ipcMain.on(IpcEvents.SUPPORTS_WINDOWS_MATERIAL, e => {
+    if (!isTrustedEvent(e, true)) {
+        e.returnValue = false;
+        return;
+    }
     e.returnValue = process.platform === "win32" && Number(release().split(".")[2]) >= 22621;
 });

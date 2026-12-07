@@ -11,6 +11,7 @@ import { mergeDefaults } from "@utils/mergeDefaults";
 import { ipcMain } from "electron";
 import { mkdirSync, readFileSync, writeFileSync } from "fs";
 
+import { isTrustedEvent } from "./security";
 import { NATIVE_SETTINGS_FILE, SETTINGS_DIR, SETTINGS_FILE } from "./utils/constants";
 
 mkdirSync(SETTINGS_DIR, { recursive: true });
@@ -37,9 +38,20 @@ RendererSettings.addGlobalChangeListener(() => {
 });
 
 ipcMain.handle(IpcEvents.GET_SETTINGS_DIR, () => SETTINGS_DIR);
-ipcMain.on(IpcEvents.GET_SETTINGS, e => e.returnValue = RendererSettings.plain);
+ipcMain.on(IpcEvents.GET_SETTINGS, e => {
+    if (!isTrustedEvent(e, true)) {
+        e.returnValue = {};
+        return;
+    }
+    e.returnValue = RendererSettings.plain;
+});
 
-ipcMain.handle(IpcEvents.SET_SETTINGS, (_, data: Settings, pathToNotify?: string) => {
+ipcMain.handle(IpcEvents.SET_SETTINGS, (event, data: Settings, pathToNotify?: string) => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+    // Settings are persisted to disk and drive native plugin behaviour (proxy,
+    // download hosts, etc.). Only accept a plain object from the real client.
+    if (data === null || typeof data !== "object" || Array.isArray(data)) throw new Error("Invalid settings payload.");
+    if (pathToNotify !== undefined && typeof pathToNotify !== "string") throw new Error("Invalid settings path.");
     RendererSettings.setData(data, pathToNotify);
 });
 

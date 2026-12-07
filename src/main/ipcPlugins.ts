@@ -21,6 +21,8 @@ import { ipcMain } from "electron";
 
 import PluginNatives from "~pluginNatives";
 
+import { isTrustedDiscordSender, isTrustedEvent } from "./security";
+
 const PluginIpcMappings = {} as Record<string, Record<string, string>>;
 export type PluginIpcMappings = typeof PluginIpcMappings;
 
@@ -32,11 +34,23 @@ for (const [plugin, methods] of Object.entries(PluginNatives)) {
 
     for (const [methodName, method] of entries) {
         const key = `VencordPluginNative_${plugin}_${methodName}`;
-        ipcMain.handle(key, method);
+        ipcMain.handle(key, (event, ...args: unknown[]) => {
+            // Plugin native functions expose filesystem, process and network
+            // primitives. They must never be reachable from an untrusted frame,
+            // and they are reserved for Discord's own origin (not internal
+            // helper windows), regardless of any plugin setting.
+            if (!isTrustedDiscordSender(event))
+                return Promise.reject("This page cannot access plugin functions.");
+            return Reflect.apply(method, undefined, [event, ...args]);
+        });
         mappings[methodName] = key;
     }
 }
 
 ipcMain.on(IpcEvents.GET_PLUGIN_IPC_METHOD_MAP, e => {
+    if (!isTrustedEvent(e, true)) {
+        e.returnValue = {};
+        return;
+    }
     e.returnValue = PluginIpcMappings;
 });

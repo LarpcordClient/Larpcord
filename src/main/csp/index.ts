@@ -4,6 +4,8 @@
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 
+import { isDiscordAppUrl } from "@illegalcordplugins/DiscordHardened/nativeSecurity";
+import { addContentPolicy } from "@illegalcordplugins/DiscordHardened/policy";
 import { NativeSettings, RendererSettings } from "@main/settings";
 import { session } from "electron";
 
@@ -46,15 +48,17 @@ export const CspPolicies: PolicyMap = {
     "i.ibb.co": ImageSrc, // ImgBB, used by some themes
     "i.pinimg.com": ImageSrc, // Pinterest, used by some themes
     "files.catbox.moe": ImageAndCssSrc, // Catbox, used by some themes
+    "qu.ax": ImageSrc,
 
     "cdn.discordapp.com": ImageMediaAndCssSrc, // Discord CDN, used by Vencord and some themes to load media
     "media.discordapp.net": ImageSrc, // Discord media CDN, possible alternative to Discord CDN
 
     // FIXME: Bundle the Shiki assets and QuickCSS editor currently loaded from jsDelivr.
-    "cdn.jsdelivr.net": ImageScriptsAndCssSrc,
+    "cdn.jsdelivr.net": [...ImageScriptsAndCssSrc, "media-src"],
 
     // Function Specific
     "api.github.com": ConnectSrc, // used for updating Vencord itself
+    "free.freeipapi.com": ConnectSrc,
     "ws.audioscrobbler.com": ConnectSrc, // Last.fm API
     "musicbrainz.org": ConnectSrc,
     "*.listenbrainz.org": ConnectSrc,
@@ -62,6 +66,7 @@ export const CspPolicies: PolicyMap = {
     "archive.org": ConnectSrc,
     "*.archive.org": ConnectSrc,
     "translate-pa.googleapis.com": ConnectSrc, // Google Translate API
+    "lrclib.net": ConnectSrc, // LRCLIB lyrics API
     "*.vencord.dev": ImageSrc, // VenCloud (api.vencord.dev) and Badges (badges.vencord.dev)
     "manti.vendicated.dev": ImageSrc, // ReviewDB API
     "decor.fieryflames.dev": ConnectSrc, // Decor API
@@ -70,8 +75,8 @@ export const CspPolicies: PolicyMap = {
     "dearrow-thumb.ajay.app": ImageSrc, // Dearrow Thumbnail CDN
     "usrbg.is-hardly.online": ImageSrc, // USRBG API
     "icons.duckduckgo.com": ImageSrc, // DuckDuckGo Favicon API (Reverse Image Search)
-
-    // Tenor & Giphy, used by GifProviderSwitcher plugin and some themes
+    "*.nightcord.st": ImageSrc,
+    // Tenor, used by TenorSearch plugin and some themes
     "*.tenor.com": ImageAndMediaSrc,
     "*.tenor.co": ImageAndMediaSrc,
     "*.giphy.com": ImageAndMediaSrc,
@@ -216,6 +221,9 @@ export function initCsp() {
             }
             if (resourceType === "mainFrame")
                 patchCsp(responseHeaders);
+
+            if (resourceType === "mainFrame" && isDiscordAppUrl(url))
+                addContentPolicy(responseHeaders, RendererSettings.store.plugins?.DiscordHardened);
 
             // Fix hosts that don't properly set the css content type, such as
             // raw.githubusercontent.com

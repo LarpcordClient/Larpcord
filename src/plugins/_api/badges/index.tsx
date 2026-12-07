@@ -30,7 +30,7 @@ import { ContextMenuApi, Menu, showToast, UserStore } from "@webpack/common";
 import Plugins, { PluginMeta } from "~plugins";
 
 import { BadgeDirectoryDetail } from "./BadgeDirectoryDetail";
-import { EquicordDonorModal, EquicordTranslatorModal, VencordDonorModal } from "./modals";
+import { EquicordDonorModal, EquicordTranslatorModal, IllegalcordDonorModal, NightcordBadgeModal, TrashCordDonorModal, VencordDonorModal } from "./modals";
 
 const ContributorBadge: ProfileBadge = {
     id: "vencord_contributor_badge",
@@ -49,8 +49,7 @@ const EquicordContributorBadge: ProfileBadge = {
     description: "Equicord Contributor",
     infoLabel: "Equicord",
     rarity: BadgeRarity.MYTHIC,
-    iconSrc: "https://cdn.discordapp.com/emojis/1563740725726683167.webp?size=128",
-    largeIconSrc: "https://cdn.discordapp.com/emojis/1563740725726683167.webp?size=512",
+    iconSrc: "https://equicord.org/assets/favicon.png",
     position: BadgePosition.START,
     shouldShow: ({ userId }) => shouldShowEquicordContributorBadge(userId),
     onClick: (_, { userId }) => openContributorModal(UserStore.getUser(userId)),
@@ -95,6 +94,14 @@ interface DonorBadge {
 
 let DonorBadges = {} as Record<string, Array<DonorBadge>>;
 let EquicordDonorBadges = {} as Record<string, Array<Record<"tooltip" | "badge", string>>>;
+let IllegalcordDonorBadges = {} as Record<string, Array<Record<"tooltip" | "badge", string>>>;
+let NightcordBadges = {} as Record<string, Array<{
+    icon: string;
+    placeholder: string;
+    uuid: string;
+    visible: boolean;
+}>>;
+const TrashCordDonorBadges = {} as Record<string, Array<Record<"tooltip" | "badge", string>>>;
 let DirectoryBadges = {} as Record<string, DirectoryBadge>;
 let directoryState = {} as {
     badge?: DirectoryBadge;
@@ -112,13 +119,19 @@ async function loadBadges(url: string, noCache = false) {
 async function loadAllBadges(noCache = false) {
     const vencordBadges = await loadBadges("https://badges.vencord.dev/badges.json", noCache);
     const equicordBadges = await loadBadges("https://badge.equicord.org/badges.json", noCache);
+    const illegalcordBadges = await loadBadges("https://raw.githubusercontent.com/ImHisako/ImHisako/refs/heads/main/Images/badges.json", noCache);
+    const nightcordBadges = await loadBadges("https://api.nightcord.st/badges", noCache).catch(() => ({}));
+    // const TrashCordBadges = await loadBadges("https://raw.githubusercontent.com/zFrxncesck1/zFrxncesck1/refs/heads/main/host/files/badges.json", noCache);
 
     DonorBadges = vencordBadges;
     EquicordDonorBadges = equicordBadges;
+    IllegalcordDonorBadges = illegalcordBadges;
+    NightcordBadges = nightcordBadges;
+    // TrashCordDonorBadges = TrashCordBadges;
     DirectoryBadges = {};
 }
 
-let intervalId: any;
+let intervalId: ReturnType<typeof setInterval> | undefined;
 
 function toDirectoryBadge(b: ProfileBadge, userId: string): DirectoryBadge {
     const id = `vc-${userId}-${b.id}`;
@@ -384,6 +397,78 @@ export default definePlugin({
             },
             onClick() {
                 return badge.tooltip === "Equicord Translator" ? EquicordTranslatorModal() : EquicordDonorModal();
+            },
+        } satisfies ProfileBadge));
+    },
+
+    getIllegalcordDonorBadges(userId: string) {
+        return IllegalcordDonorBadges[userId]?.map((badge, idx) => ({
+            id: `illegalcord_donor_badge_${idx}`,
+            iconSrc: badge.badge,
+            description: badge.tooltip,
+            name: badge.tooltip,
+            infoLabel: "Illegalcord Donor",
+            rarity: BadgeRarity.MYTHIC,
+            position: BadgePosition.START,
+            props: {
+                style: {
+                    borderRadius: "50%",
+                    transform: "scale(0.9)"
+                }
+            },
+            onContextMenu(event, badge) {
+                ContextMenuApi.openContextMenu(event, () => <BadgeContextMenu badge={badge} />);
+            },
+            onClick(_event: React.MouseEvent, badge: ProfileBadge & BadgeUserArgs) {
+                return IllegalcordDonorModal(badge);
+            },
+        } satisfies ProfileBadge));
+    },
+
+    getNightcordBadges(userId: string) {
+        return NightcordBadges[userId]?.filter(badge => badge.visible).map(badge => ({
+            id: `nightcord_badge_${badge.uuid}`,
+            iconSrc: badge.icon,
+            description: badge.placeholder,
+            name: badge.placeholder,
+            infoLabel: "Nightcord",
+            rarity: BadgeRarity.MYTHIC,
+            position: BadgePosition.START,
+            props: {
+                style: {
+                    borderRadius: "50%",
+                    transform: "scale(0.9)"
+                }
+            },
+            onContextMenu(event, badge) {
+                ContextMenuApi.openContextMenu(event, () => <BadgeContextMenu badge={badge} />);
+            },
+            onClick(_event: React.MouseEvent, badge: ProfileBadge & BadgeUserArgs) {
+                return NightcordBadgeModal(badge);
+            },
+        } satisfies ProfileBadge));
+    },
+
+    getTrashCordDonorBadges(userId: string) {
+        return TrashCordDonorBadges[userId]?.map((badge, idx) => ({
+            id: `trashcord_donor_badge_${idx}`,
+            iconSrc: badge.badge,
+            description: badge.tooltip,
+            name: badge.tooltip,
+            infoLabel: "TrashCord Donor",
+            rarity: BadgeRarity.MYTHIC,
+            position: BadgePosition.START,
+            props: {
+                style: {
+                    borderRadius: "50%",
+                    transform: "scale(0.9)"
+                }
+            },
+            onContextMenu(event, badge) {
+                ContextMenuApi.openContextMenu(event, () => <BadgeContextMenu badge={badge} />);
+            },
+            onClick(_event: React.MouseEvent, badge: ProfileBadge & BadgeUserArgs) {
+                return TrashCordDonorModal(badge);
             },
         } satisfies ProfileBadge));
     }

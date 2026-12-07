@@ -9,6 +9,7 @@ import { ipcMain } from "electron";
 
 import gitRemote from "~git-remote";
 
+import { isTrustedEvent } from "../security";
 import { serializeErrors } from "./common";
 
 export type UpdateData = Record<"hash" | "message" | "author", string>;
@@ -29,9 +30,29 @@ const updater: Updater = IS_UPDATER_DISABLED
     }
     : require(IS_STANDALONE ? "./http" : "./git").default;
 
-ipcMain.handle(IpcEvents.UPDATER_GET_REPO, serializeErrors(updater.getRepo));
-ipcMain.handle(IpcEvents.UPDATER_LIST_UPDATES, serializeErrors(updater.listUpdates));
-ipcMain.handle(IpcEvents.UPDATER_FETCH_UPDATE, serializeErrors(updater.fetchUpdate));
-ipcMain.handle(IpcEvents.UPDATER_APPLY_UPDATE, serializeErrors(updater.applyUpdate));
+/**
+ * The updater downloads and overwrites the running app on disk, so it must only
+ * ever be driven by the real Discord renderer.
+ */
+const guarded = (event: Electron.IpcMainInvokeEvent): void => {
+    if (!isTrustedEvent(event)) throw new Error("Untrusted IPC sender.");
+};
+
+ipcMain.handle(IpcEvents.UPDATER_GET_REPO, event => {
+    guarded(event);
+    return serializeErrors(updater.getRepo)();
+});
+ipcMain.handle(IpcEvents.UPDATER_LIST_UPDATES, event => {
+    guarded(event);
+    return serializeErrors(updater.listUpdates)();
+});
+ipcMain.handle(IpcEvents.UPDATER_FETCH_UPDATE, event => {
+    guarded(event);
+    return serializeErrors(updater.fetchUpdate)();
+});
+ipcMain.handle(IpcEvents.UPDATER_APPLY_UPDATE, event => {
+    guarded(event);
+    return serializeErrors(updater.applyUpdate)();
+});
 
 export default updater;

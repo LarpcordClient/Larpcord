@@ -43,3 +43,9 @@ misc/bundle
 misc/scripts
 
 .env
+
+# Larpcord: locally bundled injector binaries (never commit binaries)
+installer/
+
+# Local AI/tooling state (do not commit)
+.commandcode/

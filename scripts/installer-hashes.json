@@ -1,0 +1,15 @@
+{
+    "_comment": "Pinned SHA-256 digests of the Equilotl CLI injector binaries. A downloaded or bundled installer must match one of these before it is executed. Regenerate with scripts/updateInstallerHashes.mjs after reviewing a new upstream release.",
+    "source": "https://github.com/Equicord/Equilotl/releases",
+    "release": "v2.4.3",
+    "assets": {
+        "EquilotlCli.exe": "5ab42504efbb8e954bd439242809de69788be7e7183879b38a306e92aad53599",
+        "EquilotlCli-x64.exe": "5ab42504efbb8e954bd439242809de69788be7e7183879b38a306e92aad53599",
+        "EquilotlCli-arm64.exe": "692a432d3575b08d20ae9b9f610aaf647a1eaceaa81cde4ecf567d6b79a4b194",
+        "EquilotlCli-linux": "fd247e1ae3629ee97b12b966102483b9dd27ea6b93bda5abe9d123c2c3d6b8b8",
+        "EquilotlCli-linux-arm64": "0c79c4a92326aca3bc97ce72b309dc686217c2e77d36e01c0766e021c4be6aba",
+        "EquilotlCli-x64": "74a8ac430f68935820a7c74b8f0e1219bcb3328068d56de59fe323eaa6b4cdd4",
+        "EquilotlCli-arm64": "8d9a6936ccf82deb1b376d01a71e9ba2f94f92aae4209c3c361e5c0575eccdfb",
+        "EquilotlCli-universal": "f254c3cf1bc1995db76d2305e0fb9c42dea4cb6f5d572371bf2c79bb824091b1"
+    }
+}
