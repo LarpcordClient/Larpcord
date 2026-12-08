@@ -13,7 +13,7 @@ import { installPermissionControls } from "./nativePermissions";
 import { decryptProxyCredentials, getSavedProxyCredentials } from "./nativeProxyAuth";
 import { installRequestLog } from "./nativeRequestLog";
 import { DEFAULT_ALLOWED_PATTERNS, DEFAULT_BLOCKED_PATTERNS, DEFAULT_FIREWALL_URLS, getBlockedRequestKind, getRequestRuleDecision } from "./network";
-import { inspectHeaders, inspectOutboundBody } from "./outboundLeakScan";
+import { hasBlobBody, inspectBlobBody, inspectHeaders, inspectOutboundBody } from "./outboundLeakScan";
 import { getHttpProxyEndpoint, isValidProxyValue } from "./proxy";
 
 type RequestListener = NonNullable<Parameters<Session["webRequest"]["onBeforeRequest"]>[0]>;
@@ -115,17 +115,38 @@ export function prepareSession(ses: Session): SessionState {
                 // Checked before the host listener so no later handler can let it pass.
                 if (RendererSettings.store.plugins?.DiscordHardened?.blockCredentialExfiltration !== false) {
                     const verdict = inspectOutboundBody(details);
+
                     if (verdict === "token") {
                         requests.log.finish(details.id, { state: "Blocked", detail: "Credential exfiltration" });
                         callback({ cancel: true });
                         return;
                     }
+
+                    // A Blob body arrives as a blobUUID rather than bytes, so it has
+                    // to be read asynchronously. The callback is still honoured
+                    // afterwards; it is simply answered later. A timeout guarantees
+                    // a slow or unavailable blob store cannot stall the request.
+                    if (verdict === "skipped" && hasBlobBody(details.uploadData)) {
+                        void inspectBlobBody(ses, details).then(blobVerdict => {
+                            if (blobVerdict === "token") {
+                                requests.log.finish(details.id, { state: "Blocked", detail: "Credential exfiltration (blob)" });
+                                callback({ cancel: true });
+                            } else {
+                                forward();
+                            }
+                        });
+                        return;
+                    }
                 }
-                if (hostListener && (!hostPatterns || hostPatterns.some(pattern => pattern.test(details.url)))) hostListener(details, result => {
-                    if (result.cancel) requests.log.finish(details.id, { state: "Blocked", detail: "Request filter" });
-                    callback(result);
-                });
-                else callback({ cancel: false });
+                forward();
+
+                function forward() {
+                    if (hostListener && (!hostPatterns || hostPatterns.some(pattern => pattern.test(details.url)))) hostListener(details, result => {
+                        if (result.cancel) requests.log.finish(details.id, { state: "Blocked", detail: "Request filter" });
+                        callback(result);
+                    });
+                    else callback({ cancel: false });
+                }
             });
         }
     };

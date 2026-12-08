@@ -157,10 +157,57 @@ export function inspectOutboundBody(details: Pick<OnBeforeRequestListenerDetails
     return carriesToken(body) ? "token" : "clean";
 }
 
+/** True when any part of the upload is a Blob that has to be read asynchronously. */
+export function hasBlobBody(uploadData: UploadData[] | undefined): boolean {
+    return !!uploadData?.some(part => typeof part?.blobUUID === "string");
+}
+
 /**
- * Inspect headers. This is where `Authorization: Bearer <token>` would go, so it
- * is the other place a caller naturally puts a credential.
+ * Read a Blob-backed body and scan it.
+ *
+ * `getBlobData` is asynchronous, so this cannot run inside the synchronous
+ * decision. It is bounded by a timeout: if the blob store is slow or gone, the
+ * request is allowed through rather than being stalled forever. Failing open is
+ * deliberate here — this is a credential check, not a firewall, and a stalled
+ * request would break the client.
  */
+export async function inspectBlobBody(
+    ses: { getBlobData(id: string): Promise<Buffer>; },
+    details: Pick<OnBeforeRequestListenerDetails, "url" | "uploadData">,
+    timeoutMs = 1500
+): Promise<LeakVerdict> {
+    let url: URL;
+    try {
+        url = new URL(details.url);
+    } catch {
+        return "clean";
+    }
+    if (isDiscordHost(url.hostname)) return "clean";
+
+    const blobs = (details.uploadData ?? []).filter(part => typeof part?.blobUUID === "string");
+    if (!blobs.length) return "clean";
+
+    for (const part of blobs) {
+        let data: Buffer | null = null;
+        try {
+            data = await Promise.race([
+                ses.getBlobData(part.blobUUID!),
+                new Promise<null>(resolve => setTimeout(() => resolve(null), timeoutMs))
+            ]);
+        } catch {
+            continue;
+        }
+
+        // Timed out, or unreadable: nothing proven either way.
+        if (data === null) return "skipped";
+
+        if (data.length > MAX_BODY_BYTES) continue;
+        if (carriesToken(data.toString("utf8"))) return "token";
+    }
+
+    return "clean";
+}
+
 export function inspectHeaders(url: URL, requestHeaders: Record<string, string | string[]> | undefined): LeakVerdict {
     if (!requestHeaders) return "clean";
     if (url.protocol !== "http:" && url.protocol !== "https:") return "clean";
