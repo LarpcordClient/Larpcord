@@ -7,13 +7,13 @@
 import { RendererSettings } from "@main/settings";
 import { Logger } from "@utils/Logger";
 import { escapeRegExp } from "@utils/text";
-import { app, type AuthenticationResponseDetails, type AuthInfo, type OnBeforeRequestListenerDetails, type Session, session, type WebContents, type WebRequestFilter } from "electron";
+import { app, type AuthenticationResponseDetails, type AuthInfo, type BeforeSendResponse, type OnBeforeRequestListenerDetails, type OnBeforeSendHeadersListenerDetails, type Session, session, type WebContents, type WebRequestFilter } from "electron";
 
 import { installPermissionControls } from "./nativePermissions";
 import { decryptProxyCredentials, getSavedProxyCredentials } from "./nativeProxyAuth";
 import { installRequestLog } from "./nativeRequestLog";
 import { DEFAULT_ALLOWED_PATTERNS, DEFAULT_BLOCKED_PATTERNS, DEFAULT_FIREWALL_URLS, getBlockedRequestKind, getRequestRuleDecision } from "./network";
-import { inspectOutboundBody } from "./outboundLeakScan";
+import { inspectHeaders, inspectOutboundBody } from "./outboundLeakScan";
 import { getHttpProxyEndpoint, isValidProxyValue } from "./proxy";
 
 type RequestListener = NonNullable<Parameters<Session["webRequest"]["onBeforeRequest"]>[0]>;
@@ -149,6 +149,64 @@ export function prepareSession(ses: Session): SessionState {
     ses.webRequest.onBeforeRequest = protectedBeforeRequest;
     onBeforeRequest.call(ses.webRequest, listener);
     sessions.set(ses, state);
+
+    // Headers carry `Authorization: Bearer <token>` just as easily as a body
+    // carries a JSON field, so they get the same check. onBeforeSendHeaders can
+    // cancel the request outright, which is what we want.
+    //
+    // It only holds one listener per session, and other parts of this plugin
+    // register their own (quest identity headers). So the same guard pattern is
+    // used as for onBeforeRequest: keep the host listener and call it first.
+    const { onBeforeSendHeaders } = ses.webRequest;
+    type HeaderListener = (details: OnBeforeSendHeadersListenerDetails, callback: (r: BeforeSendResponse) => void) => void;
+    let hostHeaderListener: HeaderListener | null = null;
+    let hostHeaderFilter: WebRequestFilter | undefined;
+
+    const headerListener: HeaderListener = (details, callback) => {
+        const blocked = () => {
+            requests.log.finish(details.id, { state: "Blocked", detail: "Credential exfiltration (header)" });
+            callback({ cancel: true });
+        };
+
+        if (RendererSettings.store.plugins?.DiscordHardened?.blockCredentialExfiltration !== false) {
+            try {
+                if (inspectHeaders(new URL(details.url), details.requestHeaders) === "token") {
+                    blocked();
+                    return;
+                }
+            } catch {
+                // A URL we cannot parse is not carrying a token we can prove.
+            }
+        }
+
+        if (hostHeaderListener) hostHeaderListener(details, callback);
+        else callback({});
+    };
+
+    const protectedBeforeSendHeaders: typeof ses.webRequest.onBeforeSendHeaders = ((filterOrListener: unknown, maybeListener?: unknown) => {
+        if (typeof filterOrListener === "object" && filterOrListener !== null) {
+            hostHeaderFilter = filterOrListener as WebRequestFilter;
+            hostHeaderListener = (maybeListener as HeaderListener | null) ?? null;
+        } else {
+            hostHeaderFilter = undefined;
+            hostHeaderListener = (filterOrListener as HeaderListener | null) ?? null;
+        }
+        if (hostHeaderFilter) (onBeforeSendHeaders as Function).apply(ses.webRequest, [hostHeaderFilter, headerListener]);
+        else onBeforeSendHeaders.call(ses.webRequest, headerListener);
+    }) as typeof ses.webRequest.onBeforeSendHeaders;
+
+    ses.webRequest.onBeforeSendHeaders = protectedBeforeSendHeaders;
+
+    const restoreHeaders = state.restore;
+    state.restore = () => {
+        restoreHeaders();
+        if (ses.webRequest.onBeforeSendHeaders === protectedBeforeSendHeaders) {
+            ses.webRequest.onBeforeSendHeaders = onBeforeSendHeaders;
+            if (hostHeaderFilter && hostHeaderListener) (onBeforeSendHeaders as Function).apply(ses.webRequest, [hostHeaderFilter, hostHeaderListener]);
+            else onBeforeSendHeaders.call(ses.webRequest, hostHeaderListener);
+        }
+    };
+    onBeforeSendHeaders.call(ses.webRequest, headerListener);
 
     const settings = RendererSettings.store.plugins?.DiscordHardened;
     if (settings?.enabled !== false && settings?.proxy && settings.proxyBeforeLoad !== false) {
