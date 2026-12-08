@@ -190,6 +190,12 @@ export const settings = definePluginSettings({
         default: true,
         hidden: () => isPluginEnabled("NoTrack"),
     },
+    blockCredentialExfiltration: {
+        type: OptionType.BOOLEAN,
+        description: "Block any request whose body carries something shaped like a Discord token to a host that is not Discord's. Catches a token being posted out by a plugin. Does not cover WebSocket frames.",
+        default: true,
+        restartNeeded: false,
+    },
     blockTracing: {
         type: OptionType.BOOLEAN,
         description: "Block Discord tracing requests not owned by NoTrack.",

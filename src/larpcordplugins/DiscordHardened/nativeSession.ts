@@ -13,6 +13,7 @@ import { installPermissionControls } from "./nativePermissions";
 import { decryptProxyCredentials, getSavedProxyCredentials } from "./nativeProxyAuth";
 import { installRequestLog } from "./nativeRequestLog";
 import { DEFAULT_ALLOWED_PATTERNS, DEFAULT_BLOCKED_PATTERNS, DEFAULT_FIREWALL_URLS, getBlockedRequestKind, getRequestRuleDecision } from "./network";
+import { inspectOutboundBody } from "./outboundLeakScan";
 import { getHttpProxyEndpoint, isValidProxyValue } from "./proxy";
 
 type RequestListener = NonNullable<Parameters<Session["webRequest"]["onBeforeRequest"]>[0]>;
@@ -109,6 +110,16 @@ export function prepareSession(ses: Session): SessionState {
                     requests.log.finish(details.id, { state: "Blocked", detail: ready ? "Request firewall" : "Desktop proxy unavailable" });
                     callback({ cancel: true });
                     return;
+                }
+                // A Discord token must never leave for a host that is not Discord's.
+                // Checked before the host listener so no later handler can let it pass.
+                if (RendererSettings.store.plugins?.DiscordHardened?.blockCredentialExfiltration !== false) {
+                    const verdict = inspectOutboundBody(details);
+                    if (verdict === "token") {
+                        requests.log.finish(details.id, { state: "Blocked", detail: "Credential exfiltration" });
+                        callback({ cancel: true });
+                        return;
+                    }
                 }
                 if (hostListener && (!hostPatterns || hostPatterns.some(pattern => pattern.test(details.url)))) hostListener(details, result => {
                     if (result.cancel) requests.log.finish(details.id, { state: "Blocked", detail: "Request filter" });
