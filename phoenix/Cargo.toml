@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["crates/larpcord-host", "crates/larpcord-core", "crates/larpcord-phoenix"]
+members = ["crates/larpcord-host", "crates/larpcord-core", "crates/larpcord-phoenix", "crates/phoenix-probe"]
 
 [workspace.package]
 version = "0.0.1"
