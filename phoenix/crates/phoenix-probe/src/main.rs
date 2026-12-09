@@ -1,20 +1,36 @@
 //! Read-only memory scanner for Discord Phoenix on Linux.
 //!
-//! This is the Linux counterpart of the trick a Windows gate-opener uses: find a
-//! function by a string it references, rather than by a fixed offset, so a
-//! rebuild does not break the locator. This tool only *reads*, so it is safe to
-//! run against a live, logged-in client.
+//! The mechanism a gate-opener or mod loader uses is: find a string, then find
+//! the code that references it. Fixed offsets break on every rebuild; a
+//! cross-reference survives as long as the string does.
+//!
+//! Everything here reads by default. `--patch` is the only write, it is
+//! dry-run unless `--allow-write` is also passed, and it refuses to touch a
+//! live Discord without `--allow-discord-damage`.
 //!
 //! Usage:
-//!   phoenix-probe --pid <pid> --maps
-//!   phoenix-probe --pid <pid> --find "desktop_access_gate_blocked"
-//!   phoenix-probe --find "desktop_access_gate_blocked"   (auto-detects the pid)
+//!   phoenix-probe --maps
+//!   phoenix-probe --find "desktop_access_gate_blocked"
+//!   phoenix-probe --xref "desktop_access_gate_blocked"
+//!   phoenix-probe --xref "..." --patch b002c3 --allow-write
 
 mod memory;
+mod xref;
 
 use std::process::ExitCode;
 
 const DEFAULT_NEEDLE: &str = "desktop_access_gate_blocked";
+
+#[derive(Default)]
+struct Options {
+    pid: Option<u32>,
+    needle: String,
+    show_maps: bool,
+    show_xrefs: bool,
+    patch_hex: Option<Vec<u8>>,
+    allow_write: bool,
+    allow_discord_damage: bool,
+}
 
 fn main() -> ExitCode {
     match run() {
@@ -27,19 +43,26 @@ fn main() -> ExitCode {
 }
 
 fn run() -> Result<(), String> {
-    let mut pid: Option<u32> = None;
-    let mut needle = DEFAULT_NEEDLE.to_string();
-    let mut show_maps = false;
+    let mut options = Options { needle: DEFAULT_NEEDLE.to_string(), ..Default::default() };
 
     let mut args = std::env::args().skip(1);
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "--pid" => {
                 let value = args.next().ok_or("--pid needs a value")?;
-                pid = Some(value.parse().map_err(|_| format!("bad pid: {value}"))?);
+                options.pid = Some(value.parse().map_err(|_| format!("bad pid: {value}"))?);
             }
-            "--find" => needle = args.next().ok_or("--find needs a value")?,
-            "--maps" => show_maps = true,
+            "--find" | "--xref" => {
+                options.needle = args.next().ok_or("--find needs a value")?;
+                options.show_xrefs = arg == "--xref";
+            }
+            "--maps" => options.show_maps = true,
+            "--patch" => {
+                let hex = args.next().ok_or("--patch needs a hex string")?;
+                options.patch_hex = Some(parse_hex(&hex)?);
+            }
+            "--allow-write" => options.allow_write = true,
+            "--allow-discord-damage" => options.allow_discord_damage = true,
             "-h" | "--help" => {
                 print_help();
                 return Ok(());
@@ -48,80 +71,132 @@ fn run() -> Result<(), String> {
         }
     }
 
-    let pid = match pid {
+    let pid = match options.pid {
         Some(pid) => pid,
         None => find_phoenix_pid().ok_or("Discord Phoenix is not running; pass --pid")?,
     };
 
     println!("pid {pid}");
 
-    if show_maps {
-        let maps = memory::read_maps(pid).map_err(|e| e.to_string())?;
-        let executable: Vec<_> = maps.iter().filter(|m| m.executable).collect();
-        println!("\nexecutable mappings: {}", executable.len());
-        for mapping in executable.iter().take(12) {
-            println!(
-                "  {:016x}-{:016x} {}  {}",
-                mapping.start,
-                mapping.end,
-                mapping.len(),
-                mapping
-                    .path
-                    .as_ref()
-                    .map(|p| p.display().to_string())
-                    .unwrap_or_else(|| "[anonymous]".into())
-            );
-        }
-        return Ok(());
+    if options.show_maps {
+        return list_maps(pid);
     }
 
-    // Restrict to the client's own binary, so we do not scan every shared library.
-    let hits = memory::scan(pid, needle.as_bytes(), Some("discord-phoenix"))
+    // 1. Locate the string.
+    let hits = memory::scan(pid, options.needle.as_bytes(), Some("discord-phoenix"))
         .map_err(|e| e.to_string())?;
 
     if hits.is_empty() {
-        println!("no match for {needle:?} in the Phoenix binary");
+        println!("no match for {:?} in the Phoenix binary", options.needle);
         return Ok(());
     }
+    let string_address = hits[0].address;
+    println!("\nstring {:?} at {string_address:#016x}", options.needle);
 
-    println!("\nfound {} match(es) for {needle:?}:", hits.len());
-    for hit in hits.iter().take(10) {
-        println!(
-            "  {:016x}  {}",
-            hit.address,
-            hit.mapping_path
-                .as_ref()
-                .map(|p| p.display().to_string())
-                .unwrap_or_default()
-        );
+    // 2. Find code that references it.
+    let refs = memory::scan_refs(pid, string_address).map_err(|e| e.to_string())?;
+    if refs.is_empty() {
+        println!("no RIP-relative reference found (may use a different instruction form)");
+    } else {
+        println!("\n{} reference(s):", refs.len());
+        for at in refs.iter().take(10) {
+            println!("  instruction at {at:#016x}");
+        }
     }
 
-    // Show a little context around the first hit so the surrounding data can be
-    // inspected without dumping memory.
-    if let Some(first) = hits.first() {
-        if let Ok(context) = memory::read_memory(pid, first.address.saturating_sub(32), 96) {
-            let printable: String = context
-                .iter()
-                .map(|&b| if (0x20..0x7f).contains(&b) { b as char } else { '.' })
-                .collect();
-            println!("\ncontext around first hit:\n  {printable}");
-        }
+    // 3. Optionally patch the first reference.
+    if let Some(ref bytes) = options.patch_hex {
+        let Some(&target) = refs.first() else {
+            return Err("nothing to patch: no reference resolved".into());
+        };
+        apply_patch(pid, target, bytes, &options)?;
     }
 
     Ok(())
 }
 
-fn print_help() {
-    println!("phoenix-probe — read-only memory scanner for Discord Phoenix (Linux)");
-    println!();
-    println!("  --pid <pid>     scan a specific process");
-    println!("  --find <text>   string to locate (default: {DEFAULT_NEEDLE})");
-    println!("  --maps          list executable mappings instead of scanning");
-    println!();
-    println!("Reads via process_vm_readv. Never writes.");
+fn apply_patch(pid: u32, address: u64, bytes: &[u8], options: &Options) -> Result<(), String> {
+    let exe = std::fs::read_link(format!("/proc/{pid}/exe")).unwrap_or_default();
+    let is_discord = exe.to_string_lossy().contains("discord");
+
+    println!(
+        "\nwould write {} byte(s) at {address:#016x}: {}",
+        bytes.len(),
+        bytes.iter().map(|b| format!("{b:02x}")).collect::<String>()
+    );
+
+    if !options.allow_write {
+        println!("dry run. add --allow-write to apply.");
+        return Ok(());
+    }
+
+    if is_discord && !options.allow_discord_damage {
+        return Err(
+            "refusing to write into a live Discord process without --allow-discord-damage"
+                .into(),
+        );
+    }
+
+    let written = memory::write_memory(pid, address, bytes).map_err(|e| e.to_string())?;
+    println!("wrote {written} byte(s)");
+
+    match memory::read_memory(pid, address, bytes.len()) {
+        Ok(readback) if readback == bytes => println!("verified: memory matches"),
+        Ok(readback) => println!(
+            "verify mismatch: read back {}",
+            readback.iter().map(|b| format!("{b:02x}")).collect::<String>()
+        ),
+        Err(err) => println!("verify read failed: {err}"),
+    }
+
+    Ok(())
 }
 
-/// Find a running Phoenix by its executable path.
+fn list_maps(pid: u32) -> Result<(), String> {
+    let maps = memory::read_maps(pid).map_err(|e| e.to_string())?;
+    let executable: Vec<_> = maps.iter().filter(|m| m.executable).collect();
+    println!("\nexecutable mappings: {}", executable.len());
+    for mapping in executable.iter().take(12) {
+        println!(
+            "  {:016x}-{:016x} {}  {}",
+            mapping.start,
+            mapping.end,
+            mapping.len(),
+            mapping
+                .path
+                .as_ref()
+                .map(|p| p.display().to_string())
+                .unwrap_or_else(|| "[anonymous]".into())
+        );
+    }
+    Ok(())
+}
+
+fn parse_hex(text: &str) -> Result<Vec<u8>, String> {
+    let cleaned: String = text.chars().filter(|c| !c.is_whitespace()).collect();
+    if cleaned.len() % 2 != 0 {
+        return Err("hex must have an even number of digits".into());
+    }
+    (0..cleaned.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&cleaned[i..i + 2], 16).map_err(|_| format!("bad hex: {text}")))
+        .collect()
+}
+
+fn print_help() {
+    println!("phoenix-probe — memory scanner for Discord Phoenix (Linux)");
+    println!();
+    println!("  --pid <pid>               target a specific process");
+    println!("  --maps                    list executable mappings");
+    println!("  --find <text>             locate a string (default: {DEFAULT_NEEDLE})");
+    println!("  --xref <text>             locate a string and the code referencing it");
+    println!("  --patch <hex>             patch the first reference (dry run by default)");
+    println!("  --allow-write             actually apply --patch");
+    println!("  --allow-discord-damage    permit writing into a live Discord process");
+    println!();
+    println!("Reads via process_vm_readv. Nothing is written without both flags.");
+}
+
 fn find_phoenix_pid() -> Option<u32> {
     let entries = std::fs::read_dir("/proc").ok()?;
     for entry in entries.flatten() {
@@ -142,4 +217,22 @@ fn find_phoenix_pid() -> Option<u32> {
         }
     }
     None
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_hex_with_separators() {
+        assert_eq!(parse_hex("b002c3").unwrap(), vec![0xb0, 0x02, 0xc3]);
+        assert_eq!(parse_hex("b0 02 c3").unwrap(), vec![0xb0, 0x02, 0xc3]);
+        assert_eq!(parse_hex("B0:02:C3".replace(':', "").as_str()).unwrap(), vec![0xb0, 0x02, 0xc3]);
+    }
+
+    #[test]
+    fn rejects_bad_hex() {
+        assert!(parse_hex("abc").is_err(), "odd length");
+        assert!(parse_hex("zz").is_err(), "not hex");
+    }
 }

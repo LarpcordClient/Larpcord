@@ -5,8 +5,9 @@
 //! enough. That is simpler and less invasive than attaching with ptrace: no
 //! stop-the-world, no signal, no debugger state.
 //!
-//! This module is read-only by construction. There is deliberately no write
-//! path here.
+//! Reads are always safe. [`write_memory`] exists for patching, and is only
+//! reached when a caller explicitly asks for it: nothing in this module writes
+//! on its own.
 
 use std::fs;
 use std::io;
@@ -114,6 +115,35 @@ pub fn read_memory(pid: u32, address: u64, len: usize) -> io::Result<Vec<u8>> {
     Ok(buffer)
 }
 
+/// Write bytes into `pid` at `address`.
+///
+/// This mutates another process's memory. Callers are responsible for the
+/// decision; this function only reports whether the kernel accepted it. It is
+/// kept separate from the scan paths so nothing here can write by accident.
+pub fn write_memory(pid: u32, address: u64, bytes: &[u8]) -> io::Result<usize> {
+    if bytes.is_empty() {
+        return Ok(0);
+    }
+
+    let local = libc::iovec {
+        iov_base: bytes.as_ptr() as *mut libc::c_void,
+        iov_len: bytes.len(),
+    };
+    let remote = libc::iovec {
+        iov_base: address as *mut libc::c_void,
+        iov_len: bytes.len(),
+    };
+
+    let written = unsafe {
+        libc::process_vm_writev(pid as libc::pid_t, &local, 1, &remote, 1, 0)
+    };
+
+    if written < 0 {
+        return Err(io::Error::last_os_error());
+    }
+    Ok(written as usize)
+}
+
 /// Find every offset of `needle` in `haystack`.
 pub fn find_all(haystack: &[u8], needle: &[u8]) -> Vec<usize> {
     if needle.is_empty() || needle.len() > haystack.len() {
@@ -184,6 +214,44 @@ pub fn scan(
     Ok(hits)
 }
 
+/// Find code addresses that reference `target`, inside the Phoenix binary.
+///
+/// Reads executable mappings, runs the narrow `lea` matcher from [`crate::xref`]
+/// over each, and returns the instruction addresses. Read-only.
+pub fn scan_refs(pid: u32, target: u64) -> io::Result<Vec<u64>> {
+    let mut found = Vec::new();
+
+    for mapping in read_maps(pid)? {
+        if !mapping.executable || mapping.is_empty() {
+            continue;
+        }
+        let is_phoenix = mapping
+            .path
+            .as_ref()
+            .is_some_and(|p| p.to_string_lossy().contains("discord-phoenix"));
+        if !is_phoenix {
+            continue;
+        }
+
+        const CHUNK: usize = 8 * 1024 * 1024;
+        let mut offset = 0u64;
+        while offset < mapping.len() {
+            let want = ((mapping.len() - offset) as usize).min(CHUNK);
+            match read_memory(pid, mapping.start + offset, want) {
+                Ok(bytes) => {
+                    for hit in crate::xref::find_refs_to(&bytes, mapping.start + offset, target) {
+                        found.push(hit.instruction);
+                    }
+                }
+                Err(_) => break,
+            }
+            offset += want as u64;
+        }
+    }
+
+    Ok(found)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -232,6 +300,32 @@ mod tests {
         assert_eq!(find_all(b"abc", b"zzz"), Vec::<usize>::new());
         assert_eq!(find_all(b"", b"a"), Vec::<usize>::new());
         assert_eq!(find_all(b"abc", b""), Vec::<usize>::new());
+    }
+
+    #[test]
+    fn can_write_to_our_own_memory() {
+        // process_vm_writev against ourselves: patch a marker, read it back.
+        // This proves the write path works without touching any other process.
+        let mut marker: [u8; 24] = *b"larpcord-write-self-test";
+        let pid = std::process::id();
+        let address = marker.as_mut_ptr() as u64;
+
+        let written = write_memory(pid, address, b"PATCHED-PATCHED-PATCHED").unwrap();
+        assert_eq!(written, 23);
+        assert_eq!(&marker[..7], b"PATCHED");
+    }
+
+    #[test]
+    fn write_rejects_empty_input() {
+        let pid = std::process::id();
+        assert_eq!(write_memory(pid, 0x1000, &[]).unwrap(), 0);
+    }
+
+    #[test]
+    fn write_to_a_bad_address_fails_cleanly() {
+        let pid = std::process::id();
+        // Unmapped address: must return an error, not panic.
+        assert!(write_memory(pid, 0x1, &[0x90]).is_err());
     }
 
     #[test]
