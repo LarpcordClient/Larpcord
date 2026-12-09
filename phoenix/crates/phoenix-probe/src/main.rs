@@ -15,6 +15,7 @@
 //!   phoenix-probe --xref "..." --patch b002c3 --allow-write
 
 mod memory;
+mod survey;
 mod xref;
 
 use std::process::ExitCode;
@@ -26,6 +27,7 @@ struct Options {
     pid: Option<u32>,
     needle: String,
     show_maps: bool,
+    show_survey: bool,
     show_xrefs: bool,
     patch_hex: Option<Vec<u8>>,
     allow_write: bool,
@@ -57,6 +59,7 @@ fn run() -> Result<(), String> {
                 options.show_xrefs = arg == "--xref";
             }
             "--maps" => options.show_maps = true,
+            "--survey" => options.show_survey = true,
             "--patch" => {
                 let hex = args.next().ok_or("--patch needs a hex string")?;
                 options.patch_hex = Some(parse_hex(&hex)?);
@@ -69,6 +72,10 @@ fn run() -> Result<(), String> {
             }
             other => return Err(format!("unknown argument: {other}")),
         }
+    }
+
+    if options.show_survey {
+        return run_survey(options.pid);
     }
 
     let pid = match options.pid {
@@ -152,6 +159,54 @@ fn apply_patch(pid: u32, address: u64, bytes: &[u8], options: &Options) -> Resul
     Ok(())
 }
 
+fn run_survey(pid: Option<u32>) -> Result<(), String> {
+    let path = match pid {
+        Some(pid) => std::fs::read_link(format!("/proc/{pid}/exe"))
+            .map_err(|e| format!("cannot read exe of pid {pid}: {e}"))?,
+        None => find_phoenix_pid()
+            .and_then(|pid| std::fs::read_link(format!("/proc/{pid}/exe")).ok())
+            .or_else(|| {
+                let data = std::env::var("HOME").ok()?;
+                let base = std::path::PathBuf::from(data).join(".config/discordcanary");
+                let installs = crate::survey::find_installs(&base);
+                installs.last().cloned()
+            })
+            .ok_or("no Phoenix install found; pass --pid or run the client")?,
+    };
+
+    println!("surveying {}", path.display());
+    let report = survey::survey_binary(&path).map_err(|e| e.to_string())?;
+
+    println!("\nverdict: {}", report.verdict());
+
+    println!("\nmodule namespaces (top 12):");
+    for (name, count) in report.namespaces.iter().take(12) {
+        println!("  {count:>6}  {name}");
+    }
+
+    println!("\ngateway events seen: {}", report.gateway_events.len());
+    for event in report.gateway_events.iter().take(8) {
+        println!("  {event}");
+    }
+
+    println!("\nUI insertion hints: {}", report.ui_slots.len());
+    for hint in &report.ui_slots {
+        println!("  {hint}");
+    }
+
+    println!("\nextension API hints: {}", report.extension_points.len());
+    for hint in &report.extension_points {
+        println!("  {hint}");
+    }
+
+    println!("\nanti-tamper markers: {}", report.tamper_markers.len());
+    for marker in &report.tamper_markers {
+        println!("  {marker}");
+    }
+
+    Ok(())
+}
+
 fn list_maps(pid: u32) -> Result<(), String> {
     let maps = memory::read_maps(pid).map_err(|e| e.to_string())?;
     let executable: Vec<_> = maps.iter().filter(|m| m.executable).collect();
@@ -188,6 +243,7 @@ fn print_help() {
     println!();
     println!("  --pid <pid>               target a specific process");
     println!("  --maps                    list executable mappings");
+    println!("  --survey                  report what the binary exposes");
     println!("  --find <text>             locate a string (default: {DEFAULT_NEEDLE})");
     println!("  --xref <text>             locate a string and the code referencing it");
     println!("  --patch <hex>             patch the first reference (dry run by default)");
