@@ -1,0 +1,13 @@
+[package]
+name = "larpcord-phoenix"
+description = "Phoenix adapter for Larpcord (injection surface not yet available)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+larpcord-host = { path = "../larpcord-host" }
+larpcord-core = { path = "../larpcord-core" }
+serde = { workspace = true }
+serde_json = { workspace = true }

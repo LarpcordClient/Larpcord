@@ -1,0 +1,12 @@
+[package]
+name = "larpcord-core"
+description = "Host-agnostic Larpcord core: settings, events, capabilities"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+larpcord-host = { path = "../larpcord-host" }
+serde = { workspace = true }
+serde_json = { workspace = true }
