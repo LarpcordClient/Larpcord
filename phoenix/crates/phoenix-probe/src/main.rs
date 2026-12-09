@@ -15,6 +15,7 @@
 //!   phoenix-probe --xref "..." --patch b002c3 --allow-write
 
 mod memory;
+mod resolve;
 mod survey;
 mod xref;
 
@@ -28,6 +29,9 @@ struct Options {
     needle: String,
     show_maps: bool,
     show_survey: bool,
+    show_resolve: bool,
+    unlock: bool,
+    apply: bool,
     show_xrefs: bool,
     patch_hex: Option<Vec<u8>>,
     allow_write: bool,
@@ -60,6 +64,9 @@ fn run() -> Result<(), String> {
             }
             "--maps" => options.show_maps = true,
             "--survey" => options.show_survey = true,
+            "--resolve" => options.show_resolve = true,
+            "--unlock" => options.unlock = true,
+            "--apply" => options.apply = true,
             "--patch" => {
                 let hex = args.next().ok_or("--patch needs a hex string")?;
                 options.patch_hex = Some(parse_hex(&hex)?);
@@ -76,6 +83,14 @@ fn run() -> Result<(), String> {
 
     if options.show_survey {
         return run_survey(options.pid);
+    }
+
+    if options.show_resolve {
+        return run_resolve(options.pid);
+    }
+
+    if options.unlock {
+        return run_unlock(options.pid, options.apply);
     }
 
     let pid = match options.pid {
@@ -207,6 +222,211 @@ fn run_survey(pid: Option<u32>) -> Result<(), String> {
     Ok(())
 }
 
+fn run_resolve(pid: Option<u32>) -> Result<(), String> {
+    let path = resolve_path(pid)?;
+    println!("resolving {}", path.display());
+
+    let data = std::fs::read(&path).map_err(|e| format!("{}: {e}", path.display()))?;
+    let image = resolve::Image::parse(data)?;
+
+    println!("sections: {}", image.sections.len());
+    for name in [".text", ".rodata", ".eh_frame_hdr"] {
+        match image.section(name) {
+            Some(s) => println!("  {name:<14} addr {:#x} size {:#x}", s.addr, s.size),
+            None => println!("  {name:<14} MISSING"),
+        }
+    }
+    println!("functions from .eh_frame_hdr: {}", image.functions.len());
+
+    let hits = image.find_string(b"desktop_access_gate_blocked");
+    println!("string hits in data: {}", hits.len());
+    for vaddr in hits.iter().take(4) {
+        let refs = image.rip_references(*vaddr);
+        println!("  {vaddr:#x}: {} rip reference(s)", refs.len());
+        for r in refs.iter().take(3) {
+            println!("    ref {r:#x} function {:?}", image.function_containing(*r));
+        }
+    }
+
+    let read_vaddr = resolve::resolve_access_read(&image)?;
+    println!("\nclient.access.read at vaddr {read_vaddr:#x}");
+
+    if let Some((start, end)) = image.function_containing(read_vaddr) {
+        println!("  function range {start:#x}..{end:#x} ({} bytes)", end - start);
+    }
+
+    if let Some(bytes) = image.read(read_vaddr, 8) {
+        println!("  bytes at entry: {}", bytes.iter().map(|b| format!("{b:02x}")).collect::<String>());
+        if bytes.starts_with(&[0xb0, 0x02, 0xc3]) {
+            println!("  already patched (mov al, 2; ret)");
+        }
+    }
+
+    if let Some(pid) = pid {
+        let base = load_base(pid).ok_or("cannot read the process load base")?;
+        println!("\npid {pid} load base {base:#x}");
+        println!("  patch address {:#x}", base + read_vaddr);
+    }
+
+    Ok(())
+}
+
+fn resolve_path(pid: Option<u32>) -> Result<std::path::PathBuf, String> {
+    match pid {
+        Some(pid) => std::fs::read_link(format!("/proc/{pid}/exe"))
+            .map_err(|e| format!("cannot read exe of pid {pid}: {e}")),
+        None => find_phoenix_pid()
+            .and_then(|pid| std::fs::read_link(format!("/proc/{pid}/exe")).ok())
+            .or_else(|| {
+                let home = std::env::var("HOME").ok()?;
+                let base = std::path::PathBuf::from(home).join(".config/discordcanary");
+                crate::survey::find_installs(&base).last().cloned()
+            })
+            .ok_or_else(|| "no Phoenix install found; pass --pid or run the client".to_string()),
+    }
+}
+
+/// Resolve and, with `apply`, patch `client.access.read` to report granted.
+fn run_unlock(pid: Option<u32>, apply: bool) -> Result<(), String> {
+    let pid = match pid {
+        Some(pid) => pid,
+        None => find_phoenix_pid().ok_or("Discord Phoenix is not running")?,
+    };
+    let path = std::fs::read_link(format!("/proc/{pid}/exe"))
+        .map_err(|e| format!("cannot read exe of pid {pid}: {e}"))?;
+
+    let (read_vaddr, _image) = resolve::resolve_file(&path)?;
+    let base = load_base(pid).ok_or("cannot read the process load base")?;
+    let address = base + read_vaddr;
+
+    println!("pid {pid}");
+    println!("client.access.read vaddr {read_vaddr:#x}, live address {address:#x}");
+
+    let current = resolve::read_process(pid, address, 3).map_err(|e| format!("cannot read target: {e}"))?;
+    println!("current bytes: {}", hex(&current));
+
+    if current == [0xb0, 0x02, 0xc3] {
+        println!("already unlocked (mov al, 2; ret)");
+        return Ok(());
+    }
+    if &current[..2] != [0x41, 0x57] {
+        return Err(format!(
+            "unexpected bytes {} at the resolved address; refusing to patch a moved build",
+            hex(&current)
+        ));
+    }
+
+    if !apply {
+        println!("\nwould write b0 02 c3 at {address:#x} (mov al, 2; ret).");
+        println!("dry run: pass --apply to patch the running client.");
+        return Ok(());
+    }
+
+    patch_live(pid, address)?;
+
+    let after = resolve::read_process(pid, address, 3).map_err(|e| e.to_string())?;
+    if after == [0xb0, 0x02, 0xc3] {
+        println!("\nunlocked: wrote b0 02 c3 and verified");
+        Ok(())
+    } else {
+        Err(format!("verify failed; bytes now {}", hex(&after)))
+    }
+}
+
+/// Stop every thread, rewrite the first 8-byte word with `mov al, 2; ret` in its
+/// low three bytes, then let them run again.
+///
+/// ptrace is used because `.text` is not writable: `PTRACE_POKEDATA` bypasses the
+/// page protection where `process_vm_writev` cannot. Each thread is attached so
+/// none is executing this code while its first bytes change; the write itself is
+/// one aligned word, preserving the bytes after the patch.
+fn patch_live(pid: u32, address: u64) -> Result<(), String> {
+    let tids = list_threads(pid);
+    if tids.is_empty() {
+        return Err("no threads found to stop".into());
+    }
+
+    let mut attached = Vec::new();
+    for &tid in &tids {
+        let result = unsafe { libc::ptrace(libc::PTRACE_ATTACH, tid, 0, 0) };
+        if result < 0 {
+            // A thread may have exited between listing and attaching; skip it.
+            continue;
+        }
+        let mut status = 0;
+        unsafe { libc::waitpid(tid as libc::pid_t, &mut status, 0) };
+        attached.push(tid);
+    }
+    if attached.is_empty() {
+        return Err("could not attach to any thread".into());
+    }
+
+    let outcome = (|| -> Result<(), String> {
+        unsafe { *libc::__errno_location() = 0 };
+        let word = unsafe { libc::ptrace(libc::PTRACE_PEEKDATA, pid, address as *mut libc::c_void, 0) };
+        let errno = unsafe { *libc::__errno_location() };
+        if word == -1 && errno != 0 {
+            return Err(format!("PTRACE_PEEKDATA: {}", std::io::Error::from_raw_os_error(errno)));
+        }
+        let word = word as u64;
+        // Low three bytes become b0 02 c3; the rest of the word is preserved.
+        let patched = (word & !0x00ff_ffff) | 0x00c3_02b0;
+        let written = unsafe {
+            libc::ptrace(
+                libc::PTRACE_POKEDATA,
+                pid,
+                address as *mut libc::c_void,
+                patched as *mut libc::c_void,
+            )
+        };
+        if written < 0 {
+            return Err(format!(
+                "PTRACE_POKEDATA: {}",
+                std::io::Error::last_os_error()
+            ));
+        }
+        Ok(())
+    })();
+
+    for tid in attached {
+        unsafe { libc::ptrace(libc::PTRACE_DETACH, tid, 0, 0) };
+    }
+
+    outcome
+}
+
+fn list_threads(pid: u32) -> Vec<u32> {
+    std::fs::read_dir(format!("/proc/{pid}/task"))
+        .map(|entries| {
+            entries
+                .flatten()
+                .filter_map(|entry| entry.file_name().to_str().and_then(|s| s.parse::<u32>().ok()))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|b| format!("{b:02x}")).collect::<String>()
+}
+
+
+/// The address the ELF is mapped at, from the first mapping with offset 0.
+fn load_base(pid: u32) -> Option<u64> {
+    let text = std::fs::read_to_string(format!("/proc/{pid}/maps")).ok()?;
+    for line in text.lines() {
+        if !line.contains("discord-phoenix") {
+            continue;
+        }
+        if line.split_whitespace().nth(2)? == "00000000" {
+            let range = line.split_whitespace().next()?;
+            let start = range.split_once('-')?.0;
+            return u64::from_str_radix(start, 16).ok();
+        }
+    }
+    None
+}
+
 fn list_maps(pid: u32) -> Result<(), String> {
     let maps = memory::read_maps(pid).map_err(|e| e.to_string())?;
     let executable: Vec<_> = maps.iter().filter(|m| m.executable).collect();
@@ -244,6 +464,7 @@ fn print_help() {
     println!("  --pid <pid>               target a specific process");
     println!("  --maps                    list executable mappings");
     println!("  --survey                  report what the binary exposes");
+    println!("  --resolve                 find client.access.read (gate patch target)");
     println!("  --find <text>             locate a string (default: {DEFAULT_NEEDLE})");
     println!("  --xref <text>             locate a string and the code referencing it");
     println!("  --patch <hex>             patch the first reference (dry run by default)");
