@@ -1,0 +1,23 @@
+[package]
+name = "larpcord-loader"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "larpcord"
+crate-type = ["cdylib"]
+
+[dependencies]
+log.workspace = true
+notify.workspace = true
+larpcord-backdrop.workspace = true
+larpcord-common.workspace = true
+larpcord-hook.workspace = true
+larpcord-runtime.workspace = true
+larpcord-sigscan.workspace = true
+larpcord-themes.workspace = true
+larpcord-updater.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ureq.workspace = true

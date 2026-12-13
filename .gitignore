@@ -50,5 +50,10 @@ installer/
 # Local AI/tooling state (do not commit)
 .commandcode/
 
+# Rust build output
+target/
+Cargo.lock.bak
+
 # Local installer backup artifacts
 .installer-backup/
+site/mirror/

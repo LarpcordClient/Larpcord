@@ -1,0 +1,16 @@
+[package]
+name = "larpcord-launcher"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "larpcord"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+larpcord-common.workspace = true
+larpcord-sigscan = { workspace = true, features = ["all-targets"] }
+larpcord-updater = { workspace = true, features = ["phoenix-download"] }
+serde_json.workspace = true
