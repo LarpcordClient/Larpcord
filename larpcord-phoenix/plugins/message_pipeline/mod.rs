@@ -19,6 +19,7 @@ mod spam_click_latency;
 mod text_replace;
 mod valid_entities;
 mod who_reacted;
+mod zero_width_sanitizer;
 
 #[cfg(test)]
 mod tests_a;
@@ -62,5 +63,6 @@ pub fn plugins() -> Vec<Box<dyn NativePlugin>> {
         Box::new(valid_entities::ValidReplyPlugin::new()),
         Box::new(valid_entities::ValidUserPlugin::new()),
         Box::new(who_reacted::WhoReactedPlugin::new()),
+        Box::new(zero_width_sanitizer::ZeroWidthSanitizerPlugin),
     ]
 }

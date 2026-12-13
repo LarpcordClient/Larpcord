@@ -1,0 +1,5067 @@
+[
+ {
+  "root": "plugins",
+  "name": "_api",
+  "desc": "Patches Discord's UserSettings to expose their group and name.",
+  "tags": []
+ },
+ {
+  "root": "plugins",
+  "name": "_core",
+  "desc": "Contains patches for Vesktop and Equibop",
+  "tags": []
+ },
+ {
+  "root": "plugins",
+  "name": "accountPanelServerProfile",
+  "desc": "Prioritize Server Profile when left clicking your account panel",
+  "tags": [
+   "Appearance",
+   "Servers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "addAttachments",
+  "desc": "Allows you to add new attachments while editing messages",
+  "tags": []
+ },
+ {
+  "root": "plugins",
+  "name": "alwaysAnimate",
+  "desc": "Always animate server icons, avatars, decor and more",
+  "tags": [
+   "Appearance",
+   "Fun"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "alwaysExpandRoles",
+  "desc": "Hide Arrow",
+  "tags": [
+   "Appearance",
+   "Roles"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "alwaysTrust",
+  "desc": "Remove the untrusted domain popup when opening links",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "anonymiseFileNames",
+  "desc": "Whether to anonymise file names by default",
+  "tags": [
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "arRPC.web",
+  "desc": "Client plugin for arRPC to enable RPC on Discord Web (experimental)",
+  "tags": [
+   "Activity",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "autoDndWhilePlaying.discordDesktop",
+  "desc": "Status to set while playing a game",
+  "tags": [
+   "Activity",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "betterFolders",
+  "desc": "Display servers from folder on dedicated sidebar",
+  "tags": [
+   "Organisation",
+   "Servers",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "betterGifAltText",
+  "desc": "Change GIF alt text from simply being 'GIF' to containing the gif tags / filename",
+  "tags": [
+   "Media",
+   "Accessibility",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "betterGifPicker",
+  "desc": "Makes the gif picker open the favorite category by default",
+  "tags": [
+   "Emotes",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "betterRoleContext",
+  "desc": "File format to use when viewing role icons",
+  "tags": [
+   "Roles",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "betterRoleDot",
+  "desc": "Show both role dot and coloured names",
+  "tags": [
+   "Roles",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "betterSearch",
+  "desc": "Allows you to use channel message search options that aren't normally available",
+  "tags": []
+ },
+ {
+  "root": "plugins",
+  "name": "betterSessions",
+  "desc": "Check for new sessions in the background, and display notifications when they are detected",
+  "tags": [
+   "Notifications",
+   "Customisation",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "betterSettings",
+  "desc": "Disable the crossfade animation",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Organisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "betterUploadButton",
+  "desc": "Upload with a single click, open menu with right click",
+  "tags": [
+   "Utility",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "betterYoutubeEmbeds.desktop",
+  "desc": "Restore videos blocked from displaying in Discord, for example by UMG",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "biggerStreamPreview",
+  "desc": "This plugin allows you to enlarge stream previews",
+  "tags": [
+   "Media",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "blurNsfw",
+  "desc": "Blur Amount (in pixels)",
+  "tags": [
+   "Privacy",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "callTimer",
+  "desc": "Compact or human readable format:",
+  "tags": [
+   "Voice",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "characterCounter",
+  "desc": "Enable yellow/red colouring as you get closer to the character limit",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "clearURLs",
+  "desc": "Automatically removes tracking elements from URLs you send",
+  "tags": [
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "clientTheme",
+  "desc": "Recreation of the old client theme experiment. Add a color to your Discord client theme",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "colorSighted",
+  "desc": "Removes the colorblind-friendly icons from statuses, just like 2015-2017 Discord",
+  "tags": [
+   "Appearance",
+   "Accessibility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "consoleJanitor",
+  "desc": "Disables Discords loggers",
+  "tags": [
+   "Developers",
+   "Console",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "consoleShortcuts",
+  "desc": "Adds shorter Aliases for many things on the window. Run `shortcutList` for a list.",
+  "tags": [
+   "Developers",
+   "Console",
+   "Shortcuts",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "copyEmojiMarkdown",
+  "desc": "Copy the raw unicode character instead of :name: for default emojis (\ud83d\udc7d)",
+  "tags": [
+   "Emotes",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "copyFileContents",
+  "desc": "Adds a button to text file attachments to copy their contents",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "copyUserURLs",
+  "desc": "Adds a 'Copy User URL' option to the user context menu.",
+  "tags": [
+   "Utility",
+   "Friends"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "crashHandler",
+  "desc": "Whether to attempt to prevent Discord crashes.",
+  "tags": [
+   "Utility",
+   "Developers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "customCommands",
+  "desc": "Whether the response should only be visible to you",
+  "tags": [
+   "Commands",
+   "Customisation",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "customIdle",
+  "desc": "Minutes before Discord goes idle (0 to disable auto-idle)",
+  "tags": [
+   "Activity",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "customRPC",
+  "desc": "Whether to show the presence",
+  "tags": [
+   "Activity",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "dearrow",
+  "desc": "Hides the Dearrow button from YouTube embeds",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "decor",
+  "desc": "Create and use your own custom avatar decorations, or pick your favorite from the presets.",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "devCompanion.dev",
+  "desc": "Whether to notify when Dev Companion has automatically connected.",
+  "tags": [
+   "Developers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "directFileDownload.desktop",
+  "desc": "Directly download files from Discord instead of opening them in the browser",
+  "tags": []
+ },
+ {
+  "root": "plugins",
+  "name": "disableCallIdle",
+  "desc": "Disables automatically getting kicked from a DM voice call after 3 minutes and being moved to an AFK voice channel.",
+  "tags": [
+   "Voice",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "dontRoundMyTimestamps",
+  "desc": "Always rounds relative timestamps down, so 7.6y becomes 7y instead of 8y",
+  "tags": [
+   "Appearance",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "editUsers",
+  "desc": "Customize how users appear in your Discord client.",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "experiments",
+  "desc": "Change the Help (?) toolbar button (top right in chat) to Discord's developer menu",
+  "tags": [
+   "Developers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "expressionManager",
+  "desc": "Clone Emotes & Stickers. Adds context menu options to quickly clone, edit, or delete them. Also adds Copy & Save options",
+  "tags": [
+   "Emotes",
+   "Servers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "f8break",
+  "desc": "Pause the client when you press F8 with DevTools (+ breakpoints) open.",
+  "tags": [
+   "Developers",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "fakeNitro",
+  "desc": "Allows sending fake emojis (also bypasses missing permission to use custom emojis)",
+  "tags": [
+   "Emotes",
+   "Appearance",
+   "Customisation",
+   "Chat"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "fakeProfileThemes",
+  "desc": "Default color source if both are present",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "favEmojiFirst",
+  "desc": "Manage your emoji aliases.",
+  "tags": [
+   "Emotes",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "fixCodeblockGap",
+  "desc": "Removes the gap between codeblocks and text below it",
+  "tags": [
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "fixImagesQuality",
+  "desc": "Also load the original image in Chat. WARNING: Read the caveats above",
+  "tags": [
+   "Media",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "fixSpotifyEmbeds.desktop",
+  "desc": "The volume % to set for spotify embeds. Anything above 10% is veeeery loud",
+  "tags": [
+   "Media",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "forceOwnerCrown",
+  "desc": "Force the owner crown next to usernames even if the server is large.",
+  "tags": [
+   "Roles",
+   "Appearance",
+   "Servers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "friendInvites",
+  "desc": "Create and manage friend invite links via slash commands (/create friend invite, /view friend invites, /revoke friend in",
+  "tags": [
+   "Friends",
+   "Commands"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "fullSearchContext",
+  "desc": "Makes the message context menu in message search results have all options you'd expect",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "gameActivityToggle",
+  "desc": "Use the old icon style before Discord icon redesign",
+  "tags": [
+   "Activity",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "gifPaste",
+  "desc": "Makes picking a gif in the gif picker insert a link into the chatbox instead of instantly sending it",
+  "tags": [
+   "Media",
+   "Chat"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "gifProviderSwitcher",
+  "desc": "Allows you to use Tenor or Giphy GIF search instead of Klipy",
+  "tags": [
+   "Media",
+   "Chat",
+   "Emotes"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "greetStickerPicker",
+  "desc": "Choose the greet mode",
+  "tags": [
+   "Emotes",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "hideAttachments",
+  "desc": "Hide attachments and embeds for individual messages via hover button",
+  "tags": [
+   "Chat",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "iLoveSpam",
+  "desc": "Do not hide messages from 'likely spammers'",
+  "tags": [
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "ignoreActivities",
+  "desc": "Change the mode of the filter list",
+  "tags": [
+   "Activity",
+   "Privacy",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "imageFilename",
+  "desc": "Show the full URL of the image instead of just the file name. Always enabled for GIFs because they usually have no meani",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "imageLink",
+  "desc": "Never hide image links in messages, even if it's the only content",
+  "tags": [
+   "Media",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "imageZoom",
+  "desc": "Whether to save zoom and lens size values",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "implicitRelationships",
+  "desc": "Whether to sort implicit relationships by their affinity to you.",
+  "tags": [
+   "Friends",
+   "Servers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "ircColors",
+  "desc": "Lightness, in %. Change if the colors are too light or too dark",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "jumpToTop",
+  "desc": "Adds a button to jump to the first message in a channel",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "keepCurrentChannel",
+  "desc": "Attempt to navigate to the channel you were in before switching accounts or loading Discord.",
+  "tags": [
+   "Utility",
+   "Organisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "loadingQuotes",
+  "desc": "Should this plugin also apply during events with special event themed quotes? (e.g. Halloween)",
+  "tags": [
+   "Appearance",
+   "Fun",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "memberCount",
+  "desc": "Show member count on the server tooltip",
+  "tags": [
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "mentionAvatars",
+  "desc": "Whether the the @ symbol should be displayed on user mentions",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "messageClickActions",
+  "desc": "Action on single click (your messages)",
+  "tags": [
+   "Chat",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "messageLatency",
+  "desc": "Displays an indicator for messages that took \u2265n seconds to send",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "messageLinkEmbeds",
+  "desc": "Background color for messages in rich embeds",
+  "tags": [
+   "Chat",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "messageLogger",
+  "desc": "The style of deleted messages",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "moreQuickReactions",
+  "desc": "Number of reactions (0-42)",
+  "tags": [
+   "Emotes",
+   "Reactions",
+   "Customisation",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "musicRichPresence",
+  "desc": "The scrobbler backend to use.",
+  "tags": [
+   "Activity",
+   "Media"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "mutedServersActivityBadge",
+  "desc": "Keeps the servers activity badge visible even when server is muted.",
+  "tags": [
+   "Servers",
+   "Appearance",
+   "Activity",
+   "Voice"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "mutualGroupDMs",
+  "desc": "Shows mutual group dms in profiles",
+  "tags": [
+   "Friends",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "newGuildSettings",
+  "desc": "Mute Guild automatically",
+  "tags": [
+   "Servers",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noBlockedMessages",
+  "desc": "Also hide messages from ignored users.",
+  "tags": [
+   "Accessibility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noDeepLinks.web",
+  "desc": "Disables Discord's stupid deep linking feature which tries to force you to use their Desktop App",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noDevtoolsWarning",
+  "desc": "Disables the 'HOLD UP' banner in the console. As a side effect, also prevents Discord from hiding your token, which prev",
+  "tags": [
+   "Developers",
+   "Console"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noF1",
+  "desc": "Disables F1 help bind.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noMaskedUrlPaste",
+  "desc": "Pasting a link while having text selected will not paste as masked URL",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noMiddleClickPaste",
+  "desc": "Disable Linux middle-click paste - Linux only",
+  "tags": [
+   "Accessibility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noMosaic",
+  "desc": "Play videos without carousel modal",
+  "tags": [
+   "Media",
+   "Appearance",
+   "Chat"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noOnboardingDelay",
+  "desc": "Skips the slow and annoying onboarding delay",
+  "tags": [
+   "Utility",
+   "Servers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noPendingCount",
+  "desc": "Hide incoming friend requests count",
+  "tags": [
+   "Notifications",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noProfileThemes",
+  "desc": "Completely removes Nitro profile themes from everyone but yourself",
+  "tags": [
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noReplyMention",
+  "desc": "List of user ids to allow or exempt pings for (separated by commas or spaces)",
+  "tags": [
+   "Chat",
+   "Notifications"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noServerEmojis",
+  "desc": "The types of emojis to show in the autocomplete menu.",
+  "tags": [
+   "Emotes",
+   "Servers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noSystemBadge.discordDesktop",
+  "desc": "Disables the taskbar and system tray unread count badge.",
+  "tags": [
+   "Notifications",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noTypingAnimation",
+  "desc": "Disables the CPU-intensive typing dots animation",
+  "tags": [
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "noUnblockToJump",
+  "desc": "Allows you to jump to messages of blocked or ignored users and likely spammers without unblocking them",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "notificationVolume",
+  "desc": "Notification volume",
+  "tags": [
+   "Notifications",
+   "Voice"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "onePingPerDM",
+  "desc": "Select the type of DM for the plugin to affect",
+  "tags": [
+   "Notifications",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "openInApp",
+  "desc": "Open Spotify links in the Spotify app",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "overrideForumDefaults",
+  "desc": "Which layout to use as default",
+  "tags": [
+   "Servers",
+   "Organisation",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "pauseInvitesForever",
+  "desc": "Brings back the option to pause invites indefinitely that stupit Discord removed.",
+  "tags": [
+   "Servers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "permissionFreeWill",
+  "desc": "Disables the client-side restrictions for channel permission management.",
+  "tags": [
+   "Servers",
+   "Roles"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "permissionsViewer",
+  "desc": "The sort method used for defining which role grants an user a certain permission",
+  "tags": [
+   "Servers",
+   "Roles",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "petpet",
+  "desc": "Adds a /petpet slash command to create headpet gifs from any image",
+  "tags": [
+   "Fun",
+   "Commands"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "pictureInPicture",
+  "desc": "Whether to make the PiP video loop or not",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "pinDms",
+  "desc": "Which order should pinned DMs be displayed in?",
+  "tags": [
+   "Friends",
+   "Organisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "plainFolderIcon",
+  "desc": "Dont show the small guild icons in folders",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "platformIndicators",
+  "desc": "Show indicators in the member list",
+  "tags": [
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "previewMessage",
+  "desc": "Lets you preview your message before sending it.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "quickMention",
+  "desc": "Adds a quick mention button to the message actions bar",
+  "tags": [
+   "Chat",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "quickReply",
+  "desc": "Ping reply by default",
+  "tags": [
+   "Chat",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "reactErrorDecoder",
+  "desc": "",
+  "tags": [
+   "Developers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "readAllNotificationsButton",
+  "desc": "Show a small text button instead of a server list icon",
+  "tags": [
+   "Notifications",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "relationshipNotifier",
+  "desc": "Notifies you when a friend, group chat, or server removes you.",
+  "tags": [
+   "Friends",
+   "Notifications"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "replaceGoogleSearch",
+  "desc": "Name of the custom search engine",
+  "tags": [
+   "Utility",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "replyTimestamp",
+  "desc": "Shows a timestamp on replied-message previews",
+  "tags": [
+   "Chat",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "revealAllSpoilers",
+  "desc": "Reveal all spoilers in a message by Ctrl-clicking a spoiler, or in the chat with Ctrl+Shift-click",
+  "tags": [
+   "Accessibility",
+   "Chat",
+   "Shortcuts",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "reverseImageSearch",
+  "desc": "Adds ImageSearch to image context menus",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "reviewDB",
+  "desc": "Review other users (Adds a new settings to profiles)",
+  "tags": [
+   "Friends",
+   "Servers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "roleColorEverywhere",
+  "desc": "Show role colors in chat mentions (including in the message box)",
+  "tags": [
+   "Roles",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "secretRingTone",
+  "desc": "Only play the Snow Halation Theme",
+  "tags": [
+   "Notifications",
+   "Fun"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "sendTimestamps",
+  "desc": "Replace timestamps in message contents",
+  "tags": [
+   "Chat",
+   "Commands"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "serverInfo",
+  "desc": "Username or if applicable Display Name",
+  "tags": [
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "serverListIndicators",
+  "desc": "Mode",
+  "tags": [
+   "Servers",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "shikiCodeblocks.desktop",
+  "desc": "Brings vscode-style codeblocks into Discord, powered by Shiki",
+  "tags": [
+   "Appearance",
+   "Chat",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "showAllMessageButtons",
+  "desc": "Remove requirement to hold shift for deleting a message.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "showConnections",
+  "desc": "Icon size (px)",
+  "tags": [
+   "Friends",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "showHiddenChannels",
+  "desc": "Which hidden channels to show. Other hidden channels only show their name and topic if Discord didn't hide them, but in ",
+  "tags": [
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "showHiddenThings",
+  "desc": "Displays various hidden & moderator-only things regardless of permissions.",
+  "tags": [
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "showMeYourName",
+  "desc": "Display custom name format in messages.",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "showTimeoutDuration",
+  "desc": "How to display the timeout duration",
+  "tags": [
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "silentMessageToggle",
+  "desc": "How to persist the silent message toggle state",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "silentTyping",
+  "desc": "Toggle functionality of your own typing indicator globally.",
+  "tags": [
+   "Chat",
+   "Privacy"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "sortFriendRequests",
+  "desc": "Show dates on friend requests",
+  "tags": [
+   "Friends",
+   "Organisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "spotifyCrack",
+  "desc": "Disable Spotify auto-pause",
+  "tags": [
+   "Media",
+   "Utility",
+   "Activity"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "spotifyShareCommands",
+  "desc": "Share your current Spotify track, album or artist via slash command (/track, /album, /artist)",
+  "tags": [
+   "Media",
+   "Commands"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "startupTimings",
+  "desc": "Adds Startup Timings to the Settings menu",
+  "tags": [
+   "Developers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "stickerPaste",
+  "desc": "Makes picking a sticker in the sticker picker insert it into the chatbox instead of instantly sending",
+  "tags": [
+   "Emotes",
+   "Chat"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "streamerModeOnStream",
+  "desc": "Automatically enables streamer mode when you start streaming in Discord",
+  "tags": [
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "superReactionTweaks",
+  "desc": "Reaction picker will default to Super Reactions",
+  "tags": [
+   "Reactions",
+   "Emotes"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "textReplace",
+  "desc": "Rules for replacing text using string matching.",
+  "tags": [
+   "Chat",
+   "Customisation",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "themeAttributes",
+  "desc": "Adds data attributes to various elements for theming purposes",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "translate",
+  "desc": "Translate messages with Google Translate, DeepL or Kagi.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "typingIndicator",
+  "desc": "Whether to show the typing indicator for the currently selected channel",
+  "tags": [
+   "Notifications",
+   "Appearance",
+   "Servers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "typingTweaks",
+  "desc": "Show avatars in the typing indicator",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "unindent",
+  "desc": "Trims leading indentation from codeblocks",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "unlockedAvatarZoom",
+  "desc": "Zoom multiplier",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "unsuppressEmbeds",
+  "desc": "Allows you to unsuppress embeds in messages",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "userMessagesPronouns",
+  "desc": "Adds pronouns to chat user messages",
+  "tags": [
+   "Chat",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "userVoiceShow",
+  "desc": "Show a user's Voice Channel indicator in their profile next to the name",
+  "tags": [
+   "Voice",
+   "Appearance",
+   "Friends"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "usrbg",
+  "desc": "Banner to use if both Nitro and USRBG banners are present",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "validReply",
+  "desc": "",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "validUser",
+  "desc": "Active Developer",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "vcDoubleClick",
+  "desc": "Join voice chats via double click instead of single click",
+  "tags": [
+   "Voice"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "vcNarrator",
+  "desc": "Announces when users join, leave, or move voice channels via narrator",
+  "tags": [
+   "Voice",
+   "Accessibility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "viewIcons",
+  "desc": "Choose the image format to use for non-animated images. Animated images will always use .webp",
+  "tags": [
+   "Media",
+   "Servers",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "viewRaw",
+  "desc": "Change the button to view the raw content/data of any message.",
+  "tags": [
+   "Chat",
+   "Developers"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "voiceDownload",
+  "desc": "Adds a download to voice messages. (Opens a new browser tab)",
+  "tags": [
+   "Voice",
+   "Media"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "voiceMessages",
+  "desc": "Noise Suppression",
+  "tags": [
+   "Voice"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "volumeBooster",
+  "desc": "Volume Multiplier",
+  "tags": [
+   "Voice",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "webContextMenus.web",
+  "desc": "Add back the Discord context menus for images, links and the chat input bar",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "webKeybinds.web",
+  "desc": "Show the back/forward navigation buttons in the title bar.",
+  "tags": [
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "webPWA.browser",
+  "desc": "Imagine a place...",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "webScreenShare.browser",
+  "desc": "Content Hint",
+  "tags": [
+   "Voice",
+   "Utility"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "webScreenShareFixes.web",
+  "desc": "MAY CAUSE ISSUES! Enable the AV1 codec, preferred over H264 when your device can encode it in hardware. Should improve q",
+  "tags": [
+   "Voice"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "whoReacted",
+  "desc": "While this is enabled, clicking a reacting user's avatar will open their profile instead of adding the reaction",
+  "tags": [
+   "Reactions",
+   "Chat",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "plugins",
+  "name": "xsOverlay",
+  "desc": "Websocket port",
+  "tags": [
+   "Notifications"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "_api",
+  "desc": "API to add buttons to the header bar and channel toolbar.",
+  "tags": []
+ },
+ {
+  "root": "equicordplugins",
+  "name": "_core",
+  "desc": "Extract modules that have been concatenated by the bundler",
+  "tags": []
+ },
+ {
+  "root": "equicordplugins",
+  "name": "advancedPermissions",
+  "desc": "What to do with Discord's simplified permissions card",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "altKrispSwitch",
+  "desc": "Makes the Noise Suppression Popout switch between None and Krisp instead of Krisp and Standard",
+  "tags": [
+   "Customisation",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "alwaysExpandProfiles",
+  "desc": "Always expands profile popouts to the full modal",
+  "tags": [
+   "Appearance",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "animalese",
+  "desc": "Volume of the animalese sound",
+  "tags": [
+   "Customisation",
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "atSomeone",
+  "desc": "Mention someone randomly",
+  "tags": [
+   "Chat",
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "autoJumpToMessage",
+  "desc": "Only automatically jump to messages when Discord's window is unfocused.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "autoZipper",
+  "desc": "Comma-separated list of file extensions to auto-zip (e.g., .psd,.blend,.exe,.dmg)",
+  "tags": [
+   "Chat",
+   "Organisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "bannersEverywhere",
+  "desc": "Animate banners",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "baseDecoder",
+  "desc": "Change the button to decode base64 content of any message.",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterActivities",
+  "desc": "Shows activity icons in the member list and allows showing all activities",
+  "tags": [
+   "Activity"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterAudioPlayer.desktop",
+  "desc": "Enable oscilloscope visualizer.",
+  "tags": [
+   "Appearance",
+   "Media",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterBackreading",
+  "desc": "How far ahead to load images, in pixels (300-3000).",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterBanReasons",
+  "desc": "Your custom reasons",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterBlockedUsers",
+  "desc": "Allows you to search in blocked users list, make names selectable in settings, skips blocked profile prompt, and groups ",
+  "tags": [
+   "Appearance",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterCommands",
+  "desc": "Automatically fill command with all arguments instead of just required ones.",
+  "tags": [
+   "Appearance",
+   "Commands",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterForwards",
+  "desc": "This will attempt to resend a forwarded message if the forward fails. Could cause unintentional pings or text spam. Bypa",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterImageEditor",
+  "desc": "How many pictures to keep on each shelf.",
+  "tags": []
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterInvites",
+  "desc": "See invites expiration date, view inviter profile and preview servers before joining by clicking the name",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Chat",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterMutualServers",
+  "desc": "Shows roles and join dates in the Mutual Servers list.",
+  "tags": [
+   "Roles",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterPlusReacts",
+  "desc": "The amount of plus before :emoji: is the message to add it to",
+  "tags": [
+   "Chat",
+   "Emotes"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterPollDetails",
+  "desc": "Shows poll percentages and vote counts before voting or expiration without disabling the ability to vote",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "betterTimeMention",
+  "desc": "Lets @time take durations like 24m or 2 hours and zoned times like UTC 02:45, 0300 GMT+2 or Europe/Berlin 15:00.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "blockKeywords",
+  "desc": "Comma-separated list of words to block",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Privacy"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "blockKrisp",
+  "desc": "Prevent Krisp from loading",
+  "tags": [
+   "Privacy",
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "bypassPinPrompt",
+  "desc": "Bypass the pin prompt when using the pin functions",
+  "tags": [
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "bypassStatus",
+  "desc": "Guilds to let bypass (notified when pinged anywhere in guild)",
+  "tags": [
+   "Activity",
+   "Customisation",
+   "Notifications",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "channelBadges",
+  "desc": "Adds badges to channels based on their type",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "channelTabs",
+  "desc": "Group your commonly visited channels in tabs, like a browser",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Organisation",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "cleanChannelName",
+  "desc": "Comma separated list of channel IDs to leave untouched.",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Chat",
+   "Emotes",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "cleanerChannelGroups",
+  "desc": "Hides all channels in collapsed categories, even if they have unread messages.",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Chat",
+   "Organisation",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "clickableRoles",
+  "desc": "Click on roles in user profiles and the member list to see which members have them.",
+  "tags": [
+   "Appearance",
+   "Roles"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "clientSideBlock",
+  "desc": "Hide voice channels containing blocked users.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "clipUpload.desktop",
+  "desc": "Adds a button to upload a local video file as a Discord clip.",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "clipsEnhancements.discordDesktop",
+  "desc": "When should clips be tagged with the current Rich Presence?",
+  "tags": [
+   "Activity",
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "collapsibleUi",
+  "desc": "Native collapsible channel, member, chat button, and user area surfaces.",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Chat",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "commandPalette",
+  "desc": "Raycast style command palette for running actions anywhere in Discord",
+  "tags": [
+   "Customisation",
+   "Commands",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "contentWarning",
+  "desc": "Only show trigger content on click instead of hover",
+  "tags": [
+   "Appearance",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "copyProfileColors",
+  "desc": "A plugin to copy people's profile gradient colors to clipboard.",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "copyStatusUrls",
+  "desc": "Copy the users status url when you right-click it",
+  "tags": [
+   "Activity",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "copyUserMention",
+  "desc": "Adds a button to copy user's mention on the user context menu, works best with ValidUser.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "cursorBuddy",
+  "desc": "Pick a cursor buddy",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "customFolderIcons",
+  "desc": "Customize folder icons with any png",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Organisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "customSounds",
+  "desc": "Soundpack to use instead of the one set in Discord.",
+  "tags": [
+   "Customisation",
+   "Notifications",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "customStatusTimeouts",
+  "desc": "Show the Forever option at the top of the list instead of the bottom.",
+  "tags": [
+   "Activity",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "customTimestamps",
+  "desc": "Customize the timestamp formats",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "customUserColors",
+  "desc": "Users with custom colors defined will have their name in the dm list colored",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "declutter",
+  "desc": "Remove avatar decorations. This is/will be disabled if Decor is enabled.",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "disableCameras",
+  "desc": "Disables cameras in a call by default",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Media",
+   "Privacy"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "discordDevBanner",
+  "desc": "Enables the Discord developer banner, in which displays the build-ID",
+  "tags": [
+   "Appearance",
+   "Console",
+   "Developers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "downloadAllAttachments",
+  "desc": "Also download non-media attachments. Only enable this if you trust what people send you.",
+  "tags": [
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "draftNavigator",
+  "desc": "Search unsent drafts, preview their text, and jump to the channel.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "dragFavoriteEmotes",
+  "desc": "Adds the ability to change the order of your favorite emotes",
+  "tags": [
+   "Customisation",
+   "Chat",
+   "Emotes"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "dragify",
+  "desc": "User drop output.",
+  "tags": [
+   "Chat",
+   "Servers",
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "duplicateCategory",
+  "desc": "Adds an option to duplicate a category with the same permissions.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "elementHighlighter.dev",
+  "desc": "Toggle Highlighter",
+  "tags": [
+   "Developers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "equiTweaks",
+  "desc": "Prevents the camera from being mirrored on your screen",
+  "tags": [
+   "Appearance",
+   "Commands",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "equibopStreamFixes.equibop",
+  "desc": "Unlock stream quality options regardless of Nitro status",
+  "tags": [
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "equicordHelper",
+  "desc": "Used to provide support and fix discord caused crashes.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "equicordToolbox",
+  "desc": "Show the plugins menu in the toolbox",
+  "tags": [
+   "Voice",
+   "Accessibility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "equissant",
+  "desc": "amount of clicks to trigger crossant",
+  "tags": [
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "exitSounds",
+  "desc": "Select the server containing the sound.",
+  "tags": [
+   "Fun",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "exportMessages",
+  "desc": "Open the exported file in the default file handler after export",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "fastDeleteChannels",
+  "desc": "The key to toggle trash when pressed.",
+  "tags": [
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "favoriteAnything",
+  "desc": "Generate file thumbnails locally instead of using an external service (placeholder.nin0.dev). Not compatible with mobile",
+  "tags": [
+   "Chat",
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "fileUpload",
+  "desc": "Upload files to hosting services like Zipline, Nest, S3, and WebDAV",
+  "tags": [
+   "Media"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "findReply",
+  "desc": "Will also search for messages that @ the author directly",
+  "tags": [
+   "Chat",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "fixFileExtensions",
+  "desc": "Fixes file extensions by renaming them to a compatible supported format if possible",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "followVoiceUser",
+  "desc": "Only follow the user when you are in a voice channel",
+  "tags": [
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "fontLoader",
+  "desc": "Currently selected font",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "frequentQuickSwitcher",
+  "desc": "Rewrites and filters the quick switcher results to be your most frequent channels",
+  "tags": [
+   "Shortcuts",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "friendCodes",
+  "desc": "Generate FriendCodes to easily add friends",
+  "tags": [
+   "Friends",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "friendTags",
+  "desc": "The tag configuration component",
+  "tags": [
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "friendshipRanks",
+  "desc": "Show a friend icon on messages from friends.",
+  "tags": [
+   "Friends"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "fullVcPfp",
+  "desc": "Makes avatars take up the entire vc tile",
+  "tags": [
+   "Appearance",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "ghosted",
+  "desc": "Show the ghost counter at the top of the server list",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "gifCollections",
+  "desc": "Allows you to create collections of gifs.",
+  "tags": [
+   "Chat",
+   "Emotes"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "gifMaker",
+  "desc": "",
+  "tags": [
+   "Emotes",
+   "Media"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "githubRepos",
+  "desc": "Show repository stars",
+  "tags": [
+   "Appearance"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "globalBadges",
+  "desc": "Adds global badges from other client mods",
+  "tags": [
+   "Appearance"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "googleThat",
+  "desc": "If the sent link should hyperlink with the query as the label",
+  "tags": [
+   "Commands",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "guildPickerDumper",
+  "desc": "Context menu to dump and download a server's emojis and stickers.",
+  "tags": [
+   "Emotes",
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "hideChatButtons",
+  "desc": "Color it red on open",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "hideMessages",
+  "desc": "Hide the hide button in the message popover.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "hideServers",
+  "desc": "Allows you to hide servers from the guild list and quick switcher by right clicking them",
+  "tags": [
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "homeTyping",
+  "desc": "Changes the home button to a typing indicator if someone in your dms is typing",
+  "tags": [
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "hopOn",
+  "desc": "Regex to trigger on",
+  "tags": [
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "husk",
+  "desc": "Attempt to find emoji of same name in server before using ID in settings (useful if no nitro)",
+  "tags": [
+   "Emotes",
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "iRememberYou",
+  "desc": "Locally saves everyone you've been communicating with (including servers), in case of lose",
+  "tags": [
+   "Chat",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "iconViewer",
+  "desc": "Adds a new tab to settings to preview all icons.",
+  "tags": [
+   "Developers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "idleAutoRestart",
+  "desc": "Enable automatic restart after idle",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "ignoreCalls",
+  "desc": "User IDs (comma + space) who should be permanetly ignored",
+  "tags": [
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "inRole",
+  "desc": "Know who is in a role with the role context menu or /inrole command (read plugin info!)",
+  "tags": [
+   "Commands",
+   "Roles"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "ingtoninator",
+  "desc": "Show a button to toggle the Ingtoninator plugin",
+  "tags": [
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "instantScreenshare",
+  "desc": "Instantly screenshare when joining a voice channel with support for desktop sources, windows, and video input devices (c",
+  "tags": [
+   "Media",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "invisibleChat.desktop",
+  "desc": "Saved Passwords (Seperated with a , )",
+  "tags": [
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "inviteDefaults",
+  "desc": "Invite Duration",
+  "tags": [
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "jumpTo",
+  "desc": "Adds context menu options to jump to the start or bottom of a channel/DM.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "keyboardNavigation",
+  "desc": "The hotkey to open the command palette.",
+  "tags": [
+   "Accessibility",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "keyboardSounds",
+  "desc": "Volume of the keyboard sounds.",
+  "tags": [
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "keywordNotify",
+  "desc": "Ignore messages from bots",
+  "tags": []
+ },
+ {
+  "root": "equicordplugins",
+  "name": "lastActive",
+  "desc": "A plugin to jump to last active message from yourself or another user in a channel/server.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "limitlessScreenshare",
+  "desc": "Adds a slider for screenshare resolution and fps.",
+  "tags": [
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "loginWithQR",
+  "desc": "Scan a QR code",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "markdownTables",
+  "desc": "Hide the Table/Raw toggle and always show rendered tables.",
+  "tags": [
+   "Chat",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "mediaPlaybackSpeed",
+  "desc": "Voice messages",
+  "tags": [
+   "Chat",
+   "Media"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "messageBurst",
+  "desc": "The duration of bursts (in seconds).",
+  "tags": [
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "messageColors",
+  "desc": "Displays color codes like #FF0042 inside of messages",
+  "tags": [
+   "Appearance",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "messageFetchTimer",
+  "desc": "Show fetch time icon in message bar",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "messageLinkTooltip",
+  "desc": "Show tooltip when hovering over message links",
+  "tags": [
+   "Appearance",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "messageLoggerEnhanced",
+  "desc": "Improves MessageLogger with edited message history, ghost ping detection and more",
+  "tags": [
+   "Chat",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "messageNotifier",
+  "desc": "Comma separated list of user ids to get message toasts for",
+  "tags": [
+   "Chat",
+   "Notifications"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "messagePeek",
+  "desc": "Hide message previews and timestamps for muted DMs and group chats.",
+  "tags": [
+   "Appearance",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "messageTranslate",
+  "desc": "Auto translate messages to your language with caching, per-channel toggles, and more options.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "micLoopbackTester",
+  "desc": "Adds mic loopback test icon to the user panel",
+  "tags": [
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "middleClickTweaks",
+  "desc": "Prevent middle clicking on these content types from opening them.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "moreCommands",
+  "desc": "Adds various fun and useful commands",
+  "tags": [
+   "Commands",
+   "Fun",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "moreStickers.desktop",
+  "desc": "Inserts the sticker into your chatbar instead of sending immediately",
+  "tags": [
+   "Chat",
+   "Emotes",
+   "Media"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "moreUserTags",
+  "desc": "Adds tags for webhooks and moderative roles (owner, admin, etc.)",
+  "tags": [
+   "Appearance",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "moyai",
+  "desc": "Volume of the \ud83d\uddff\ud83d\uddff\ud83d\uddff",
+  "tags": [
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "musicControls",
+  "desc": "Music Controls and Lyrics for multiple services ",
+  "tags": [
+   "Media",
+   "Activity"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "neverPausePreviews",
+  "desc": "Prevents in-call/PiP previews (screenshare, streams, etc) from pausing even if the client loses focus",
+  "tags": [
+   "Media"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "newPluginsManager",
+  "desc": "Utility that notifies you when new plugins are added to Equicord",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "noNitroUpsell",
+  "desc": "Removes all of Discord's nitro upsells by tricking the client into thinking you have nitro.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "noPushToTalk",
+  "desc": "Bypasses the push-to-talk requirement for voice activity in channels that enforce it.",
+  "tags": [
+   "Servers",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "noRPC.discordDesktop",
+  "desc": "Disables Discord's RPC server.",
+  "tags": [
+   "Privacy",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "noRoleHeaders",
+  "desc": "We are all equal!! Removes the role headers in the member list.",
+  "tags": [
+   "Appearance",
+   "Fun",
+   "Roles"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "normalizeMessageLinks",
+  "desc": "Strip canary/ptb from message links",
+  "tags": [
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "notificationTitle.discordDesktop",
+  "desc": "Makes desktop notifications more informative",
+  "tags": [
+   "Appearance",
+   "Notifications"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "openInMpv",
+  "desc": "Open videos in mpv when clicked. Hold Alt, Shift, Ctrl or Meta to play them inline.",
+  "tags": [
+   "Media"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "orbolayBridge",
+  "desc": "Port to connect to",
+  "tags": [
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "partyMode",
+  "desc": "Party intensity",
+  "tags": [
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "pendingFriendRequest",
+  "desc": "Adds a way to cancel outgoing friend requests from profiles.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "pinIcon",
+  "desc": "Adds a pin icon to pinned messages",
+  "tags": [
+   "Appearance",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "pingNotifications",
+  "desc": "Notify when friends send messages in servers",
+  "tags": [
+   "Chat",
+   "Friends",
+   "Notifications",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "polishWording",
+  "desc": "Quick disable. Turns off message modifying without requiring a client reload.",
+  "tags": [
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "profileSets",
+  "desc": "Avatar size in preset list.",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "questify",
+  "desc": "Enhance specific Quest features, disable annoyances, or completely remove Quests.",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "quickThemeSwitcher.discordDesktop",
+  "desc": "Include local themes",
+  "tags": [
+   "Appearance",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "quoter",
+  "desc": "Font for quote text (author/username always use M PLUS Rounded 1c)",
+  "tags": [
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "randomVoice",
+  "desc": "Show the random voice keybind controls",
+  "tags": [
+   "Fun",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "reactionTimestamps",
+  "desc": "Shows each reaction time in the reaction popout.",
+  "tags": [
+   "Reactions",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "recentDMSwitcher",
+  "desc": "Visual indicator style while cycling",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "remix",
+  "desc": "Revives Remix and brings it to Desktop",
+  "tags": [
+   "Customisation",
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "repeatMessages",
+  "desc": "Allows you to repeat messages quickly. If you hold shift while clicking the Repeat option, it will reply to the message.",
+  "tags": [
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "replyPingControl",
+  "desc": "Always get pinged when someone replies to your messages",
+  "tags": [
+   "Chat",
+   "Notifications"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "richMagnetLinks",
+  "desc": "Renders magnet links like message links",
+  "tags": [
+   "Appearance",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "richPresence",
+  "desc": "Unified rich presence hub for AudioBookShelf, osu!, stats.fm, Jellyfin, Plex, Navidrome, and Gensokyo Radio.",
+  "tags": [
+   "Activity"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "rpcEditor",
+  "desc": "",
+  "tags": [
+   "Customisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "saveFavoriteGIFs",
+  "desc": "Show 'Save Favorite GIFs' button in Equicord Toolbox (Requires Reload)",
+  "tags": [
+   "Emotes",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "scheduledMessages",
+  "desc": "Max scheduled messages per channel that can fire in the same minute.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "screenRecorder.equibop",
+  "desc": "Adds an option to record your screen and upload the recording to the channel",
+  "tags": [
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "searchFix",
+  "desc": "",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "sedEnhanced",
+  "desc": "Inverts the `r` flag, so using the `r` flag enables non-regex mode, and omitting it uses regex mode.",
+  "tags": [
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "sekaiStickers",
+  "desc": "Auto close modal when done",
+  "tags": [
+   "Chat",
+   "Emotes"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "serverSearch",
+  "desc": "Navigate your servers better with a quick search button",
+  "tags": [
+   "Shortcuts",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "showBadgesInChat",
+  "desc": "Shows the message author's badges beside their name in chat.",
+  "tags": [
+   "Appearance",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "showMessageEmbeds",
+  "desc": "Adds a context menu option to show embeds for links that don't have one",
+  "tags": [
+   "Appearance",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "showResourceChannels",
+  "desc": "shows the channels hidden behind the server resources in the channel list",
+  "tags": [
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "showRolesInChat",
+  "desc": "Whether to show the highest role on bots.",
+  "tags": [
+   "Appearance",
+   "Chat",
+   "Roles",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "showSongName",
+  "desc": "Shows song name instead of artist for Spotify activity",
+  "tags": [
+   "Activity"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "sidebarChat",
+  "desc": "Open a channel or DM as a sidebar or a popout.",
+  "tags": [
+   "Appearance",
+   "Chat",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "signature",
+  "desc": "The signature that will be added to the end of your messages",
+  "tags": [
+   "Appearance",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "silenceUsers",
+  "desc": "Comma-separated Discord user IDs to silence pings and server badges.",
+  "tags": [
+   "Notifications"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "snowfall",
+  "desc": "Change the type of snow displayed (Affects performance).",
+  "tags": [
+   "Appearance"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "songLink.desktop",
+  "desc": "settings for services",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "songSpotlight.desktop",
+  "desc": "Show off songs on your profile",
+  "tags": [
+   "Appearance",
+   "Media"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "splitLargeMessages",
+  "desc": "Minimum delay between each chunk in seconds.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "statusPresets",
+  "desc": "Status Presets",
+  "tags": [
+   "Activity",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "statusWhileActive.desktop",
+  "desc": "Status to set while in a voice channel.",
+  "tags": [
+   "Activity",
+   "Customisation",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "steamStatusSync",
+  "desc": "Steam status when on Online",
+  "tags": [
+   "Activity",
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "stickerBlocker",
+  "desc": "Whether to show a snazzy cat gif",
+  "tags": [
+   "Chat",
+   "Emotes",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "stopAutoUnread",
+  "desc": "",
+  "tags": [
+   "Notifications"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "streaks",
+  "desc": "Shows a streak next to a user when you exchange DMs with them on consecutive days.",
+  "tags": [
+   "Friends",
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "streamingCodecDisabler",
+  "desc": "Make Discord not consider using AV1 for streaming and cameras.",
+  "tags": [
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "talkInReverse",
+  "desc": "Reverses the message content before sending it.",
+  "tags": [
+   "Chat",
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "themeLibrary",
+  "desc": "A library of themes for Vencord.",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "tidalEmbeds",
+  "desc": "Embeds TIDAL songs to make them playable in Discord.",
+  "tags": [
+   "Appearance",
+   "Chat",
+   "Media"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "timezones",
+  "desc": "Show your own timezone in profiles and message headers",
+  "tags": [
+   "Appearance",
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "title",
+  "desc": "Window title prefix",
+  "tags": [
+   "Customisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "toastNotifications",
+  "desc": "The position of the toast notification.",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Notifications"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "toggleVideoBind",
+  "desc": "The key to toggle webcam when pressed.",
+  "tags": [
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "toneIndicators",
+  "desc": "Prefix character(s) for tone indicators.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "translatePlus",
+  "desc": "Vencord's translate plugin but with support for artistic languages!",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "triviaAI",
+  "desc": "A plugin that helps you answer trivia questions using AI.",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "unitConverter",
+  "desc": "the units you use and want things converted to. defaults to imperial",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "universalMention",
+  "desc": "Mention users from any server, not just the current one",
+  "tags": [
+   "Chat",
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "unlimitedAccounts",
+  "desc": "Number of accounts that can be added, or 0 for no limit",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "unreadBadgeCount",
+  "desc": "Show unread count on muted channels",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "urlHighlighter",
+  "desc": "URL patterns to highlight using glob patterns.",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "userpfp",
+  "desc": "Override server avatars with custom avatars or the default user avatar if no custom avatar is set.",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Servers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "userpluginInstaller.dev",
+  "desc": "Comma separated list of channels where the Install Plugin button should be displayed. It is always displayed in the Venc",
+  "tags": [
+   "Developers"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "vcPanelSettings",
+  "desc": "",
+  "tags": [
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "voiceButtons",
+  "desc": "Quickly DM, mute, or deafen any user right from the voice-call panel.",
+  "tags": [
+   "Servers",
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "voiceChannelLog",
+  "desc": "Logs voice channel activity including joins, leaves, soundboard, mute, camera, screenshare, and more.",
+  "tags": [
+   "Servers",
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "voiceChatUtils",
+  "desc": "Amount of API actions to perform before waiting (to avoid rate limits)",
+  "tags": [
+   "Chat",
+   "Servers",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "voiceJoinMessages",
+  "desc": "Recieve notifications in your friends' DMs when they join a voice channel",
+  "tags": [
+   "Servers",
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "voiceMessageTranscriber.desktop",
+  "desc": "On-device transcriptions for voice messages powered by Whisper",
+  "tags": [
+   "Chat",
+   "Media",
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "voiceMessagesInBackground",
+  "desc": "Keeps voice messages playing across chats with a synchronized mini player.",
+  "tags": [
+   "Voice",
+   "Media",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "voiceRejoin",
+  "desc": "Set Delay before rejoining voice channel.",
+  "tags": [
+   "Servers",
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "voiceStats",
+  "desc": "Shows how long you've spent in voice with each user in their profile",
+  "tags": [
+   "Voice",
+   "Friends"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "waitForSlot",
+  "desc": "Join the channel immediately instead of showing a notice.",
+  "tags": [
+   "Servers",
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "webpackTarball",
+  "desc": "Include patched modules",
+  "tags": [
+   "Developers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "whitelistedEmojis",
+  "desc": "Hide default Unicode emojis from the autocomplete unless whitelisted.",
+  "tags": [
+   "Chat",
+   "Emotes"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "whosWatching",
+  "desc": "Show spectators under screenshare panel",
+  "tags": [
+   "Activity"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "wigglyText",
+  "desc": "Animation intensity in px",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Fun"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "writeUpperCase",
+  "desc": "Strings not to capitilise (seperate with a comma)",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Chat"
+  ]
+ },
+ {
+  "root": "equicordplugins",
+  "name": "zipPreview",
+  "desc": "Previews ZIP contents inside file attachments.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "2FA HIder",
+  "desc": "hide the 2fa moderation warning because annoying",
+  "tags": [
+   "Appearance",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "AnonLiDrop",
+  "desc": "Anon.li API key used for Drop uploads.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "AutoDisconnect",
+  "desc": "Target User ID for auto actions",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "AutoModBypass",
+  "desc": "Choose which text style to use",
+  "tags": [
+   "Chat",
+   "Fun",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "BadgesSelector",
+  "desc": "Discord Staff",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Friends"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "Bookmarks",
+  "desc": "Privately bookmark messages (beyond Discord's 50-pin limit) with a hover button, then view and jump to them from the End",
+  "tags": [
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "BoosterCount-main",
+  "desc": "Shows all the boosters in the server and the number of boosts for each booster.",
+  "tags": [
+   "Servers",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "ClientDiagnostics",
+  "desc": "An internal score that combines per-minute CPU, slow calls, callback errors, net heap growth, and active resources with ",
+  "tags": [
+   "Developers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "ClientIcon.desktop",
+  "desc": "Also update this client's desktop and application menu shortcuts.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "ConsoleCleaner",
+  "desc": "Choose the lowest Discord log level shown in DevTools.",
+  "tags": [
+   "Developers",
+   "Console",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "CustomAppIcons",
+  "desc": "Add/upload your own custom (In-)App Icon(s).",
+  "tags": [
+   "Customisation",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "CustomDNS",
+  "desc": "Choose which DNS provider to use.",
+  "tags": [
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "CustomStreamPreview",
+  "desc": "Set a custom image as your Discord stream preview.",
+  "tags": [
+   "Voice",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "DiscordCleaner.desktop",
+  "desc": "Schedule cleanup while Discord is running. Immediate mode reacts to new cache files, logs and temporary files. All selec",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "DiscordHardened",
+  "desc": "Warn about executable attachments, deceptive double extensions and invisible filename characters. Checks names only and ",
+  "tags": [
+   "Privacy",
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "DiscordLock",
+  "desc": "Unlock password",
+  "tags": [
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "FakeMuteAndDeafen",
+  "desc": "Keep the microphone active while appearing muted.",
+  "tags": [
+   "Voice",
+   "Privacy"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "FastGifPicker",
+  "desc": "Use lighter preview URLs in the GIF picker.",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "FilePreview",
+  "desc": "Force using Google Docs Viewer for all supported files.",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "FloeP2PService.desktop",
+  "desc": "Shares files and folders through Floe P2P CLI sessions.",
+  "tags": [
+   "Chat",
+   "Utility",
+   "Privacy",
+   "Commands"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "FollowUser",
+  "desc": "Make sure to be in the same VC when following a user",
+  "tags": [
+   "Friends",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "GhostSelfbot",
+  "desc": "Automatically launch Ghost.exe when Discord starts",
+  "tags": [
+   "Utility",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "HideSuggestedChannels",
+  "desc": "Automatically dismisses the \\\"Suggested\\\" channels section",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "Hisako's Optimizations",
+  "desc": "Skip Discord spring animations.",
+  "tags": [
+   "Utility",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "Hypesquad",
+  "desc": "Your current HypeSquad house",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "IGP",
+  "desc": "Your PGP private key (armored format).",
+  "tags": [
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "IllegalcordAnnouncements",
+  "desc": "Hide this plugin from Equicord Toolbox.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "IllegalcordDynamicIsland",
+  "desc": "Choose the Dynamic Island color.",
+  "tags": [
+   "Media",
+   "Voice"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "IllegalcordTutorial",
+  "desc": "Hide this plugin from Equicord Toolbox.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "LarpCord",
+  "desc": "Hide this plugin from Equicord Toolbox.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "LarpcordCoreAPI",
+  "desc": "Mandatory Larpcord core plugin: loads the official Larpcord Core API and shows the native OFFICIAL tag on the official o",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "MassMention",
+  "desc": "Delay in milliseconds between each mention message to avoid rate limits.",
+  "tags": [
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "MessageReminders",
+  "desc": "Right-click a message to be reminded about it later. A notification brings you right back to it.",
+  "tags": [
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "MessageTags",
+  "desc": "Tag messages with private local labels (TODO, Important, ...), see them as chips, and browse/jump to them from the Endco",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "MultiInstance",
+  "desc": "Show the Multi Instance icon in the header bar.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "NightcordPort",
+  "desc": "Marks Larpcord plugins ported from Nightcord and Testcord.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "NightyNitroSniper",
+  "desc": "Nighty Selfbot Nitro Sniper (This plugin is mandatory only for Nighty selfbot users.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "NitroSniper",
+  "desc": "Automatically redeems Nitro gift links sent in chat.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "OSINTToolkit",
+  "desc": "Searches public web signals.",
+  "tags": [
+   "Utility",
+   "Privacy"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "OpSec-Illegalcord",
+  "desc": "Enable OpSec autocorrect.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "PluginStars",
+  "desc": "Star your favourite plugins to pin them to the top of the plugin list.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "PrivateSearchEngine.desktop",
+  "desc": "Hide this plugin from Equicord Toolbox.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "RamOptimizer.desktop",
+  "desc": "Wait before releasing unused memory while Discord is in the background.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "ReorderAttachments",
+  "desc": "Allows you to reorder attachments before sending them",
+  "tags": [
+   "Accessibility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "ScreenShareAlert",
+  "desc": "Notify when someone starts sharing their screen.",
+  "tags": [
+   "Voice",
+   "Notifications",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "SecureBookmarks",
+  "desc": "Saves encrypted message bookmarks from the message context menu.",
+  "tags": [
+   "Chat",
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "SecureZipper",
+  "desc": "Password used to encrypt uploaded 7z archives with AES-256.",
+  "tags": [
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "Securecord",
+  "desc": "AES-256 encryption password shared with trusted users.",
+  "tags": [
+   "Privacy",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "SecurecordOpossum",
+  "desc": "Activate Securecord Opossum.",
+  "tags": [
+   "Privacy",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "ServerBadges",
+  "desc": "Partnered Server Owner",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "SilentDelete",
+  "desc": "Text to replace the message with before deletion.",
+  "tags": [
+   "Chat",
+   "Privacy"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "SilentEdit",
+  "desc": "Delete the original server-side message after silent edit. If disabled, the original message will reappear after client ",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "Silentcall",
+  "desc": "Don't ring members when you start a group call",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "SortReactions",
+  "desc": "Sorts reactions by count in chat.",
+  "tags": [
+   "Reactions",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "SoundPad",
+  "desc": "Volume sent through the selected audio device.",
+  "tags": [
+   "Voice",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "SoundcloudRPC.desktop",
+  "desc": "Shows SoundCloud playback from WebNowPlaying as Discord Rich Presence.",
+  "tags": [
+   "Activity",
+   "Media"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "StaffDetector",
+  "desc": "",
+  "tags": [
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "StreamProof",
+  "desc": "Hide this plugin from Equicord Toolbox.",
+  "tags": [
+   "Privacy",
+   "Voice",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "Surveillance",
+  "desc": "Discord user IDs to monitor from live visible events.",
+  "tags": [
+   "Friends",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "UniversalVolume",
+  "desc": "The volume everyone in your voice channel is set to.",
+  "tags": [
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "UnlimitedFavoriteGIFs",
+  "desc": "Export local favorites to clipboard as JSON",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "VoiceCount",
+  "desc": "Show the user limit as well, for channels that have one.",
+  "tags": [
+   "Voice",
+   "Servers"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "VoiceFakeDetector",
+  "desc": "Show the indicator in voice channel user lists",
+  "tags": [
+   "Voice",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "Wellbeing",
+  "desc": "A gentle, private dashboard of how you use Discord \u2014 screen time, messages and calm controls. Everything stays on your c",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "ZIPplus",
+  "desc": "Automatically zip specified file types and folders before upload",
+  "tags": [
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "ZeroWidthSanitizer",
+  "desc": "Sanitize outgoing messages (before sending)",
+  "tags": [
+   "Privacy",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "_kamidereCompat",
+  "desc": "",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "allConnectionsEnabled",
+  "desc": "Enables all connections",
+  "tags": [
+   "Utility",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "antiDeleteMessage",
+  "desc": "Enable automatic message restoration",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "antiMoveDeco",
+  "desc": "Adds a button to prevent being moved or disconnected from a voice channel.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "antiNickname",
+  "desc": "Show a notification when a forced nickname is removed",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "antiSnitch",
+  "desc": "Alarm Volume",
+  "tags": [
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "appleMusic.desktop",
+  "desc": "Which type of activity",
+  "tags": [
+   "Activity",
+   "Media"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "autoReact",
+  "desc": "Only auto-react to messages you send.",
+  "tags": [
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "autoVaporwave",
+  "desc": "Turn every message you send into \uff46\uff55\uff4c\uff4c\uff57\uff49\uff44\uff54\uff48 text automatically.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "avatarGrabber",
+  "desc": "/avatar grabs the full-resolution avatar of any user (or yourself).",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "betterGifLoad",
+  "desc": "GIF quality",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "betterMicrophone.desktop",
+  "desc": "Hide the settings icon.",
+  "tags": [
+   "Voice",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "betterScreenShare.discordDesktop",
+  "desc": "Stream frame rate.",
+  "tags": [
+   "Voice",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "betterScreenshare.desktop",
+  "desc": "This plugin allows you to further customize your screen sharing.",
+  "tags": [
+   "Voice",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "boldText",
+  "desc": "/bold turns your message into \ud835\udc2e\ud835\udc27\ud835\udc22\ud835\udc1c\ud835\udc28\ud835\udc1d\ud835\udc1e bold (works where markdown can't).",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "calculator",
+  "desc": "/calc does quick maths right in the chat box.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "channelNotes",
+  "desc": "Keep private notes on any channel, DM or group chat: rules, who is who, things to remember. Notes stay on your device.",
+  "tags": [
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "channelWallpaper",
+  "desc": "Wallpapers JSON \u2014 do not modify manually (managed by plugin)",
+  "tags": [
+   "Appearance",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "chatgptwriting",
+  "desc": "Where to show the button",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "clanSwitcher",
+  "desc": "Clan IDs (comma-separated)",
+  "tags": [
+   "Appearance",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "clapText",
+  "desc": "Adds /clap to \ud83d\udc4f put \ud83d\udc4f claps \ud83d\udc4f between \ud83d\udc4f your \ud83d\udc4f words.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "cleanerDiscord",
+  "desc": "Hide Nitro and Shop navigation items",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "clearMyMessages",
+  "desc": "Clear all button in user menu.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "clickSparkles",
+  "desc": "Sprinkles little neon sparkles wherever you click.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "colorText",
+  "desc": "/color writes your message in color, using the colored code blocks Discord can show.",
+  "tags": [
+   "Chat",
+   "Commands",
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "compactCompose",
+  "desc": "Slims down the message box and hides the upload/gift clutter until you focus it.",
+  "tags": [
+   "Appearance"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "configEditor.desktop",
+  "desc": "Edit client settings live, create named backups and remove unused plugin configuration.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "copyMediaLink",
+  "desc": "Adds working Copy Media Link and Copy Link actions to the image context menu, copying through the clipboard fallback cha",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "copyStickerLinks",
+  "desc": "Adds the ability to copy & open Sticker links",
+  "tags": [
+   "Emotes",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "crashHandlerEnhanched",
+  "desc": "Try to recover the client after Discord shows the crash screen.",
+  "tags": [
+   "Utility",
+   "Developers"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "ctrlEnterSave",
+  "desc": "the keybind that you want to save on",
+  "tags": [
+   "Chat",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "customCursor",
+  "desc": "Built-in cursor style",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "customStream",
+  "desc": "Replace your stream preview with your own images, with profiles and a slideshow.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "customreactionbuttons",
+  "desc": "Custom reaction buttons (restart needed after adding/removing)",
+  "tags": [
+   "Chat",
+   "Utility",
+   "Reactions"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "defaultStatusForever",
+  "desc": "Make statuses default to last forever",
+  "tags": [
+   "Activity",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "detectBlock",
+  "desc": "Detects users who have blocked you and warns when they appear in voice channels or group DMs.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "disableAnimations",
+  "desc": "Disables most of Discord's animations.",
+  "tags": [
+   "Appearance",
+   "Accessibility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "dmReadReceipt",
+  "desc": "Shows a Seen indicator on your messages in DMs when the other person has read them.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "dontLimitMe",
+  "desc": "removes the limit on message sending. spam away! (Bannable)",
+  "tags": [
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "doubleEmoji",
+  "desc": "Keeps the emoji picker open on click and highlights selected emojis with a blue border.",
+  "tags": [
+   "Emotes",
+   "Shortcuts"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "draftList",
+  "desc": "Lists every chat where you left a message unsent, so you can go back and finish it. Open it from the Endcord Toolbox in ",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "embeddedURLs",
+  "desc": "Turns plain social links into embeddable URLs so posts and videos are fully viewable in Discord instead of forcing users",
+  "tags": [
+   "Chat",
+   "Media"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "encryptedMessage",
+  "desc": "Encrypts your messages with 400 unique techniques (0\u2013399). Only those who know the key can decrypt.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "eventLogs",
+  "desc": "Logs: deleted/edited messages, voice, friends, servers.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "expandedWidgets",
+  "desc": "Enables setting multiple of the same tags for a game in your profile",
+  "tags": [
+   "Chat",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "expressionCloner",
+  "desc": "Allows you to clone Emotes & Stickers to your own server (right click them)",
+  "tags": [
+   "Emotes",
+   "Servers"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fakeConnections",
+  "desc": "Text color for connection names on your profile",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fakeDM",
+  "desc": "Injects fake local messages into a DM or group DM. Button in the text bar. Persists across restarts.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fakeDeafen",
+  "desc": "Makes others see you as deafened while you can still hear everything. Sends a real voice state update so the icon shows ",
+  "tags": [
+   "Voice",
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fakeFriends",
+  "desc": "Locally simulates Discord friends and requests. Persistent between reloads.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fakeLag",
+  "desc": "Toggle the fake connecting screen",
+  "tags": [
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fakeMessage",
+  "desc": "Show a fake message as any user with /fakemsg, or a Nitro gift with /fakegift. Only you can see them.",
+  "tags": [
+   "Chat",
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fakeMute",
+  "desc": "Appear muted to others in voice channels while keeping your microphone active. Toggle from user panel or chat bar.",
+  "tags": [
+   "Voice",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fakeNitroAge",
+  "desc": "Client-side button to set how many months/years of Nitro your profile shows.",
+  "tags": [
+   "Customisation",
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fakeRequestCount",
+  "desc": "How many friend requests the Friends badge shows",
+  "tags": [
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fakeServer",
+  "desc": "What each server shows, by its id",
+  "tags": [
+   "Fun",
+   "Servers"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fakeTag",
+  "desc": "Show the fake tag next to your name.",
+  "tags": [
+   "Customisation",
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fileSplitter",
+  "desc": "Chunk size in MB (1-100)",
+  "tags": [
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fixScreenshare",
+  "desc": "Prevents Discord from crashing and reloading when screensharing by intercepting media-related errors and blocking reload",
+  "tags": [
+   "Voice",
+   "Media"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fixYoutubeEmbeds.desktop",
+  "desc": "Bypasses youtube videos being blocked from display on Discord (for example by UMG)",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "focusMode",
+  "desc": "Status while Focus Mode is on",
+  "tags": [
+   "Utility",
+   "Notifications"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "fullUserInChatbox",
+  "desc": "Makes the user mention in the chatbox have more functionalities, like left/right clicking",
+  "tags": [
+   "Shortcuts",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "gatewayLogger",
+  "desc": "Include full gateway payloads in console logs. This uses more CPU and memory.",
+  "tags": [
+   "Developers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "ghostClient",
+  "desc": "Toggle manual GhostClient activation.",
+  "tags": [
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "hideEndcord",
+  "desc": "Press F8 to hide or bring back everything Larpcord shows: buttons, icons, menu entries, badges and settings. Plugins kee",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "hideSoap",
+  "desc": "Detect Hebrew Unicode characters (\\u0590-\\u05FF)",
+  "tags": [
+   "Customisation",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "idTranslater",
+  "desc": "Convert user IDs to clickable @ mentions",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "illegalMessageLogger",
+  "desc": "Persistently logs deleted and edited messages with batched storage, pagination, search and automatic maintenance.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "illegalcordEasterEgg",
+  "desc": "Cycle client developers' names through the color spectrum in voice channels.",
+  "tags": [
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "jumpscare",
+  "desc": "Sets the image url of the jumpscare",
+  "tags": [
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "lastOnline",
+  "desc": "Also show the last online indicator in server member lists",
+  "tags": [
+   "Friends",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "leetText",
+  "desc": "/leet rewrites your message in 1337 5p34k.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "legalWarnings",
+  "desc": "Show safety popups before enabling plugins, including warnings about Discord API usage.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "liveWallpaper",
+  "desc": "Wallpaper opacity (0 = invisible, 0.5 = max)",
+  "tags": [
+   "Appearance"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "localTimes",
+  "desc": "When a message has a time with a time zone in it, like \\\"8pm EST\\\" or \\\"14:00 UTC\\\", shows that time in your own time zo",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "mentionColors",
+  "desc": "Distinguishes direct mentions from @everyone/@here pings. Direct personal tags show a green +1 badge across all servers ",
+  "tags": [
+   "Notifications",
+   "Appearance",
+   "Servers"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "messageVault",
+  "desc": "Index messages from servers",
+  "tags": [
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "moreJumboEmoji",
+  "desc": "Number of emojis that are allowed to be jumbo",
+  "tags": [
+   "Emotes",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "motionBlur",
+  "desc": "Adds lightweight, hardware-accelerated 60+ FPS motion blur across the entire Discord app during scrolling and navigation",
+  "tags": [
+   "Appearance",
+   "Customisation",
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "mutualScanner",
+  "desc": "Show the Kamidere Activity icon next to the Equicord toolbox.",
+  "tags": [
+   "Friends",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "mutualServerMembers",
+  "desc": "Compare two servers you're in and see which members are in both. Right-click a server, use dropdowns, or enter IDs manua",
+  "tags": [
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "neonGlow",
+  "desc": "Adds a neon glow to avatars, links and buttons when you hover them.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "noDMWhileStreaming",
+  "desc": "Hide Group DMs too while streaming",
+  "tags": [
+   "Appearance",
+   "Utility",
+   "Privacy"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "noDraftLengthLimit",
+  "desc": "Removes the 4500 character saved draft message truncation",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "noSystemHelper",
+  "desc": "Stops Discord from asking for administrator permission to install Discord System Helper.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "oneko",
+  "desc": "The cat follows your mouse",
+  "tags": [
+   "Fun",
+   "Appearance"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "openOptimizer",
+  "desc": "Uses Hisako's Optimizations to reduce interface animations without delaying updates.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "pandaVisits",
+  "desc": "Now and then a panda flips along the bottom of Discord. Click it to catch it",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "pdf-viewer",
+  "desc": "Max preview size (MB)",
+  "tags": [
+   "Media",
+   "Utility",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "philsPluginLibrary",
+  "desc": "A library for phil's plugins",
+  "tags": [
+   "Utility",
+   "Voice"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "platformSpoofer",
+  "desc": "What platform to pretend you're on.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "presenceLab",
+  "desc": "Local-only dashboard for operators, targets, and manually logged experimental presence sessions.",
+  "tags": [
+   "Developers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "privacyCurtain",
+  "desc": "Minutes without moving the mouse or typing in Discord before it hides",
+  "tags": [
+   "Privacy"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "pullUserIntoVoice",
+  "desc": "Keep pulling the user even when they leave your voice channel entirely",
+  "tags": [
+   "Voice"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "quickDelete",
+  "desc": "Keyboard shortcut to delete your last message in the current channel.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "quoteMessage",
+  "desc": "Add a link to the quoted message",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "readableSpoilers",
+  "desc": "Gives unrevealed spoilers a subtle neon outline so you can spot them at a glance.",
+  "tags": [
+   "Appearance",
+   "Accessibility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "realtimeTimestamps",
+  "desc": "Seconds format displayed on every message timestamp",
+  "tags": [
+   "Appearance",
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "recentChannelSwitcher",
+  "desc": "Maximum recent channels to keep in the switcher",
+  "tags": [
+   "Shortcuts",
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "remindMe",
+  "desc": "/remindme <amount> <m|h|d> <text> pings you with a desktop notification later. Survives restarts.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "replyChain",
+  "desc": "Right-click a reply to see the whole conversation it answers, from the first message down, in one window.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "reverseText",
+  "desc": "/reverse flips your message backwards.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "scamLinkDetector",
+  "desc": "Enable detailed debug logging in console",
+  "tags": [
+   "Privacy",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "secretGuard",
+  "desc": "Also stop messages with a card number in them",
+  "tags": [
+   "Privacy",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "seeSummaries",
+  "desc": "The time in days before a summary is removed. Note that only up to 50 summaries are kept per channel",
+  "tags": [
+   "Chat",
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "selfDestruct",
+  "desc": "SelfDestruct active (toggle in chat bar)",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "sendTrail",
+  "desc": "Tracks your newly sent messages, lets you select them, and purges them in a dedicated Larpcord settings page.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "serverCloner",
+  "desc": "Clone servers with channels, roles, permissions and community features.",
+  "tags": [
+   "Utility",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "serverPinner",
+  "desc": "List of pinned servers (JSON format)",
+  "tags": [
+   "Servers",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "shareClientConfig",
+  "desc": "Share your Larpcord configuration in chat without API keys or other sensitive values.",
+  "tags": [
+   "Chat",
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "sharePerms",
+  "desc": "Internal: list of shared users",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "shipCalc",
+  "desc": "/ship rates the love between two people.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "showTypingUsers",
+  "desc": "Shows a badge in the channel header listing who is currently typing.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "smoothType",
+  "desc": "Transition Delay (ms)",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "smoothUi",
+  "desc": "Transition duration (ms)",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "spaceOut",
+  "desc": "/spaceout p u t s   s p a c e s   between every letter.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "spotifyLyricsStatus",
+  "desc": "Emoji in front of each line. Leave empty for none",
+  "tags": [
+   "Fun",
+   "Media",
+   "Activity"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "stalker",
+  "desc": "Adds an option on the user context menu that enables stalking for users.",
+  "tags": [
+   "Friends",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "starify",
+  "desc": "Adds /starify to wrap your message in sparkles \uff61\uff9f\u2606.",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "statusCycler",
+  "desc": "Custom status phrases, one per line.",
+  "tags": [
+   "Activity",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "stereoInstaller.desktop",
+  "desc": "Restores your last stereo method when Discord starts without stereo. Discord restarts to apply it. Reverting to the back",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "stereoScreenshareAudio",
+  "desc": "Patches Discord's WebRTC SDP to enable stereo audio while watching streams (should only be necessary with vesktop & co.)",
+  "tags": [
+   "Voice",
+   "Media"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "streamerShield",
+  "desc": "Turn on Streamer Mode whenever you share your screen in Discord",
+  "tags": [
+   "Privacy",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "surfaceTranslate",
+  "desc": "Target language code for surface translations.",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "suspiciousLinks",
+  "desc": "Warns you under a message when a link in it only pretends to be a site like Discord or Steam: look-alike names, letters ",
+  "tags": [
+   "Privacy",
+   "Chat"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "textScreenshot",
+  "desc": "Send text as a screenshot of a Discord message with your profile",
+  "tags": [
+   "Commands",
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "themeStudio",
+  "desc": "The saved theme design.",
+  "tags": [
+   "Appearance",
+   "Customisation"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "typingFriends",
+  "desc": "Show a Typing section in the Friends list",
+  "tags": [
+   "Friends",
+   "Notifications"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "vencord-gpubinder-main",
+  "desc": "Forces Discord to stay bound to a specific GPU even after updates by managing Windows Registry keys.",
+  "tags": [
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "vibeCheck",
+  "desc": "Adds /vibe to drop a random vaporwave mood into chat.",
+  "tags": [
+   "Commands",
+   "Fun"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "voiceServerInfo",
+  "desc": "Hide this plugin from Equicord Toolbox.",
+  "tags": [
+   "Voice",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "voiceSettings",
+  "desc": "Opus voice bitrate in kbps. Discord defaults to 64 kbps. Raise for better call quality (uses more bandwidth).",
+  "tags": [
+   "Voice",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "webRtcLeakPrevent",
+  "desc": "ICE transport policy. Relay forces TURN relay only (best privacy), public allows public IP discovery.",
+  "tags": [
+   "Privacy",
+   "Voice"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "webcamStartNotifier",
+  "desc": "Play notification sound in private voice calls (DMs)",
+  "tags": [
+   "Voice",
+   "Notifications"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "wikiLookup",
+  "desc": "/wiki pulls a short Wikipedia summary for anything (sent only to you).",
+  "tags": []
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "wordCount",
+  "desc": "Shows the word count of a message below it",
+  "tags": [
+   "Chat",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "yMusicSync.desktop",
+  "desc": "Control Yandex Music through Ynison and Discord RPC",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ },
+ {
+  "root": "larpcordplugins",
+  "name": "youtubeAdblock.desktop",
+  "desc": "Block ads in YouTube embeds and the WatchTogether activity via AdGuard",
+  "tags": [
+   "Media",
+   "Utility"
+  ]
+ }
+]

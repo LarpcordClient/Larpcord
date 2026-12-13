@@ -14,11 +14,11 @@ fn inventory_has_180_unique_plugins_and_valid_schema() {
 
     assert_eq!(
         all.len(),
-        180,
-        "expected 180 total plugins (179 bundled Vencord + _core/accessGate), got {}",
+        181,
+        "expected 181 total plugins (180 bundled Vencord + _core/accessGate), got {}",
         all.len()
     );
-    assert_eq!(native.len(), 179);
+    assert_eq!(native.len(), 180);
 
     let mut seen_ids = HashSet::with_capacity(all.len());
     let mut duplicate_ids = Vec::new();

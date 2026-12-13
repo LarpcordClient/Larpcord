@@ -27,7 +27,7 @@ pub(super) fn make_snowflake_for_ms(ts_ms: u64) -> String {
 #[test]
 fn batch_metadata_integrity() {
     let list = plugins();
-    assert_eq!(list.len(), 17, "expected exactly 17 message_pipeline plugins");
+    assert_eq!(list.len(), 18, "expected exactly 18 message_pipeline plugins");
 
     let mut ids = HashSet::new();
     for p in &list {
