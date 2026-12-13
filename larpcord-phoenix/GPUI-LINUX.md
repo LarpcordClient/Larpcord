@@ -58,7 +58,29 @@ point) are small scalar fields, not the strings:
 The label and description are wider `Option<SharedString>` writes (movups/mov)
 into other offsets, and `on_change` is a handler/vtable pair.
 
-## Why this cannot be finished with static byte heuristics
+## The Switch constructor changed shape (decompiler-confirmed)
+
+Decompiling the builder range (RetDec, raw mode at `0x10ea8ab4`) shows the Switch
+is built by **one monolithic call**, not a chain of setters:
+
+```
+Switch::new(ctx, label_ptr, label_len, v29, v32, &v21, 0, v29)   @ 0x10ea953f
+Switch::new(ctx, label_ptr, label_len, v40, v38, v40, v40, &g1)  @ 0x10ea96e3
+```
+
+Eight arguments, with the label passed directly and the description / change
+handler packed into the remaining ones. There is no `Switch::label(...)`,
+`.description(...)`, `.on_change(...)` chain to find — the fields are supplied at
+construction. That is why the locator finds no setter functions and why the
+handle is never written through field offsets in the builder.
+
+Implication for the port: the loader's Switch builder must be changed to call
+this monolithic constructor with the right argument layout, instead of calling
+`Switch::new` and then setting fields. The field offsets (`label_off`,
+`desc_off`, `on_change_off`) become **argument slots** of `Switch::new`, and the
+values are derived from its parameter order, not from stores.
+
+
 
 1. The setters are inlined, so there is no function to decode.
 2. The offsets live in a 5 KB function with the handle moved through several
