@@ -321,6 +321,21 @@ pub fn resolve_access_read(image: &Image) -> Result<u64, String> {
         }
     }
 
+    // Newer builds inline the stub: the page calls the same read twice back to
+    // back and compares the byte it returns to 2. Only used when the stub/read
+    // pair above found nothing, so older builds keep resolving exactly as before.
+    if reads.is_empty() {
+        for &page in &pages {
+            let Some((start, end)) = image.function_containing(page) else { continue };
+            let calls = image.direct_calls(start, end);
+            for pair in calls.windows(2) {
+                if pair[0] == pair[1] && !reads.contains(&pair[0]) {
+                    reads.push(pair[0]);
+                }
+            }
+        }
+    }
+
     match reads.len() {
         0 => Err("no stub/read pair found in the access page".into()),
         1 => Ok(reads[0]),

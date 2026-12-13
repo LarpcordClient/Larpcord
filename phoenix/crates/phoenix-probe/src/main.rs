@@ -309,7 +309,10 @@ fn run_unlock(pid: Option<u32>, apply: bool) -> Result<(), String> {
         println!("already unlocked (mov al, 2; ret)");
         return Ok(());
     }
-    if &current[..2] != [0x41, 0x57] {
+    // A resolved read begins with a function prologue: a REX prefix (0x40..=0x4f)
+    // for `push r14`/`push r15`/etc., or `push rbp`. Anything else means the
+    // locator landed on the wrong bytes for this build.
+    if !((0x40..=0x4f).contains(&current[0]) || current[0] == 0x55) {
         return Err(format!(
             "unexpected bytes {} at the resolved address; refusing to patch a moved build",
             hex(&current)
