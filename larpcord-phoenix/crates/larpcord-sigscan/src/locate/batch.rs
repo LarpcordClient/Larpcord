@@ -71,8 +71,11 @@ pub fn locate_all(img: &BinaryImage<'_>) -> ScanReport {
         .find_bytes_in_rodata(b"LANGUAGE_AND_TIME")
         .into_iter()
         .collect();
+    // Phoenix 2.0.101586 no longer stores "set-devmode" and "Developer Mode"
+    // adjacent, so the old concatenated anchor matches nothing. The bare
+    // "set-devmode" string is what the devmode handler loads in both layouts.
     let devmode_vas: HashSet<u64> = img
-        .find_bytes_in_rodata(b"set-devmodeDeveloper Mode")
+        .find_bytes_in_rodata(b"set-devmode")
         .into_iter()
         .collect();
     let upload_logs_vas: HashSet<u64> = img
