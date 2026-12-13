@@ -45,6 +45,33 @@ worth checking before assuming the locators are wrong.
 - The access gate is separately patchable by `phoenix-probe --unlock`, but its
   stub/read shape also changed on `2.0.101586` and needs a locator update.
 
+## Linux GPUI finding (2.0.101586)
+
+The GPUI widget-builder locator (`locate_gpui/div_switch.rs`) was built around the
+Windows x64 and macOS arm64 code shapes: a `set-devmode` reference, then a chain
+of separate `Switch::label` / `description` / `on_change` / `into_div` setter
+functions it can decode offsets from.
+
+On Linux x86-64 `2.0.101586` the devmode builder (`0x10ea8ab4..0x10ea9f85`) calls
+`Switch::new` (`0x10e3b07c`) and then **inlines** the label, description, and
+on_change stores into the builder itself. There are no separate setter functions
+to decode. The heuristic instead collects destructor/drop glue (refcount
+`lock xadd`, `_Unwind_Resume`, free helpers), so the offset decode cannot succeed:
+
+```
+setter 0x10d346ae: lock xadd ... ; ... (drop glue, not Switch::label)
+```
+
+Conclusion: the current GPUI integration does not support Linux x86-64 for this
+build. Making the Larpcord Settings page appear on Linux requires deriving the
+inlined Switch field offsets for the Linux codegen, or porting the locator to
+read inlined builder stores instead of setter calls. That is real port work, not
+a pattern tweak, and guessing offsets would install wrong hooks and crash the
+client, so it is not done blind.
+
+The anchor fix ("set-devmode" instead of "set-devmodeDeveloper Mode") is kept: it
+is correct and moves resolution past the first failure on this build.
+
 ## Next
 
 1. Explain the cache/scan discrepancy, then update the locators for `2.0.101586`:
