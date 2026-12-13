@@ -73,7 +73,8 @@ fn on_backdrop_drawn_changed(_drawn: bool) {
     sync_backdrop_theme_state(true);
 }
 
-/// Returns true only for the primary Discord Phoenix host process (never CEF/Media/Crash helpers).
+/// Returns true only for the primary Discord Phoenix host process (never CEF/Media/Crash
+/// helpers, never the launcher that spawns Phoenix, never the Electron client).
 fn is_host_process() -> bool {
     if let Ok(exe) = env::current_exe() {
         let name = exe
@@ -82,6 +83,16 @@ fn is_host_process() -> bool {
             .unwrap_or("")
             .to_ascii_lowercase();
         if name.contains("helper") || name.contains("crash") {
+            return false;
+        }
+        // The loader is preloaded into whatever process inherits LD_PRELOAD, which
+        // includes the Discord launcher that then execs Phoenix. Bootstrapping in the
+        // launcher would try to scan and hook the wrong binary. The Phoenix host is
+        // the only process whose path contains "phoenix": the versioned
+        // `phoenix-<ver>/bin/discord-phoenix` on Linux, the `DiscordPhoenix` install
+        // directory on Windows, and `Discord Phoenix.app` on macOS. The Electron
+        // client and the launcher never match, so they are left untouched.
+        if !exe.to_string_lossy().to_ascii_lowercase().contains("phoenix") {
             return false;
         }
     }
