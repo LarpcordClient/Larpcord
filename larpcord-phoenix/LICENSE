@@ -1,22 +1,32 @@
-MIT License
+Larpcord Phoenix (larpcord-phoenix)
+===================================
 
-Copyright (c) 2026 aerosstube (original Phencord)
-Copyright (c) 2026 Empester and Larpcord contributors (Larpcord modifications)
+Copyright (C) 2026 Empester and Larpcord contributors.
+Portions copyright (C) 2026 aerosstube (original Phencord, MIT).
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The full text of the GNU General Public License version 3 is in
+COPYING.  If it is missing, see <https://www.gnu.org/licenses/>.
+
+Why GPL-3.0-or-later
+--------------------
+This client combines two bodies of code:
+
+  * Phencord, under the MIT License.  Its notice is kept in LICENSE-MIT.
+    MIT is compatible with the GPL, so MIT code may be included in a
+    GPL-3.0-or-later work.
+  * Larpcord and its plugins, under GPL-3.0-or-later.  Plugins ported from
+    Larpcord to native Rust, and the rest of Larpcord, carry the GPL, so
+    the combined work is distributed under the GPL.
+
+The MIT notice in LICENSE-MIT is retained because MIT requires it.  It is
+not removed by this relicensing of the combined work.

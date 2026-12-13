@@ -42,8 +42,8 @@ are matched once and should be rechecked individually when ported.
 
 ## Licensing
 
-Larpcord's plugins are GPL-3.0-or-later. The fork is MIT (from Phencord). MIT is
-compatible with GPL, so the combined work can be distributed under
-GPL-3.0-or-later with the MIT notice retained. Relicensing the combined
-`larpcord-phoenix` to GPL-3.0-or-later is the clean way to include ports of the
-GPL plugins; this needs an explicit decision before more ports land.
+Larpcord's plugins are GPL-3.0-or-later. The fork was MIT (from Phencord).
+Because MIT is compatible with the GPL, the combined work is now distributed
+under GPL-3.0-or-later (`LICENSE`, `COPYING`), with Phencord's MIT notice kept
+in `LICENSE-MIT`. New plugin ports are therefore covered by the same license as
+the rest of Larpcord.

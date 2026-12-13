@@ -25,6 +25,10 @@ informed decisions only.
 
 ## Licensing note
 
-"Owned by you" means you own your modifications and may license the combined
-work as you choose. You may not claim authorship of, or remove, the original
-Phencord copyright — MIT requires that notice to be kept.
+The combined work is licensed GPL-3.0-or-later (see `LICENSE` and `COPYING`).
+Phencord's MIT notice is retained in `LICENSE-MIT`, because MIT requires it and
+MIT is compatible with the GPL. Larpcord and its ported plugins are
+GPL-3.0-or-later, which is why the whole is distributed under the GPL.
+
+You own your modifications, but you may not claim authorship of, or remove, the
+original Phencord copyright.
