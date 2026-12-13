@@ -95,6 +95,7 @@ pub(super) fn locate_devmode_div_and_switch(
         .first()
         .ok_or_else(|| "Switch::new not found after set-devmode".to_owned())?;
 
+
     // Collect non-glue calls after `Switch::new` that don't load i18n literals from the same blob.
     // On Windows x64, `cx.entity()` may appear as a non-inlined helper call between `Switch::description`
     // and `Switch::on_change`, so classify each setter by its decoded body rather than rigid indices.
